@@ -10,4 +10,4 @@
 - Collects execution time statistics.
 - Has unit tests (at least 15).
 
-**Stack:** `httpx`, `asyncio`, `pytest`.
+**Stack:** `httpx2` (`import httpx2`), `asyncio`, `pytest`.
