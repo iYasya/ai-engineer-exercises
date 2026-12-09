@@ -1,0 +1,4 @@
+# Active prompt version per prompt name. Switch versions here, not in code.
+[active]
+triage = "v1"
+summarize = "v1"

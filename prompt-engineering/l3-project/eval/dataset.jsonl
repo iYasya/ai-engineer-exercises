@@ -1,0 +1,3 @@
+{"id": "t001", "subject": "Charged twice this month", "body": "My card was billed two times for the March invoice.", "category": "billing", "priority": "high"}
+{"id": "t002", "subject": "Export to CSV", "body": "It would be great to export reports to CSV.", "category": "feature_request", "priority": "low"}
+{"id": "t003", "subject": "500 on login", "body": "Since this morning the login page returns a server error for our whole team.", "category": "technical", "priority": "urgent"}
