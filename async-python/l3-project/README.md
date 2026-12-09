@@ -1,4 +1,4 @@
-# Week 1 — Async HTTP client
+# async-python, level 3 — Async HTTP client
 
 ## Task
 
