@@ -1,4 +1,4 @@
-"""Task 5 (masking) and task 7 (logs with trace ids)."""
+"""Task 6 (masking) and task 8 (logs with trace ids)."""
 
 import pytest
 

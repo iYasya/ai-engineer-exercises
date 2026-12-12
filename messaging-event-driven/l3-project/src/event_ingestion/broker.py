@@ -60,7 +60,7 @@ class Message:
 
 @dataclass(frozen=True)
 class QueueStats:
-    visible: int  # ApproximateNumberOfMessagesVisible
+    visible: int  # ApproximateNumberOfMessages
     in_flight: int  # ApproximateNumberOfMessagesNotVisible
     oldest_age_seconds: float  # ApproximateAgeOfOldestMessage, 0 for an empty queue
 
