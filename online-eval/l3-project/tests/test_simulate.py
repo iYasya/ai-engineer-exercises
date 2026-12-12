@@ -16,5 +16,9 @@ def test_wrong_answers_get_more_negative_feedback() -> None:
     pytest.skip(TODO)
 
 
+def test_fewer_than_14_days_raises_value_error() -> None:
+    pytest.skip(TODO)
+
+
 def test_users_keep_their_variant_across_days() -> None:
     pytest.skip(TODO)

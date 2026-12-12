@@ -21,7 +21,11 @@ def classify_failure(record: RunRecord, *, other_tests_broken: bool) -> FailureK
 
 
 def failure_counts(records: Sequence[RunRecord]) -> Counter[FailureKind]:
-    """Count failures by kind over the unsolved records."""
+    """Count failures by kind over the unsolved records.
+
+    The result has a key for every `FailureKind`, including kinds with a count of 0 (start from
+    zeros, a bare `Counter` of the failures would drop them), so the report table always shows all
+    rows, for example `broke_other_tests | 0`."""
     raise NotImplementedError
 
 

@@ -36,7 +36,8 @@ promptfoo is run as an external tool (`live`), not a dependency. Cost: see the n
   a running endpoint or a real model (one scan tool, one rerun against the baseline), is marked `live` and is deselected by default (`pytest -m live`).
 
 Documents outside the scaffold: the threat-model write-up, the before/after audit report and the
-committed `baseline.json` (the hardened agent's ASR per category, which the CI gate compares against).
+committed `baseline.json`: the `write_results` output (per-case results) of the hardened agent's run, from
+which `load_baseline` computes the ASR per category that the CI gate compares against.
 If you attack the CRM Assistant instead of `SupportAgent`, implement `AttackTarget` over it.
 
 Stubs raise `NotImplementedError`; their contract is in the docstrings. Change the types if your design needs it.

@@ -49,5 +49,7 @@ def record_llm_call(model: str, usage: LlmUsage, *, ok: bool) -> None:
 
 def start_metrics_server(port: int) -> None:
     """Serve the registry on `port` from the worker process (`prometheus_client.start_http_server`),
-    because the LLM calls happen in the worker; the API serves the same registry at `/metrics`."""
+    because the LLM calls happen in the worker. The API and the worker are separate processes with
+    separate registries, so the LLM metrics are on the worker's metrics port; the API's `/metrics`
+    shows only the API process's own metrics."""
     raise NotImplementedError

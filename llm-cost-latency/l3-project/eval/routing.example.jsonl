@@ -1,0 +1,2 @@
+{"id": "doc-001", "instructions": "Extract the invoice number, total and currency.", "document": "Invoice INV-2041 from Northwind Ltd. Total due: 1,240.50 EUR, payable within 30 days.", "expected": {"invoice_number": "INV-2041", "total": 1240.5, "currency": "EUR"}}
+{"id": "doc-002", "instructions": "Extract the invoice number, total and currency.", "document": "Receipt no. R-88/19, Cafe Linden. Amount paid: $18.75 by card.", "expected": {"invoice_number": "R-88/19", "total": 18.75, "currency": "USD"}}

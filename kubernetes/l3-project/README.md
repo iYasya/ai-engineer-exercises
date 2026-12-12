@@ -33,6 +33,7 @@ The Python part is the thing being deployed plus the measurement tool; the rest 
 - `tests/conftest.py` — `FakeStreamer` (counts calls), `settings` and `registry` fixtures (working test
   infrastructure);
   `tests/manifests.py` — YAML loading helpers (working).
+- `tests/test_live.py` — the one paid smoke test of `build_streamer` against the real Anthropic API (marker `live`).
 - `tests/test_*.py` — a test plan: every test is skipped until you write it.
   `test_manifests.py` helm tests need the `helm` binary (marker `helm`); `test_cluster.py` needs a
   kind cluster and kubectl (marker `cluster`); `test_live.py` is the one smoke test against the real

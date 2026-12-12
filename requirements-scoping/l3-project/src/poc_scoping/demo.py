@@ -30,6 +30,10 @@ def format_report(report: AcceptanceReport) -> str:
 def main() -> None:
     """CLI entry point: `--test-set PATH --criteria PATH`, uses `ClaudeOrderExtractor`.
 
-    Needs `ANTHROPIC_API_KEY`; exits 0 if accepted, 1 if not.
+    Run as `python -m poc_scoping.demo`. Needs `ANTHROPIC_API_KEY`; exits 0 if accepted, 1 if not.
     """
     raise NotImplementedError
+
+
+if __name__ == "__main__":
+    main()

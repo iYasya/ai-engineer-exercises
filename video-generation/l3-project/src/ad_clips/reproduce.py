@@ -22,7 +22,12 @@ def environments_match(stored: EnvironmentInfo, current: EnvironmentInfo) -> boo
 
 def frame_similarity(a: Frame, b: Frame) -> float:
     """SSIM of two frames of equal shape (1 = identical). Raises `ValueError` on a shape
-    mismatch."""
+    mismatch.
+
+    Frames are H x W x 3 uint8 RGB, so colour matters: compute SSIM per colour channel and
+    average the three (for example scikit-image `structural_similarity(a, b, channel_axis=-1,
+    data_range=255)`), not on a grayscale conversion, which would hide colour drift. Say in
+    the README which you chose."""
     raise NotImplementedError
 
 

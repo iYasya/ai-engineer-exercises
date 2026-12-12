@@ -23,6 +23,12 @@ def test_429_waits_retry_after_then_continues() -> None:
     pytest.skip(TODO)
 
 
+def test_throttle_without_retry_after_backs_off_exponentially() -> None:
+    """`throttle_next(3, retry_after_s=None)`: the recorded sleeps double (1, 2, 4) and the sync
+    still completes."""
+    pytest.skip(TODO)
+
+
 def test_429_gives_up_after_max_retries() -> None:
     pytest.skip(TODO)
 

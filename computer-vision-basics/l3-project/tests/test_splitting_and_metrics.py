@@ -38,8 +38,3 @@ def test_macro_f1_rejects_length_mismatch_and_empty_input() -> None:
 def test_train_classifier_reports_test_macro_f1_on_tiny_dataset() -> None:
     """Mark `heavy`: pretrained=False, 2 epochs on generated images."""
     pytest.skip(TODO)
-
-
-def test_readme_reports_test_macro_f1_next_to_linear_probe_baseline() -> None:
-    """Manual check: the README table has both real numbers."""
-    pytest.skip(TODO)

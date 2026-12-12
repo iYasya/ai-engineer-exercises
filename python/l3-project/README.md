@@ -16,7 +16,7 @@ Line format: `<ISO-8601 timestamp> <LEVEL> <source>: <message>`, for example
 - `src/log_analyzer/stats.py` — `collect`, a single-pass aggregation.
 - `src/log_analyzer/formatters.py` — the `Formatter` protocol, `JsonFormatter`, `CsvFormatter`.
 - `src/log_analyzer/cli.py` — `main`, wired as the `log-analyzer` command.
-- `scripts/generate_log.py` — a stub for the file generator (size in MB, share of malformed lines, the documented line format). Reuse your Task 5 script instead if you prefer.
+- `scripts/generate_log.py` — a stub for the file generator (size in MB, share of malformed lines, the line format above). Reuse your Task 5 script instead if you prefer.
 - `tests/conftest.py` — `write_log(lines)` and `sample_log` fixtures.
 - `tests/test_*.py` — a test plan: every test is skipped until you write it.
 

@@ -10,3 +10,6 @@ as_of = "TODO: YYYY-MM-DD"
 
 [context_window_tokens]
 # "tiktoken:o200k_base" = TODO
+# "hf:gpt2" = TODO
+# "hf:Qwen/Qwen2.5-0.5B" = TODO   # from the model card (no API price above, but the context window is still needed)
+# "anthropic:claude-opus-5-5" = TODO

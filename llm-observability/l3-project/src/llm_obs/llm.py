@@ -57,7 +57,7 @@ class FakeLlm:
         *,
         provider: str = "anthropic",
         usage: Usage | None = None,
-        response_model: str = "claude-opus-5-5-20260101",
+        response_model: str = DEFAULT_MODEL,
         fail_with: LlmError | None = None,
         on_call: Callable[[LlmRequest], None] | None = None,
     ) -> None:

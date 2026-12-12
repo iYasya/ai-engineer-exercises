@@ -5,7 +5,6 @@ builds an `AgentResult`; `question_set` gives 15 questions for the evaluation te
 
 from __future__ import annotations
 
-import json
 from collections.abc import Callable, Mapping
 from pathlib import Path
 
@@ -21,6 +20,7 @@ from research_system.store import InMemoryRunStore
 from research_system.supervisor import SupervisorDeps
 from research_system.tools import FakeDocumentSearch
 
+QUESTIONS_PATH = Path(__file__).parent.parent / "data" / "questions.json"
 PRICING = Pricing(input_per_mtok=5.0, output_per_mtok=25.0)
 
 
@@ -89,16 +89,8 @@ def deps(
 
 
 @pytest.fixture
-def question_set(tmp_path: Path) -> list[Question]:
-    """15 questions loaded through `load_questions` from a file in the Task 5 format. The real
-    file (your Task 5 questions) is only used by the `live` test."""
-    path = tmp_path / "questions.json"
-    path.write_text(
-        json.dumps(
-            [
-                {"id": f"q{i}", "text": f"Question {i}?", "checklist": [f"fact {i}"]}
-                for i in range(15)
-            ]
-        )
-    )
-    return load_questions(path)
+def question_set() -> list[Question]:
+    """15 questions loaded through `load_questions` from `data/questions.json`, in the Task 5 file
+    format. The shipped file is a stand-in: replace it with your Task 5 questions and checklists
+    (the `live` test uses the same path)."""
+    return load_questions(QUESTIONS_PATH)

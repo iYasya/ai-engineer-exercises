@@ -8,9 +8,10 @@ from quant_study.models import PerformanceRow, QualityRow, Recommendation
 
 
 def render_markdown(performance: Sequence[PerformanceRow], quality: Sequence[QualityRow]) -> str:
-    """Markdown report: one table with memory, max concurrency, throughput, p50 latency, overall
-    quality and perplexity per variant, then a per-segment quality table. Variants appear in the
-    input order; both inputs must cover the same variants, else `ValueError`."""
+    """Markdown report: one table with the columns `variant, weights GB, max concurrency,
+    output tokens/s, p50 latency` plus overall quality and perplexity per variant, then a
+    per-segment quality table. Variants appear in the input order; both inputs must cover the
+    same variants, else `ValueError`."""
     raise NotImplementedError
 
 

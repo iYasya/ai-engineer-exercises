@@ -35,8 +35,9 @@ This project is standalone: it wraps "an extraction feature" behind the `Extract
 - `src/cost_latency/evals.py` — eval set loader, `run_routing_eval`, `format_routing_report` (the
   `strategy | accuracy | cost_usd | escalation_rate` table), `ROUTING_ACCURACY_TOLERANCE = 0.02`, the
   `routing-eval` command.
-- `eval/` — put `routing.jsonl` here: the 50 documents of the `structured-output` Task 8 (L2) with their
-  expected fields, one JSON object per line (`id`, `instructions`, `document`, `expected`).
+- `eval/routing.example.jsonl` — two sample lines showing the format (`id`, `instructions`, `document`,
+  `expected`). Put your own `eval/routing.jsonl` next to it: the 50 documents of the `structured-output`
+  Task 8 (L2) with their expected fields, one JSON object per line. The 50 are not shipped.
 - `tests/conftest.py` — `scripted_client` (autospecced `AsyncAnthropic`, scripted replies or errors),
   `reply`, `FakeClock`, a test `PRICES` table (working test infrastructure).
 - `tests/test_*.py` — a test plan: every test is skipped until you write it.

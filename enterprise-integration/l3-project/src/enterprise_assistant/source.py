@@ -11,9 +11,11 @@ from .models import DeltaPage, Document
 
 
 class RateLimitedError(Exception):
-    """HTTP 429. `retry_after_s` is the `Retry-After` header value."""
+    """The source throttled us: HTTP 429, or Google Drive's usual 403 `rateLimitExceeded`.
+    `retry_after_s` is the `Retry-After` header value, or `None` when the source sent none (Drive
+    often does not): the caller then picks its own exponential backoff."""
 
-    def __init__(self, retry_after_s: float) -> None:
+    def __init__(self, retry_after_s: float | None = None) -> None:
         super().__init__(f"rate limited, retry after {retry_after_s}s")
         self.retry_after_s = retry_after_s
 
@@ -53,7 +55,8 @@ class DriveSourceClient:
         files to `Document` (`permissions.list` resolved to user and group ids), `nextPageToken`
         to `next_page`, `newStartPageToken` to `delta_token`, and removed or trashed files to
         `deleted_ids`. HTTP 429 (or 403 `rateLimitExceeded`) raises
-        `RateLimitedError(Retry-After)`."""
+        `RateLimitedError(retry_after_s)`: the `Retry-After` value if the header is present,
+        `None` if it is absent (Drive often sends none)."""
         raise NotImplementedError
 
     async def group_members(self, group_id: str) -> tuple[frozenset[str], frozenset[str]]:
@@ -81,9 +84,12 @@ class FakeSource:
         self._doc_rev: dict[str, int] = {}
         self._deleted_rev: dict[str, int] = {}
         self._throttle = 0
+        self._retry_after_s: float | None = 0.01
 
-    def throttle_next(self, n: int) -> None:
+    def throttle_next(self, n: int, retry_after_s: float | None = 0.01) -> None:
+        """Raise `RateLimitedError(retry_after_s)` for `n` delta calls (`None`: no header)."""
         self._throttle = n
+        self._retry_after_s = retry_after_s
 
     def put(self, doc: Document) -> None:
         self._revision += 1
@@ -104,7 +110,7 @@ class FakeSource:
         self.delta_calls += 1
         if self._throttle > 0:
             self._throttle -= 1
-            raise RateLimitedError(0.01)
+            raise RateLimitedError(self._retry_after_s)
         since, offset = 0, 0
         if page_or_token is not None:
             kind, _, rest = page_or_token.partition(":")

@@ -31,8 +31,9 @@ A Research Agent System of three agents under a supervisor: a researcher gathers
 - `src/research_system/evaluation.py` — `Question`, `load_questions` (the Task 5 questions file), `quality_score` (share of Task 5
   checklist points covered), `summarise`, `compare`,
   `supervisor_system` and the `SingleAgentBaseline` (stubs) for the 15-question comparison.
-- `tests/conftest.py` — `result`, `deps`, `store`, `sender`, `sleep`, `docs`, `question_set` fixtures (`question_set` writes 15 questions in the Task 5 file format and
-  loads them through `load_questions`).
+- `data/questions.json` — 15 stand-in questions on the FastAPI docs in the Task 5 file format (`id`, `text`,
+  `checklist`); replace it with your Task 5 file.
+- `tests/conftest.py` — `result`, `deps`, `store`, `sender`, `sleep`, `docs`, `question_set` fixtures (`question_set` loads `data/questions.json` through `load_questions`).
 - `tests/test_*.py` — a test plan: every test is skipped until you write it; one file per criterion.
 
 Stubs raise `NotImplementedError`; their contract is in the docstrings.

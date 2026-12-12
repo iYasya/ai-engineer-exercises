@@ -34,8 +34,11 @@ A document-to-structured-Markdown service for RAG ingestion: (1) it accepts PDFs
 - `ci/eval.yml` — a CI job skeleton; the real eval calls a paid vision API, so it runs on
   `workflow_dispatch` and a schedule, not on every push. GitHub only runs workflows from the repository
   root, so to wire it up copy it to `.github/workflows/` and set `working-directory`.
-- `eval/` — place for the 30+ page eval set and its `manifest.json` (data you collect and label; its
-  README lists which L2 tasks the pages come from).
+- `eval/` — place for the 30+ page eval set, its `manifest.json` and the thresholds config
+  `eval/thresholds.toml` (keys `max_cer`, `min_table_accuracy`, `max_reading_order_errors`), all
+  data you collect, label and write (the folder's README lists which L2 tasks the pages come from).
+  CI passes the config to the eval: `python -m doc_convert.evaluation --manifest eval/manifest.json
+  --thresholds eval/thresholds.toml`.
 
 Markers deselected by default (`addopts`): `heavy` (needs `uv sync --extra heavy` and the Tesseract
 binary), `integration` (the real eval set on disk), `live` (the real Anthropic API). Run them with

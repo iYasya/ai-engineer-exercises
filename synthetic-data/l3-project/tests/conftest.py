@@ -62,7 +62,7 @@ class FakeDownstream:
         self.gain = gain_per_example
 
     def score(self, train: Sequence[Example], seed: int) -> float:
-        n_synth = sum(1 for e in train if e.provenance.generator_model != "human")
+        n_synth = sum(1 for e in train if e.source == "synthetic")
         return self.base + self.gain * n_synth + ((seed * 7919) % 100) / 100_000
 
 

@@ -23,7 +23,9 @@ def create_app(
     - `GET /health/ready` - readiness: runs every check in `checks` (`postgres`, `redis`), each
       with a short timeout; 200 if all pass, else 503 with the failing names in `checks`.
       A slow or raising check counts as `down`, it never makes the endpoint hang or 500.
-    - `GET /metrics` - the Prometheus registry in text format (LLM latency, tokens, cost).
+    - `GET /metrics` - the API process's Prometheus registry in text format. The LLM metrics are
+      recorded in the worker, so they are served on the worker's metrics port
+      (`telemetry.start_metrics_server`), not here.
     - A middleware binds `X-Request-ID` (or `new_request_id()`), echoes it in the response and
       logs one JSON line per request.
     - `POST /documents` - multipart upload: `store.save_document`, enqueues an `IngestJob`

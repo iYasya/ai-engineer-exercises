@@ -49,10 +49,11 @@ def measure_config(
     """Run every `(photo, mask, request)` case through `service.generate` and build one row.
 
     Latency of each call is measured with `timer` (seconds, monotonic; `time.perf_counter` in
-    real runs, a scripted fake in tests); the first `warmup` cases are run but not counted
-    (model loading, CUDA warm-up). CLIPScore is `scorer.score(image, request.scene_prompt)` on
+    real runs, a scripted fake in tests). Before the measured cases, `cases[0]` is run `warmup`
+    extra times (model loading, CUDA warm-up); those runs are not timed and not counted, so every
+    case in `cases` gives one row entry. CLIPScore is `scorer.score(image, request.scene_prompt)` on
     the generated image. The project's run is 10 photos x 2 scenes = 20 cases per configuration
     (30-step SDXL inpainting vs a distilled few-step setup), on the same GPU.
     A blocked case raises `ContentBlockedError`: benchmark prompts must be clean.
-    Raises `ValueError` when no case is left after the warm-up."""
+    Raises `ValueError` when `cases` is empty or `warmup` is negative."""
     raise NotImplementedError

@@ -34,6 +34,7 @@ def test_pool_candidates_unions_top_20_of_every_config_for_text_queries() -> Non
 
 
 def test_query_kind_is_photo_for_image_queries_else_language() -> None:
+    """`LabelledQuery.kind` is already implemented in models.py; cover its ValueError cases."""
     pytest.skip(TODO)
 
 

@@ -55,7 +55,8 @@ class Connector:
         """Run one sync: resume from the saved delta token (or full sync), follow `next_page`
         until a `delta_token` arrives, upsert changed documents (re-chunked, with their ACL
         replaced, not merged), delete removed ones, then save the new token.
-        On `RateLimitedError` wait `retry_after_s` through `self.sleep` and retry the same
-        page, at most `max_retries` times in a row, then re-raise. The token is not saved if
+        On `RateLimitedError` wait `retry_after_s` through `self.sleep` (when it is `None`, as with
+        Drive's 403 `rateLimitExceeded`, use exponential backoff: 1 s, 2 s, 4 s, ...) and retry the
+        same page, at most `max_retries` times in a row, then re-raise. The token is not saved if
         the run fails midway, so the next run repeats it (upserts must be idempotent)."""
         raise NotImplementedError

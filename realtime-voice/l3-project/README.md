@@ -29,7 +29,7 @@ speech provider SDK yourself when you pick one).
   `latency` knob for the 2-3 s tool; test infrastructure, already working) and `PgBookingStore`
   (stub, PostgreSQL via the `bookings` table in `docker/init.sql`).
 - `docker-compose.yml`, `docker/init.sql` — PostgreSQL (pinned tag) with a `bookings` table seeded with
-  free slots, for the `integration` tests only; never started by the default run.
+  free slots for tomorrow (relative to `current_date`), for the `integration` tests only; never started by the default run.
 - `src/booking_voice/agent.py` — `ChatModel` protocol (text deltas and `ToolCall`s), `AnthropicChatModel`
   (the real adapter), `BookingAgent` (transport-independent logic and the tool loop).
 - `src/booking_voice/history.py` — `ConversationHistory.truncate_to_played`, `heard_text`.

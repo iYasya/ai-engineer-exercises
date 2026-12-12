@@ -35,11 +35,6 @@ def test_iou_zero_for_degenerate_boxes() -> None:
     pytest.skip(TODO)
 
 
-def test_map_50_95_and_per_class_ap_are_recorded_for_coco_val2017_cat_dog_images() -> None:
-    """Manual check: the numbers are in the README."""
-    pytest.skip(TODO)
-
-
 def test_classify_error_detects_missed_and_extra_animal() -> None:
     pytest.skip(TODO)
 

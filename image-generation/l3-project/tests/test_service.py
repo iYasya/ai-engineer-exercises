@@ -67,19 +67,24 @@ def test_read_marking_of_unmarked_png_is_empty() -> None:
     pytest.skip(TODO)
 
 
-def test_api_post_scenes_returns_png_and_image_id_header() -> None:
+@pytest.mark.anyio
+async def test_api_post_scenes_returns_png_and_image_id_header() -> None:
+    """API tests: `httpx2.AsyncClient(transport=httpx2.ASGITransport(app=create_app(service)))`."""
     pytest.skip(TODO)
 
 
-def test_api_returns_451_for_blocked_prompt_naming_only_the_category() -> None:
+@pytest.mark.anyio
+async def test_api_returns_451_for_blocked_prompt_naming_only_the_category() -> None:
     pytest.skip(TODO)
 
 
-def test_api_returns_422_for_invalid_request() -> None:
+@pytest.mark.anyio
+async def test_api_returns_422_for_invalid_request() -> None:
     pytest.skip(TODO)
 
 
-def test_api_get_record_and_404_for_unknown_id() -> None:
+@pytest.mark.anyio
+async def test_api_get_record_and_404_for_unknown_id() -> None:
     pytest.skip(TODO)
 
 
@@ -90,4 +95,11 @@ def test_diffusers_inpainting_same_seed_same_image_on_gpu() -> None:
 
 @pytest.mark.heavy
 def test_transformers_safety_classifier_blocks_a_known_unsafe_prompt() -> None:
+    pytest.skip(TODO)
+
+
+@pytest.mark.heavy
+def test_compvis_safety_checker_flags_a_known_nsfw_image_and_passes_a_clean_one() -> None:
+    """Loads the real `CompVis/stable-diffusion-safety-checker` (download = network): a known
+    NSFW test image is blocked with category "nsfw", a plain product photo passes."""
     pytest.skip(TODO)

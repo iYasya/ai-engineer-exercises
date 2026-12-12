@@ -39,6 +39,7 @@ def test_report_table_has_the_five_columns() -> None:
 
 
 def test_thresholds_are_read_from_the_config_file() -> None:
+    """`load_thresholds` reads a TOML file like `eval/thresholds.toml`; a missing key raises."""
     pytest.skip(TODO)
 
 

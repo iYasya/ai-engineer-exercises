@@ -9,7 +9,7 @@ from log_analyzer.models import LogRecord
 
 
 def parse_line(line: str) -> LogRecord | None:
-    """Parse `<ISO-8601 timestamp> <LEVEL> <source>: <message>`.
+    """Parse one line in the format described in the README.
 
     Returns `None` for a malformed line (bad timestamp, unknown level, missing `:`)
     instead of raising, so one bad line never stops the run.

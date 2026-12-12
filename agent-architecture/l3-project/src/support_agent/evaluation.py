@@ -51,6 +51,14 @@ class EvalReport:
         return self.successes / self.runs
 
 
+MIN_SUCCESS_RATE = 0.8  # criterion 5: correct end state in at least 80% of runs
+
+
+def meets_threshold(report: EvalReport, minimum: float = MIN_SUCCESS_RATE) -> bool:
+    """True when `report.success_rate >= minimum`: 48 of 60 runs passes, 47 of 60 does not."""
+    return report.success_rate >= minimum
+
+
 @dataclass(frozen=True, slots=True)
 class RunResult:
     """What one run of a scenario produced: the end state and the critical writes the fresh

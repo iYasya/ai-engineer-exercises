@@ -38,3 +38,15 @@ def bitext_to_raw_logs(
     mutate `rows`.
     """
     raise NotImplementedError
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    """`python -m sft_pipeline.make_logs BITEXT.jsonl OUT.jsonl --n-customers 300 --pii-share 0.1
+    --dup-share 0.05 --seed 0`: read a Bitext JSONL (one `{"instruction": ..., "response": ...}`
+    object per line), call `bitext_to_raw_logs` and write the `RawLog` rows as JSONL, the input of
+    `sft-pipeline build`. Returns the exit code; nothing is downloaded here."""
+    raise NotImplementedError
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,13 +1,14 @@
-"""Shared data types. Every example carries its provenance."""
+"""Shared data types. Every synthetic example carries its provenance; real Bitext rows say so."""
 
 from __future__ import annotations
 
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 Complexity = Literal["simple", "medium", "hard"]
+Source = Literal["synthetic", "bitext"]
 
 
 class Dimensions(BaseModel):
@@ -35,11 +36,24 @@ class Provenance(BaseModel):
 
 
 class Example(BaseModel):
+    """One question/answer pair. A generated one (`source="synthetic"`) always has a `Provenance`;
+    a real Bitext row (`source="bitext"`: a seed, a held-out question or a real training row) has
+    none, because nothing generated it."""
+
     id: str  # stable: a hash of the question and the answer, so re-runs do not renumber
     question: str
     category: str  # the Bitext `category` label; the target of the downstream classifier
     answer: str
-    provenance: Provenance
+    source: Source = "synthetic"
+    provenance: Provenance | None = None
+
+    @model_validator(mode="after")
+    def _provenance_matches_source(self) -> Example:
+        if self.source == "synthetic" and self.provenance is None:
+            raise ValueError("a synthetic example needs a provenance")
+        if self.source == "bitext" and self.provenance is not None:
+            raise ValueError("a real Bitext row has no generation provenance")
+        return self
 
 
 class JudgeVerdict(BaseModel):

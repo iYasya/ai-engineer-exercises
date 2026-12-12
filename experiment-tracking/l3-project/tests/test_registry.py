@@ -51,3 +51,9 @@ def test_promoting_current_champion_is_a_noop() -> None:
 def test_decision_reason_is_human_readable() -> None:
     """"""
     pytest.skip(TODO)
+
+
+def test_main_promotes_and_prints_the_reason() -> None:
+    """`main([name, version, "--margin", ...])` with `MLFLOW_TRACKING_URI` set returns 0, moves the
+    alias on a clear win, and prints the decision's reason either way."""
+    pytest.skip(TODO)

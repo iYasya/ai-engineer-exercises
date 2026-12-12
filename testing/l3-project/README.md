@@ -1,8 +1,11 @@
 # testing, level 3 — Test suite for the Document Management API
 
-The level 3 project of the `testing` skill in the tracker. The code under test is
-[`backend-api/l3-project`](../../backend-api/l3-project), installed here as an editable path dependency. The tests need a finished implementation: in the
-backend-api scaffold the stubs raise `NotImplementedError`, so finish that project first.
+The level 3 project of the `testing` skill in the tracker.
+
+**Requires the `backend-api` skill.** The code under test is
+[`backend-api/l3-project`](../../backend-api/l3-project), installed here as an editable path dependency.
+In the backend-api scaffold the stubs raise `NotImplementedError`, so finish that project first: without a
+working backend-api there is nothing to test, and the integration tests cannot pass.
 
 ## Project
 

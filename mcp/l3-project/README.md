@@ -16,7 +16,7 @@ SQLite (stdlib `sqlite3`), pydantic, PyJWT, Starlette, uvicorn, `anthropic` Mess
 - `src/crm_mcp/models.py` — pydantic models; tool return types become the `outputSchema`s.
 - `src/crm_mcp/db.py` — SQLite schema with the same tables as the CRM Assistant database from the tool-calling
   project, `CrmDb.seeded()` (working test data), `CrmDb.open(path)` (working, points at an existing
-  CRM Assistant SQLite file); the parameterised query methods are stubs.
+  CRM Assistant SQLite file; raises `FileNotFoundError` if the file is missing instead of creating an empty one); the parameterised query methods are stubs.
 - `src/crm_mcp/auth.py` — `JwtTokenVerifier`, `auth_settings`, `require_scope`.
 - `src/crm_mcp/audit.py` — `redact`, `logged_call`, `CallRecord`.
 - `src/crm_mcp/server.py` — `create_server` (tools, resources, prompt), `transport_security`,
@@ -38,12 +38,12 @@ and stay in the default run.
 Keycloak is optional for the tests: `mint_token` signs JWTs locally, so the default run needs no
 authorization server. For the real flow of the project (as in Task 6) run Keycloak in Docker, point
 `CRM_MCP_ISSUER` at its realm and replace the shared-secret verifier with its JWKS. Nothing starts it
-for you; a starting point (pin the tag you used in Task 6):
+for you; a starting point (`26.4` is a real tag; use the one you ran in Task 6, see `docker image ls quay.io/keycloak/keycloak`):
 
 ```yaml
 services:
   keycloak:
-    image: quay.io/keycloak/keycloak:26.4   # TODO: the tag from Task 6
+    image: quay.io/keycloak/keycloak:26.4   # or the tag from Task 6
     command: start-dev
     environment:
       KC_BOOTSTRAP_ADMIN_USERNAME: admin

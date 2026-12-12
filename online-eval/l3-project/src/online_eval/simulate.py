@@ -11,6 +11,8 @@ from dataclasses import dataclass, field
 
 from online_eval.models import FeedbackEvent, FeedbackKind, TraceRecord, Variant
 
+MIN_DAYS = 14
+
 
 @dataclass(frozen=True)
 class Ticket:
@@ -58,6 +60,7 @@ def simulate_traffic(
     the FastAPI endpoint (Haiku 5.5) in a real run. An answer is correct when it equals
     `Ticket.label`; feedback is drawn from `feedback_rates` accordingly. Timestamps are
     timezone-aware UTC, spread over the days. The same inputs and `seed` give identical output.
-    Raises `ValueError` for `days < 1`, `users < 1`, no tickets or a missing variant prompt.
+    Raises `ValueError` for `days < MIN_DAYS` (14, as the project text asks), `users < 1`, no
+    tickets or a missing variant prompt.
     """
     raise NotImplementedError

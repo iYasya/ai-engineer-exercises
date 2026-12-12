@@ -79,8 +79,9 @@ def percentile(values: Sequence[float], q: float) -> float:
 
 def summarize(step: StepResult, slo: Slo) -> StepSummary:
     """Request count, p50 and p95 TTFT over successful samples, error rate over all
-    samples, and whether both are within `slo`. A step with no successful sample never meets
-    the SLO."""
+    samples, and whether both are within `slo`: p95 TTFT <= `p95_ttft_s` (inclusive) and error rate
+    strictly below `max_error_rate` (< 1% with the default, so exactly 1% fails). A step with no
+    successful sample never meets the SLO."""
     raise NotImplementedError
 
 

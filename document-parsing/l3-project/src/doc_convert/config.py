@@ -19,9 +19,9 @@ VISION_MODEL_ENV = "DOC_CONVERT_VISION_MODEL"
 class VisionSettings:
     """Parameters of the vision call.
 
-    Haiku 5.5 and Opus 5.5 both reject `temperature` (and `budget_tokens`); thinking is adaptive
-    and counts toward `max_tokens`, so leave room above the page's Markdown; control depth with
-    `effort` (`low` is enough for transcription).
+    Haiku 5.5 and Opus 5.5 both reject non-default `temperature` (and `budget_tokens`); thinking
+    is adaptive and counts toward `max_tokens`, so leave room above the page's Markdown; control
+    depth with `effort` (`low` is enough for transcription).
     """
 
     model: str = DEFAULT_VISION_MODEL

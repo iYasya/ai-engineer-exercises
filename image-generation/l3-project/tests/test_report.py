@@ -39,13 +39,19 @@ def test_render_markdown_columns_are_config_p50_p95_cost_clip() -> None:
     pytest.skip(TODO)
 
 
-def test_measure_config_skips_warmup_and_times_each_call_with_the_timer() -> None:
-    """Use the `service` fixture, `FakeClipScorer` and a scripted timer."""
+def test_measure_config_runs_warmup_extra_and_times_each_call_with_the_timer() -> None:
+    """The warm-up runs are extra (not timed, not counted); every case is timed once.
+
+    Use the `service` fixture, `FakeClipScorer` and a scripted timer."""
     pytest.skip(TODO)
 
 
 def test_measure_config_counts_ten_photos_times_two_scenes() -> None:
-    """20 cases minus the warm-up: `n_images` of the row."""
+    """20 cases give `n_images == 20` whatever `warmup` is (the warm-up runs are extra)."""
+    pytest.skip(TODO)
+
+
+def test_measure_config_rejects_empty_cases_and_negative_warmup() -> None:
     pytest.skip(TODO)
 
 

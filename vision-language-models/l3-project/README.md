@@ -11,7 +11,7 @@ against a vLLM OpenAI-compatible server for Qwen2.5-VL-3B (needs a GPU: a free C
 
 ## Scaffold
 
-- `src/shelf_audit/settings.py` — model ids and the vLLM endpoint (`claude-opus-5-5` for the audit; `claude-haiku-5-5` named for any bulk role).
+- `src/shelf_audit/settings.py` — model ids and the vLLM endpoint (`claude-opus-5-5` for the audit; the project text has no bulk role, so no Haiku id).
 - `src/shelf_audit/models.py` — `BoxFormat`, `PixelBox`, `RawReport`, `ShelfItem`, `ShelfReport`.
 - `src/shelf_audit/geometry.py` — `to_original_pixels`, `iou`.
 - `src/shelf_audit/preprocess.py` — `PreprocessPolicy` (full, resize, tiles, ground_then_crop), `prepare`, `crop_regions`, `merge_tile_items`, `claude_fit_size`

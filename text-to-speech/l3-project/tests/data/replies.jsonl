@@ -1,20 +1,20 @@
-{"text": "Your Kubernetes cluster is ready.", "terms": ["Kubernetes"]}
-{"text": "Sign in with OAuth to continue.", "terms": ["OAuth"]}
-{"text": "The nginx proxy restarted.", "terms": ["nginx"]}
-{"text": "Open the PostgreSQL console.", "terms": ["PostgreSQL"]}
-{"text": "Your SQLAlchemy session expired.", "terms": ["SQLAlchemy"]}
-{"text": "Run the Terraform plan first.", "terms": ["Terraform"]}
-{"text": "Redis is caching your answers.", "terms": ["Redis"]}
-{"text": "The GraphQL endpoint is live.", "terms": ["GraphQL"]}
-{"text": "Check the Grafana dashboard.", "terms": ["Grafana"]}
-{"text": "Your Kafka consumer lagged.", "terms": ["Kafka"]}
-{"text": "Deploy with Kubernetes and Terraform.", "terms": ["Kubernetes", "Terraform"]}
-{"text": "OAuth tokens are stored in Redis.", "terms": ["OAuth", "Redis"]}
-{"text": "The nginx logs show a GraphQL error.", "terms": ["nginx", "GraphQL"]}
-{"text": "PostgreSQL replication is healthy.", "terms": ["PostgreSQL"]}
-{"text": "Grafana reads from Kafka.", "terms": ["Grafana", "Kafka"]}
-{"text": "SQLAlchemy opened a PostgreSQL pool.", "terms": ["SQLAlchemy", "PostgreSQL"]}
-{"text": "Redis and Kafka are both running.", "terms": ["Redis", "Kafka"]}
-{"text": "Restart nginx after the Terraform apply.", "terms": ["nginx", "Terraform"]}
-{"text": "Your OAuth client was created.", "terms": ["OAuth"]}
-{"text": "The Kubernetes node is draining.", "terms": ["Kubernetes"]}
+{"text": "Your Kubernetes deployment finished at 14:30 and all 3 pods are healthy.", "terms": ["Kubernetes"]}
+{"text": "To sign in with OAuth, open Settings, choose Connected apps and press Authorize.", "terms": ["OAuth"]}
+{"text": "The nginx proxy restarted twice today. I checked the logs and found no errors.", "terms": ["nginx"]}
+{"text": "Your PostgreSQL backup finished on March 3 and takes up 4.2 GB.", "terms": ["PostgreSQL"]}
+{"text": "The SQLAlchemy session expired after 30 minutes of inactivity. Please sign in again.", "terms": ["SQLAlchemy"]}
+{"text": "Run the Terraform plan first, then apply it once the changes look right.", "terms": ["Terraform"]}
+{"text": "Redis is caching your answers for one hour, so repeated questions come back faster.", "terms": ["Redis"]}
+{"text": "The GraphQL endpoint is live. Requests are limited to 100 per minute.", "terms": ["GraphQL"]}
+{"text": "I added a Grafana dashboard with the response time of every service.", "terms": ["Grafana"]}
+{"text": "Your Kafka consumer lagged by 5 minutes, so new orders appeared late.", "terms": ["Kafka"]}
+{"text": "Deploy with Kubernetes and Terraform to get the same setup in every region.", "terms": ["Kubernetes", "Terraform"]}
+{"text": "OAuth tokens are stored in Redis and expire after 24 hours.", "terms": ["OAuth", "Redis"]}
+{"text": "The nginx logs show a GraphQL error on the checkout page.", "terms": ["nginx", "GraphQL"]}
+{"text": "PostgreSQL replication is healthy and the replica is 2 seconds behind.", "terms": ["PostgreSQL"]}
+{"text": "Grafana reads its metrics from Kafka, so the charts update every 10 seconds.", "terms": ["Grafana", "Kafka"]}
+{"text": "SQLAlchemy opened a PostgreSQL connection pool with 20 connections.", "terms": ["SQLAlchemy", "PostgreSQL"]}
+{"text": "Redis and Kafka are both running. You can place your order now.", "terms": ["Redis", "Kafka"]}
+{"text": "Restart nginx after the Terraform apply, otherwise the new certificate is not used.", "terms": ["nginx", "Terraform"]}
+{"text": "Your OAuth client was created. Copy the secret now, because it is shown only once.", "terms": ["OAuth"]}
+{"text": "The Kubernetes node is draining and will be back in about 15 minutes.", "terms": ["Kubernetes"]}

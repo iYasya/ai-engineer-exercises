@@ -35,6 +35,11 @@ class Slo(BaseModel):
     itl_s: float = Field(gt=0)
 
 
+# The project's SLO from the task text: p95 TTFT <= 2 s and p95 ITL <= 100 ms. Tests use their own
+# fixture values (see `tests/conftest.py`), so this constant is the one for the real report.
+PROJECT_SLO = Slo(ttft_s=2.0, itl_s=0.1)
+
+
 class RequestSpec(BaseModel):
     request_id: int
     input_tokens: int

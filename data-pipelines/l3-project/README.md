@@ -33,8 +33,9 @@ dlt and DuckDB/Parquet from the skill's tasks are optional here. No LLM is calle
 - `tests/conftest.py` — `at`, `documents`, `issues`, `docs_files` (fake sources), `warehouse`, `watermarks`.
 - `tests/fixtures/` — to be created by you for the integration tests and CI: a few `documents` rows,
   recorded GitHub issues pages (with the `Link` pagination header) and 3–5 FastAPI docs Markdown pages.
-  The default unit run does not need it and never calls the GitHub API.
-- `tests/test_*.py` — a test plan: every test is skipped until you write it. `test_integration.py`
+  The default unit run needs only the recorded issues pages (for the `Link`-pagination test) and never calls the GitHub API.
+- `tests/test_*.py` — a test plan: every test is skipped until you write it. `test_sources.py` holds
+  the offline `Link`-pagination test of the GitHub source and runs by default; `test_integration.py`
   is marked `integration` (it holds the MinIO sensor test too) and is deselected by default (needs
   `docker compose up -d --wait`); run it with `uv run pytest -m integration`.
 

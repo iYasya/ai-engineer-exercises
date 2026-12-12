@@ -19,7 +19,7 @@ it never runs in the default tests.
   `BaselineComparison`.
 - `src/tabular_classifier/device.py` — `resolve_device`, `seed_everything`.
 - `src/tabular_classifier/prepare.py` — `prepare_adult`: fetch adult, map the target to 0/1, one-hot
-  encode, write the numeric CSV.
+  encode, write the numeric CSV; `main` runs it as `uv run python -m tabular_classifier.prepare data/adult.csv`.
 - `src/tabular_classifier/data.py` — `TabularDataset`, `Splits`, `load_splits`, `make_loader`.
 - `src/tabular_classifier/network.py` — `MLP`.
 - `src/tabular_classifier/checkpoint.py` — `Checkpoint`, `save_checkpoint`, `load_checkpoint`.

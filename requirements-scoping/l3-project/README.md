@@ -28,7 +28,9 @@ acceptance-criteria table of the SOW (it feeds `demo.py`).
   implemented (a `messages.parse` call with refusal and `max_tokens` handling), because extraction
   is not what this skill teaches.
 - `src/poc_scoping/metrics.py` — acceptance metrics, criteria checks, `build_report`.
-- `src/poc_scoping/demo.py` — `run_poc`, `format_report`, the CLI.
+- `src/poc_scoping/demo.py` — `run_poc`, `format_report`, the CLI (`main`, with a `__main__` guard):
+  `uv run python -m poc_scoping.demo --test-set data/test_set.jsonl --criteria data/criteria.json`
+  (needs `ANTHROPIC_API_KEY`; exit code 0 when accepted, 1 when not).
 - `data/sample_test_set.jsonl` — two sample emails to show the format. Yours to write: `data/test_set.jsonl`
   (the 50+ labelled emails you declare as agreed with the customer) and `data/raid_log.json`.
 - `tests/conftest.py` — `ScriptedExtractor` (working fake) and the `sample_test_set_path` fixture.

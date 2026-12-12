@@ -16,6 +16,8 @@ judge cost under ~$1, Opus 5.5 is ~$10), trackio or W&B behind a `Tracker` proto
 - `src/preference_tuning/settings.py` — model ids: `JUDGE_MODEL` (Haiku 5.5) and `SFT_MODEL`.
 - `src/preference_tuning/clients.py` — Protocols `ReplyGenerator`, `ReplyScorer`, `PairJudge`, `Tracker`, and the stubs
   `AnthropicPairJudge` (real judge) and `HfReplyGenerator` (SFT model, or SFT + DPO adapter).
+  To use the judge from the llm-as-judge skill for pair building, wrap it in a small class with `description` and a
+  deterministic `score(prompt, reply) -> float` (the judge's grade as a number), and pass it as the `ReplyScorer`.
 - `src/preference_tuning/pairs.py` — `sample_and_score`, `build_pairs`, `validate_pair`, `to_trl_record` (criterion 1).
 - `src/preference_tuning/dataset.py` — `content_hash`, `save_dataset`, `load_dataset` (criterion 1).
 - `src/preference_tuning/train.py` — `DPORunConfig`, `config_params`, `build_trainer_args`, the `DpoBackend` Protocol

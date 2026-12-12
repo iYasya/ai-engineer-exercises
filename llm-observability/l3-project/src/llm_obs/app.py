@@ -21,7 +21,8 @@ def create_app(
 ) -> FastAPI:
     """Build the app. Routes:
 
-    - `POST /chat` `{prompt, feature, user_id?}`: calls the LLM through `traced_complete`,
+    - `POST /chat` `{prompt, feature, user_id?}`: calls the LLM through `traced_complete` with an
+      `LlmRequest` whose model is `llm.DEFAULT_MODEL` (the body has no model field),
       records metrics (including errors, status = error type) and returns `{text}`.
       A provider `LlmError` becomes HTTP 502 and the span is still ended and recorded.
     - `POST /chat/stream` same body: SSE of the text deltas through `traced_stream`; records the

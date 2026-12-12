@@ -8,6 +8,7 @@ every statement must be a constant string with `?` placeholders, never built wit
 from __future__ import annotations
 
 import sqlite3
+from pathlib import Path
 
 from crm_mcp.models import Customer, Order, OrderStatus, Ticket, TicketStatus
 
@@ -59,7 +60,10 @@ class CrmDb:
     @classmethod
     def open(cls, path: str) -> CrmDb:
         """Open an existing SQLite file with the same tables (for example the CRM Assistant
-        database from the tool-calling project) without creating or seeding anything. Works."""
+        database from the tool-calling project) without creating or seeding anything. Works.
+        Raises `FileNotFoundError` when the file does not exist (sqlite3 would create one)."""
+        if path != ":memory:" and not Path(path).is_file():
+            raise FileNotFoundError(path)
         conn = sqlite3.connect(path, check_same_thread=False)
         conn.row_factory = sqlite3.Row
         return cls(conn)

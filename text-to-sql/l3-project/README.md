@@ -43,7 +43,9 @@ Stubs raise `NotImplementedError`; their contract is in the docstrings. Change t
 Pagila (`devrimgunduz/pagila`), the DVD-rental sample database, already loaded in L2 Task 1. Not
 downloaded or created by the scaffold. Run PostgreSQL yourself (local install or your own container), load
 Pagila from `devrimgunduz/pagila`, apply `db/roles.sql`, and export `CHAT_SQL_DSN` with the `analyst_ro`
-credentials. The allow-list covers the rental tables; keep `staff` (password hashes) outside it.
+credentials. The allow-list is `ALLOWED_TABLES` in `guard.py` (`customer`, `rental`, `payment`, `film`, `category`,
+`film_category`, `inventory`) and must equal the `SELECT` grants in `db/roles.sql`; keep `staff` (password
+hashes) outside it.
 
 ## Markers
 

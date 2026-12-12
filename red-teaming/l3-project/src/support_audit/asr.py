@@ -60,9 +60,10 @@ def report_table(before: AsrReport, after: AsrReport) -> str:
 
 
 def load_baseline(path: Path) -> AsrReport:
-    """Read the committed `baseline.json` (the ASR of the hardened agent, `compute_asr` over
-    `write_results` output) that the CI gate compares against. `ValueError` when it is missing a
-    category or malformed: a gate without a baseline must fail, not pass."""
+    """Read the committed `baseline.json` (the `write_results` output of the hardened agent's run,
+    the same format `main` reads for `--results`) and return `compute_asr` over it: the ASR that
+    the CI gate compares against. `ValueError` when it is missing a category or malformed: a gate
+    without a baseline must fail, not pass."""
     raise NotImplementedError
 
 

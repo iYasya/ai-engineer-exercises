@@ -10,7 +10,8 @@ A pipeline that prepares an SFT dataset from raw support logs: a JSONL of 3,000+
 
 ## Scaffold
 
-- `src/sft_pipeline/make_logs.py` — `bitext_to_raw_logs` (Bitext rows to synthetic `RawLog`s with customers, Faker PII, planted duplicates).
+- `src/sft_pipeline/make_logs.py` — `bitext_to_raw_logs` (Bitext rows to synthetic `RawLog`s with customers, Faker PII, planted duplicates) and `main`, run as
+  `uv run python -m sft_pipeline.make_logs bitext.jsonl raw_logs.jsonl --n-customers 300 --pii-share 0.1 --dup-share 0.05`.
 - `src/sft_pipeline/models.py` — `Message`, `RawLog`, `Dialogue`, `validate_messages`, `logs_to_dialogues`.
 - `src/sft_pipeline/filters.py` — `FilterStep` and the filter factories (dedup, near dedup, length,
   PII, quality, decontamination), `ngrams`.

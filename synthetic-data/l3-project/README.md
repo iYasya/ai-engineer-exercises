@@ -12,7 +12,7 @@ these bulk calls; `claude-opus-5-5` would cost about $20+ for the same run). No 
 
 ## Scaffold
 
-- `src/support_synth/models.py` — `Dimensions`, `Provenance`, `Example` (with its `category` label), `JudgeVerdict`, `FilterStat`.
+- `src/support_synth/models.py` — `Dimensions`, `Provenance`, `Example` (with its `category` label; `source` is `synthetic` with a `Provenance`, or `bitext` for a real row with none), `JudgeVerdict`, `FilterStat`.
 - `src/support_synth/config.py` — frozen `GenerationConfig`, `config_hash`, `load_config`.
 - `src/support_synth/client.py` — the `LLMClient` protocol and `AnthropicClient` (stub, live only).
 - `src/support_synth/generate.py` — grid cells, the per-seed plan, `Generator`.

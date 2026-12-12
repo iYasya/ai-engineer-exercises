@@ -5,6 +5,18 @@ from __future__ import annotations
 from collections.abc import Collection
 from dataclasses import dataclass
 
+# The Pagila tables the service may read: keep equal to the SELECT grants in
+# `db/roles.sql`. `staff` (password hashes) and everything else stays outside.
+ALLOWED_TABLES = (
+    "customer",
+    "rental",
+    "payment",
+    "film",
+    "category",
+    "film_category",
+    "inventory",
+)
+
 
 class GuardViolation(Exception):
     """The SQL must not run. `reason` is a short machine-readable code, `message` is safe to

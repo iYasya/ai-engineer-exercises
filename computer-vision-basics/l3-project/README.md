@@ -49,9 +49,9 @@ was locked offline): add it with `uv add --optional vision pycocotools` (or `fas
 
 Outside the scaffold (deliverables you write): a README table with the test macro F1 and the
 linear-probe baseline, the cat and dog AP and mAP@0.5:0.95 on COCO val2017, and the error-analysis
-report (`render_report` produces it).
+report (`render_report` produces it). These are checked by reading the README, not by tests.
 
-Done when no test is skipped and all checks below pass.
+Done when no test is skipped, the README table above holds real numbers and all checks below pass.
 
 ```bash
 uv sync

@@ -15,7 +15,7 @@ returns `words[].start/end`, called over REST with `httpx2`; OpenAI only through
 - `src/call_transcriber/models.py` — `Word`, `SpeakerTurn`, `Transcript`, `ChunkWindow`, `RunMetrics`.
 - `src/call_transcriber/config.py` — `Settings`, `load_settings`. Prices are inputs, no defaults.
 - `src/call_transcriber/engines.py` — `SttEngine` Protocol, `ScriptedEngine` (working fake, returns
-  scripted words overlapping the window), `LocalWhisperEngine`, `ApiEngine`, `build_engine`.
+  scripted words overlapping the window), `LocalWhisperEngine`, `ApiEngine` (reads the key from `DEEPGRAM_API_KEY`), `build_engine`.
 - `src/call_transcriber/diarization.py` — `Diarizer` Protocol, `ScriptedDiarizer` (working fake),
   `PyannoteDiarizer`, `assign_speakers`.
 - `src/call_transcriber/chunking.py` — `plan_chunks`, `merge_chunks`.

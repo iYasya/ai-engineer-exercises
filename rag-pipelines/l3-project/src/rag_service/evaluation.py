@@ -9,6 +9,7 @@ from typing import Literal, Protocol
 
 from anthropic import AsyncAnthropic
 
+from rag_service.config import DEFAULT_JUDGE_MODEL
 from rag_service.models import Answer, Principal
 
 
@@ -38,15 +39,16 @@ class AnthropicJudge:
     """`Judge` over the Messages API (`live` runs only). Use structured output
     (`client.messages.parse(..., output_format=<a pydantic verdict model>)`), not a forced tool.
     Unanswerable cases: `correct=None`; refusals: `faithful=None` without a model call.
-    `model` comes from `Settings.judge_model` (default `claude-haiku-5-5`: judging is a bulk role,
-    one call per eval question). Same request rules as `AnthropicGenerator`: no sampling params,
-    thinking is adaptive and counts toward `max_tokens`, depth via `effort`."""
+    `model` defaults to `DEFAULT_JUDGE_MODEL` (the same constant as `Settings.judge_model`,
+    `claude-haiku-5-5`: judging is a bulk role, one call per eval question). Same request rules as
+    `AnthropicGenerator`: no sampling params, thinking is adaptive and counts toward
+    `max_tokens`, depth via `effort`."""
 
     def __init__(
         self,
         client: AsyncAnthropic,
         *,
-        model: str,
+        model: str = DEFAULT_JUDGE_MODEL,
         max_tokens: int = 16000,
         effort: Literal["low", "medium", "high", "xhigh", "max"] = "medium",
     ) -> None:

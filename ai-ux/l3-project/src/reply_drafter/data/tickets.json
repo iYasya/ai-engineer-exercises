@@ -2,121 +2,121 @@
   {
     "id": "t1",
     "subject": "Refund for a duplicate charge",
-    "body": "I was charged twice for my subscription. How do I get a refund?",
+    "body": "Hi, I was charged twice for my subscription this month, 29.00 on the 3rd and again on the 4th. The second charge is the same amount and the same card. Can you refund it? Order reference SUB-48213.",
     "customer_name": "Dana"
   },
   {
     "id": "t2",
     "subject": "Cancel my order",
-    "body": "I want to cancel my order, I ordered it by mistake.",
+    "body": "I ordered the wrong size by mistake an hour ago (order #20418). I would like to cancel it before it is sent out. Please confirm that nothing will be charged.",
     "customer_name": "Sam"
   },
   {
     "id": "t3",
     "subject": "Invoice copy",
-    "body": "Can you send me a copy of my invoice for last month?",
+    "body": "Could you send me a copy of my invoice for last month? My accountant needs it for the quarterly report and I cannot find the PDF in my emails.",
     "customer_name": "Lee"
   },
   {
     "id": "t4",
     "subject": "Cannot log in",
-    "body": "I can't log in to my account, I forgot the password.",
+    "body": "I can't log in to my account, I forgot the password. I tried the reset link yesterday but I think I used the wrong email address.",
     "customer_name": "Ira"
   },
   {
     "id": "t5",
     "subject": "Card charged twice",
-    "body": "My card was charged twice for the same purchase.",
+    "body": "My card shows two identical charges for the same purchase (order #20377), both from the 12th. One of them should be removed, please check.",
     "customer_name": "Max"
   },
   {
     "id": "t6",
     "subject": "Change shipping address",
-    "body": "I need to change the shipping address on my order.",
+    "body": "I just moved and need to change the shipping address on order #20455. The new address is on Elm Street 14, same city. It has not arrived yet.",
     "customer_name": "Eva"
   },
   {
     "id": "t7",
     "subject": "Where is my refund",
-    "body": "I cancelled an order a week ago and still have no refund.",
+    "body": "I cancelled order #20291 a week ago and the confirmation said I would get my money back, but there is still nothing on my statement. How long does it take?",
     "customer_name": "Tom"
   },
   {
     "id": "t8",
-    "subject": "Payment declined",
-    "body": "My payment was declined at checkout but my card is fine.",
+    "subject": "Payment declined at checkout",
+    "body": "My payment was declined at checkout twice today, but my bank says the card is fine and there are no blocks. Is something wrong on your side?",
     "customer_name": "Zoe"
   },
   {
     "id": "t9",
     "subject": "Need a receipt",
-    "body": "I need a receipt for my last payment for my records.",
+    "body": "I need a receipt for my last payment for my expense records. The order confirmation email does not show the VAT amount.",
     "customer_name": "Ben"
   },
   {
     "id": "t10",
     "subject": "Order cancelled by mistake",
-    "body": "I pressed cancel by mistake, can I undo it?",
+    "body": "I pressed the cancel button on order #20512 by mistake right after paying. Can I undo it, or do I have to order again?",
     "customer_name": "Amy"
   },
   {
     "id": "t11",
-    "subject": "Password reset email",
-    "body": "The password reset email never arrives.",
-    "customer_name": "Joe"
+    "subject": "Password reset email never arrives",
+    "body": "I requested a password reset three times in the last hour and the email never arrives. I checked spam and promotions as well. My address is correct in the account settings.",
+    "customer_name": "Nick"
   },
   {
     "id": "t12",
-    "subject": "Wrong address",
-    "body": "I entered the wrong address, the parcel is not shipped yet.",
-    "customer_name": "Kim"
+    "subject": "Wrong address on my order",
+    "body": "I entered the wrong house number when I ordered (order #20466), it should be 27 and not 72. The status still says processing, so please fix it before it ships.",
+    "customer_name": "Kate"
   },
   {
     "id": "t13",
-    "subject": "Refund amount",
-    "body": "How much will I get back if I return the item?",
-    "customer_name": "Ned"
+    "subject": "How much is the refund",
+    "body": "If I return the jacket from order #20330, how much will I get back? I paid 79.90 including 6.00 shipping, and I want to know if shipping is refunded too.",
+    "customer_name": "Paul"
   },
   {
     "id": "t14",
-    "subject": "Update card",
-    "body": "How do I replace the card on my account?",
-    "customer_name": "Uma"
+    "subject": "Update the card on my account",
+    "body": "My card expires next month. How do I replace it on my account so the next subscription payment does not fail?",
+    "customer_name": "Mia"
   },
   {
     "id": "t15",
-    "subject": "Invoice has wrong name",
-    "body": "The name on my invoice is wrong, how do I change it?",
-    "customer_name": "Roy"
+    "subject": "Invoice has the wrong company name",
+    "body": "The company name on my last invoice is wrong, it shows my old employer. Can you reissue it with Northwind Studio, or tell me where I can change it myself?",
+    "customer_name": "Omar"
   },
   {
     "id": "t16",
     "subject": "Cancel before shipping",
-    "body": "Can I cancel the order if it has not shipped yet?",
-    "customer_name": "Liv"
+    "body": "I would like to cancel order #20521 if it has not shipped yet. If it has already left your warehouse, I will refuse the parcel instead. Which is it?",
+    "customer_name": "Ruth"
   },
   {
     "id": "t17",
-    "subject": "Locked out",
-    "body": "My account is locked after too many login attempts.",
-    "customer_name": "Cal"
+    "subject": "Locked out after login attempts",
+    "body": "My account is locked after too many login attempts, I typed the old password several times. How long until I can try again, or can you unlock it?",
+    "customer_name": "Alex"
   },
   {
     "id": "t18",
-    "subject": "Double payment",
-    "body": "I paid twice for one order, please return one payment.",
-    "customer_name": "Mia"
+    "subject": "Paid twice for one order",
+    "body": "I paid twice for order #20398 because the page froze and I clicked Pay again. Please return one of the two payments to my card.",
+    "customer_name": "Nora"
   },
   {
     "id": "t19",
-    "subject": "Change delivery address",
-    "body": "Please ship my order to my office instead.",
-    "customer_name": "Dan"
+    "subject": "Ship to my office instead",
+    "body": "Please ship order #20540 to my office instead of my home address, I will not be at home this week. The office address is Harbour Road 5, 3rd floor.",
+    "customer_name": "Greg"
   },
   {
     "id": "t20",
-    "subject": "Missing invoice",
-    "body": "I cannot find the invoices page in my account.",
-    "customer_name": "Pia"
+    "subject": "Cannot find my invoices",
+    "body": "I cannot find the invoices page in my account. I looked under Settings and Orders but there is no invoice list anywhere.",
+    "customer_name": "Vera"
   }
 ]

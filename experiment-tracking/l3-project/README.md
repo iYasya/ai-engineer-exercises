@@ -23,7 +23,8 @@ data versions, scikit-learn. No LLM. The scaffold trains on its seeded synthetic
   (criterion 2, default tolerance 0.001).
 - `src/experiment_platform/search.py` — `run_search`, `best_trial_config` (criterion 3).
 - `src/experiment_platform/registry.py` — `register_run_model`, `promote_if_better` (criterion 4: the
-  promotion script that moves the `champion` alias by a margin).
+  promotion script that moves the `champion` alias by a margin; `main` runs it as
+  `uv run python -m experiment_platform.registry MODEL_NAME VERSION --margin 0.005`).
 - `src/experiment_platform/serving.py` — `model_uri`, `AliasModelServer` (criterion 4).
 - `tests/conftest.py` — working fixtures: `client` (MLflow on a throwaway SQLite database, so no
   server and no network), `dataset`, `data_ref` (CSV plus a `.dvc` pointer), `resolver`

@@ -8,8 +8,9 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 # Model ids live here, not inside calls. The API model is the main comparison system, where
-# quality matters, so it stays on Opus 5.5 (no bulk Haiku role in this project). Override per run
-# with the `QLORA_API_MODEL` environment variable if you read it in `main`.
+# quality matters, so it stays on Opus 5.5 (no bulk Haiku role in this project). Nothing in the
+# scaffold reads an environment variable: if you want a per-run override, read `QLORA_API_MODEL`
+# yourself where you build `AnthropicExtractor` (your evaluation entry point) and fall back to this.
 API_MODEL = "claude-opus-5-5"
 
 
@@ -43,9 +44,8 @@ class TrainConfig(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    base_model: (
-        str  # Hub id of a 7-8B causal LM (`Qwen/Qwen2.5-7B-Instruct`), resolved only by `train`
-    )
+    # Hub id of a 7-8B causal LM (`Qwen/Qwen2.5-7B-Instruct`), resolved only by `train`
+    base_model: str
     base_model_revision: str  # commit hash (or tag) of `base_model`, passed as `revision=`
     train_file: Path  # JSONL of `Example`, from the "Fine-tuning data" skill
     val_file: Path

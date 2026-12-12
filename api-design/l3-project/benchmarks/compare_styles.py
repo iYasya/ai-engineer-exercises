@@ -1,7 +1,10 @@
 """Compare REST, gRPC and GraphQL on the same job: classify one document, 1000 times.
 
-Run `uv run python -m benchmarks.compare_styles` (it uses `FakeLlm`, so no API call and no cost; a
-run against `AnthropicLlm` on the bulk model is the learner's choice). Prints the README table:
+Run `uv run python -m benchmarks.compare_styles`. It uses `FakeLlm`, so no API call and no cost,
+and the table then measures only the framework overhead of each contract (routing, serialization,
+transport), not model latency. To include real model time, build the app with
+`AnthropicLlm(AsyncAnthropic())` (bulk model `CLASSIFY_MODEL`; a paid run of 3 x 1000 calls, so
+lower `requests` first) instead of `FakeLlm`. Prints the README table:
 
     style | p50_ms | p95_ms | request_bytes | response_bytes
 """

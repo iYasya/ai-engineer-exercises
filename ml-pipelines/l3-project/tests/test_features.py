@@ -13,8 +13,9 @@ def test_training_and_serving_preprocessing_give_identical_features() -> None:
 
 def test_training_batch_job_and_api_give_identical_features_and_predictions_for_100_rows() -> None:
     """The same 100 rows through `fit_feature_params`/`build_matrix` (training), `batch_score` and
-    the `create_app` endpoint (through `httpx2.ASGITransport`, see `test_scoring.py`): equal
-    feature matrices and equal predictions."""
+    the `create_app` endpoint (an `httpx2.AsyncClient` over `httpx2.ASGITransport`, in an
+    `@pytest.mark.anyio` test, as described in `test_scoring.py`): equal feature matrices and
+    equal predictions."""
     pytest.skip(TODO)
 
 

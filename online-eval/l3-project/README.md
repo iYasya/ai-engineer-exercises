@@ -6,7 +6,7 @@ The level 3 project of the `online-eval` skill in the tracker.
 
 An online evaluation loop for the eval-design ticket classifier behind a FastAPI endpoint (as in Task 2), on simulated traffic: a script replays Bitext tickets as requests from synthetic users over 14+ days and generates explicit and implicit feedback (thumbs down, regeneration, escalation) more often when the answer does not match the Bitext label: (1) every answer is logged in PostgreSQL with a trace id, versions and variant, and the feedback is linked to it; (2) a daily job samples traces (random, with negative feedback and with a triggered guardrail) into a review queue and runs an LLM judge calibrated on 50+ of your labels, as in llm-as-judge, and a dashboard (a SQL view or a notebook chart) shows the daily pass rate per prompt version; (3) an A/B test of two prompts is run with a pre-registered plan (primary and guardrail metrics, randomisation unit, sample size from a power analysis), an SRM check and a written conclusion with the difference in negative-feedback rate and its 95% confidence interval; (4) reviewed failures are exported into the eval-design offline golden set with a new dataset version. (Paid API, ~$1–3 with a cheap model such as Haiku 5.5 for the classifier and the judge.)
 
-**Stack:** PostgreSQL (`psycopg` 3), `anthropic` async SDK (`claude-haiku-5-5` for the classifier and the judge, both bulk
+**Stack:** FastAPI, PostgreSQL (`psycopg` 3), `anthropic` async SDK (`claude-haiku-5-5` for the classifier and the judge, both bulk
 roles; set in `config.py`, override with `CLASSIFIER_MODEL` / `JUDGE_MODEL`), pydantic, `scipy` (chi-square), `asyncio`. The feature under evaluation is the `eval-design` Bitext
 ticket classifier behind a FastAPI endpoint, on simulated traffic; swap it if you evaluate another
 feature.
@@ -15,8 +15,10 @@ feature.
 
 - `src/online_eval/config.py` — classifier and judge model ids (`claude-haiku-5-5`, env overrides),
   `effort`, `max_tokens`.
+- `src/online_eval/api.py` — `create_app`: the classifier behind FastAPI (`POST /classify` logs the
+  answer before replying, `POST /feedback`, `GET /health/live`) and its request/response models.
 - `src/online_eval/simulate.py` — `simulate_traffic`: Bitext tickets replayed as synthetic users over
-  14+ days, feedback that depends on whether the answer matches the label.
+  14+ days (`MIN_DAYS`; fewer raises `ValueError`), feedback that depends on whether the answer matches the label.
 - `src/online_eval/models.py` — `TraceRecord`, `FeedbackEvent` / `FeedbackKind` (explicit and
   implicit), `Variant`, `ReviewItem`, `JudgeVerdict`, `DailyPassRate`.
 - `src/online_eval/store.py` — the `TraceStore` protocol and a working `InMemoryTraceStore` fake.

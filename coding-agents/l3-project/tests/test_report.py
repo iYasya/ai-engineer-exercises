@@ -40,6 +40,11 @@ def test_failure_counts_only_cover_unsolved_records() -> None:
     pytest.skip(TODO)
 
 
+def test_failure_counts_include_every_kind_with_zero() -> None:
+    """Records with only LOOPED failures: all six `FailureKind` keys are present, five of them 0."""
+    pytest.skip(TODO)
+
+
 def test_compare_reports_deltas_between_two_runs() -> None:
     pytest.skip(TODO)
 

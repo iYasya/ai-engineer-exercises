@@ -17,7 +17,7 @@ works as LangGraph nodes too (add the dependency yourself).
   defaults above. No model id appears inline in a call.
 - `src/support_agent/models.py` — `AgentState` (JSON-serialisable run state), `PendingAction`,
   status and stop-reason literals.
-- `src/support_agent/backends.py` — `KnowledgeBase` (keyword search over the Task 7 FAQ files, `from_directory(data/faq)`), `FakeOrdersApi`
+- `src/support_agent/backends.py` — `KnowledgeBase` (keyword search over the Task 7 FAQ files; copy your 10 Markdown files into `data/faq/` — the folder is not shipped — and load them with `from_directory(Path("data/faq"))`), `FakeOrdersApi`
   (records executed critical writes, `fail_next(n)`), `FakeHelpdesk`: test infrastructure, already working.
 - `src/support_agent/checkpoint.py` — `Checkpointer` protocol, a working `InMemoryCheckpointer` for unit
   tests, and a `PostgresCheckpointer` stub with `SCHEMA_SQL` to fill in.
@@ -26,7 +26,7 @@ works as LangGraph nodes too (add the dependency yourself).
 - `src/support_agent/agent.py` — `SupportAgent.start` / `resume`, `Decision`.
 - `src/support_agent/workflow.py` — `run_fixed_workflow`, the non-agentic baseline.
 - `src/support_agent/evaluation.py` — `Scenario`, empty `SCENARIOS` (you write the 20), `RunResult`,
-  `Runner`, `Pricing`, `run_cost_usd`, `evaluate`, `latency_percentile`, `format_comparison_table`.
+  `Runner`, `Pricing`, `run_cost_usd`, `evaluate`, `meets_threshold` (the 80% check), `latency_percentile`, `format_comparison_table`.
 - `tests/conftest.py` — `scripted_client` (the model is always a scripted fake), `text_reply`, fixtures
   for the backends and the checkpointer.
 - `tests/test_*.py` — a test plan, one file per criterion: every test is skipped until you write it.

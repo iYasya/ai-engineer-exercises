@@ -1,0 +1,131 @@
+[
+  {
+    "id": "q1",
+    "text": "How do I declare a path parameter with a type and what happens on a wrong type?",
+    "checklist": [
+      "path parameters are declared in the path string and as function arguments",
+      "the type is validated",
+      "a wrong type returns a 422 error"
+    ]
+  },
+  {
+    "id": "q2",
+    "text": "How are query parameters made optional with a default value?",
+    "checklist": [
+      "a default value makes the parameter optional",
+      "None as the default means not required"
+    ]
+  },
+  {
+    "id": "q3",
+    "text": "How does FastAPI validate a request body with Pydantic models?",
+    "checklist": [
+      "the body is declared as a Pydantic model parameter",
+      "invalid bodies return 422 with error details"
+    ]
+  },
+  {
+    "id": "q4",
+    "text": "What is dependency injection in FastAPI and how do I use Depends?",
+    "checklist": [
+      "Depends declares a dependency",
+      "dependencies can be reused across routes",
+      "dependencies can have sub-dependencies"
+    ]
+  },
+  {
+    "id": "q5",
+    "text": "How do I run code at application startup and shutdown?",
+    "checklist": [
+      "lifespan handler",
+      "code before yield runs at startup",
+      "code after yield runs at shutdown"
+    ]
+  },
+  {
+    "id": "q6",
+    "text": "How do I return a custom HTTP error from an endpoint?",
+    "checklist": [
+      "raise HTTPException",
+      "status_code and detail are set"
+    ]
+  },
+  {
+    "id": "q7",
+    "text": "How are background tasks scheduled after a response is sent?",
+    "checklist": [
+      "BackgroundTasks parameter",
+      "add_task",
+      "tasks run after the response"
+    ]
+  },
+  {
+    "id": "q8",
+    "text": "How do I protect an endpoint with OAuth2 and a bearer token?",
+    "checklist": [
+      "OAuth2PasswordBearer",
+      "the token is read from the Authorization header",
+      "unauthenticated requests return 401"
+    ]
+  },
+  {
+    "id": "q9",
+    "text": "How do I enable CORS for a frontend on another origin?",
+    "checklist": [
+      "CORSMiddleware",
+      "allowed origins are listed explicitly"
+    ]
+  },
+  {
+    "id": "q10",
+    "text": "How do I test an endpoint without starting a server?",
+    "checklist": [
+      "TestClient",
+      "requests go to the app in-process"
+    ]
+  },
+  {
+    "id": "q11",
+    "text": "What is the difference between async def and def path operations?",
+    "checklist": [
+      "async def runs on the event loop",
+      "def runs in a threadpool",
+      "blocking calls belong in def"
+    ]
+  },
+  {
+    "id": "q12",
+    "text": "How do I document an endpoint with response models and status codes?",
+    "checklist": [
+      "response_model filters the output",
+      "status_code sets the default code",
+      "docs are generated at /docs"
+    ]
+  },
+  {
+    "id": "q13",
+    "text": "How do I split a large application into several files?",
+    "checklist": [
+      "APIRouter",
+      "include_router",
+      "prefix and tags"
+    ]
+  },
+  {
+    "id": "q14",
+    "text": "How do I read and set cookies and headers?",
+    "checklist": [
+      "Cookie and Header parameters",
+      "Response sets cookies and headers"
+    ]
+  },
+  {
+    "id": "q15",
+    "text": "How do I upload a file?",
+    "checklist": [
+      "UploadFile",
+      "python-multipart is required",
+      "File() declares the parameter"
+    ]
+  }
+]

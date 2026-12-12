@@ -59,7 +59,13 @@ class LabelledQuery:
     def kind(self) -> QueryKind:
         """ "photo" when `image_bytes` is set, else `language`. `ValueError` for a text query
         without a language or a query with neither text nor image."""
-        raise NotImplementedError
+        if self.image_bytes is not None:
+            return "photo"
+        if self.text is None:
+            raise ValueError(f"query {self.query_id} has neither text nor image")
+        if self.language is None:
+            raise ValueError(f"text query {self.query_id} has no language")
+        return self.language
 
 
 @dataclass(frozen=True)

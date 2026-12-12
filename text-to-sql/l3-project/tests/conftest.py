@@ -18,10 +18,8 @@ from anthropic.resources.messages import AsyncMessages
 from anthropic.types import Message, ParsedMessage, ParsedTextBlock, TextBlock, Usage
 
 from chat_sql.answer import ModelDraft
-from chat_sql.guard import SqlGuard
+from chat_sql.guard import ALLOWED_TABLES, SqlGuard
 from chat_sql.schema import ColumnInfo, KeywordEmbedder, TableInfo
-
-ALLOWED = ["customer", "rental", "payment", "film"]
 
 
 def text_reply(text: str) -> Message:
@@ -71,7 +69,7 @@ def scripted_client() -> Callable[..., MagicMock]:
 
 @pytest.fixture
 def guard() -> SqlGuard:
-    return SqlGuard(ALLOWED)
+    return SqlGuard(ALLOWED_TABLES)
 
 
 @pytest.fixture

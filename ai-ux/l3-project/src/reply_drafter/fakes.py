@@ -115,8 +115,9 @@ class InMemoryDraftStore:
 
 
 def load_tickets() -> list[Ticket]:
-    """The 20 helpdesk tickets from `data/tickets.json`. The rows shipped are Bitext-style
-    placeholders; replace them with 20 rows exported from the Bitext customer-support dataset."""
+    """The 20 helpdesk tickets from `data/tickets.json`. The rows shipped are realistic
+    stand-ins in the style of Bitext customer-support rows; replace them with 20 rows exported
+    from the Bitext customer-support dataset if you want."""
     raw = files("reply_drafter").joinpath("data/tickets.json").read_text(encoding="utf-8")
     return [Ticket.model_validate(row) for row in json.loads(raw)]
 

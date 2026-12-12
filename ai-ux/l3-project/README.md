@@ -10,7 +10,7 @@ over SSE, Stop cancels the provider request, and the waiting, streaming, done, s
 states are explicit; (2) every draft shows the sources it used and can be edited before sending, and
 nothing is sent without an explicit user action; (3) any applied AI change can be reverted with
 undo; (4) 4 failure modes (timeout, refusal, guardrail, empty retrieval) are covered by backend
-tests and one Playwright e2e test each, and every failure state has a next-step button. 
+tests and one Playwright e2e test each, and every failure state has a next-step button.
 (Paid API, < $0.1.)
 
 **Stack:** Python backend, `anthropic` Messages API streaming (model id in `config.py`: the draft is the
@@ -24,7 +24,8 @@ Playwright e2e tests are yours to add (for an HTTP layer add FastAPI or similar 
   `FailureKind`, `NextStep`, `FailureState` and the stream events (`StreamEvent` union).
 - `src/reply_drafter/config.py` — `DRAFT_MODEL` (model id, env-overridable).
 - `src/reply_drafter/data/tickets.json`, `data/faq.json` — the 20 tickets and the 6 FAQ documents; the
-  tickets shipped are Bitext-style placeholders, replace them with 20 real Bitext rows.
+  tickets shipped are realistic stand-ins in the style of Bitext customer-support rows (order numbers,
+  amounts, two or three sentences each); replace them with 20 real Bitext rows if you want.
 - `src/reply_drafter/errors.py` — `ProviderTimeout`, `ProviderRefusal`, `GuardrailBlocked`,
   `NoSourcesFound`, `NotConfirmed`.
 - `src/reply_drafter/ports.py` — Protocols: `DraftModel`, `Retriever`, `Guardrail`, `Helpdesk`,

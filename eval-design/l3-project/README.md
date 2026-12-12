@@ -28,7 +28,7 @@ one, keeping the shape input / reference / tags. Source tags are `bitext`, `edge
   `leaked_into_prompt`.
 - `src/ticket_evals/error_analysis.py` — `TraceNote`, `FailureMode`, `validate_taxonomy`,
   `mode_frequencies`.
-- `src/ticket_evals/metrics.py` — exact match, set F1, JSON schema validity, forbidden phrases and the
+- `src/ticket_evals/metrics.py` — exact match, JSON schema validity and the
   per-case `Metric` classes built on them (category and intent exact match, schema validity).
 - `src/ticket_evals/stats.py` — `bootstrap_ci`, `paired_bootstrap`, `mcnemar_exact`, `cohens_kappa`,
   `required_sample_size`.

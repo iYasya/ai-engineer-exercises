@@ -31,10 +31,6 @@ def test_empty_input_writes_nothing() -> None:
     pytest.skip(TODO)
 
 
-def test_online_and_batch_predictions_match_for_100_rows() -> None:
-    pytest.skip(TODO)
-
-
 def test_api_rejects_invalid_row_with_422() -> None:
     pytest.skip(TODO)
 

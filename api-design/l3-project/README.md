@@ -29,7 +29,9 @@ port (`claude-opus-5-5` for answers, `claude-haiku-5-5` for the 1000 classificat
 - `src/doc_service/graphql_bff/schema.py` — Strawberry types, `Context` with a DataLoader, a classify
   mutation, a subscription, query limits and `build_schema()`.
 - `benchmarks/compare_styles.py` — stub that runs the classification through each contract and
-  prints the README table (criterion 5); `tests/test_benchmark.py` plans its checks.
+  prints the README table (criterion 5); `tests/test_benchmark.py` plans its checks. By default
+  it runs with `FakeLlm`, so the table measures framework overhead only; switch to `AnthropicLlm`
+  (see the module docstring) to include model latency.
 - `tests/conftest.py` — seeded `InMemoryStore` (30 documents), `FakeLlm`, ASGI `client`.
 - `tests/test_*.py` — a test plan: every test is skipped until you write it.
 

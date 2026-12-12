@@ -11,7 +11,7 @@ LogLevel = Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]
 
 @dataclass(frozen=True, slots=True)
 class LogRecord:
-    """One parsed line: `<ISO-8601 timestamp> <LEVEL> <source>: <message>`."""
+    """One parsed line (format: see the README)."""
 
     timestamp: datetime
     level: LogLevel

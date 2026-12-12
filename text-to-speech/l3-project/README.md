@@ -25,8 +25,9 @@ is a provider API (`gpt-transcribe` through `HttpSttClient`) or local `faster-wh
   `build_app_from_env` for `uv run uvicorn reply_narration.app:build_app_from_env --factory`.
 - `tests/fakes.py` — working test infrastructure: `FakeTtsProvider` (text as UTF-8 bytes in chunks,
   configurable failures), `FakeStt` (decodes them back), `InMemoryAudioStore`, `FakeClock`.
-- `tests/data/replies.jsonl` — placeholder: 20 test replies, each with the domain `terms` it contains
-  (replace them with your own replies and dictionary terms; the round-trip test reads this file).
+- `tests/data/replies.jsonl` — 20 starter replies in the voice of a support assistant, each with the domain `terms` it
+  contains (10 distinct terms; extend or replace them with your own replies and dictionary terms; the
+  round-trip test reads this file).
 - `tests/conftest.py` — fixtures over the fakes; build the service and app fixtures yourself.
 - `tests/test_*.py` — a test plan: every test is skipped until you write it.
 

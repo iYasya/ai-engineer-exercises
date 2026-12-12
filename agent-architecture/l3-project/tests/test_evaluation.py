@@ -26,7 +26,7 @@ def test_success_rate_is_successes_over_runs_with_a_scripted_runner() -> None:
 
 
 def test_threshold_check_passes_at_80_percent_and_fails_below() -> None:
-    """Pure: 48 of 60 runs passes, 47 of 60 does not."""
+    """Pure, through `meets_threshold`: 48 of 60 runs passes, 47 of 60 does not."""
     pytest.skip(TODO)
 
 

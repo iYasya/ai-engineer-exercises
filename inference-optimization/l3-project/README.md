@@ -21,7 +21,8 @@ only tests marked `live` need it.
 ## Scaffold
 
 - `src/inference_report/models.py` — `LengthDistribution`, `Slo`, `RequestSpec`, `RequestResult`,
-  `ServerConfig`, `ConfigReport`. No default numbers or prices: you fill them from your workload.
+  `ServerConfig`, `ConfigReport`, and `PROJECT_SLO` (p95 TTFT 2 s, p95 ITL 100 ms: the project's targets;
+  the test fixture uses different numbers). No other default numbers or prices: you fill them from your workload.
 - `src/inference_report/workload.py` — `sample_requests`, `arrival_times` (seeded, Poisson).
 - `src/inference_report/client.py` — `StreamingClient` Protocol; `FakeEngine`, a deterministic analytic
   engine with virtual time, a FIFO slot limit and optional prefix caching (test infrastructure, already

@@ -14,6 +14,11 @@ def test_load_abo_listings_reads_main_image_and_title() -> None:
     pytest.skip(TODO)
 
 
+def test_load_alternate_image_returns_another_image_of_the_same_listing() -> None:
+    """Not the main image; `LookupError` when the listing has only one image."""
+    pytest.skip(TODO)
+
+
 def test_load_image_applies_exif_orientation() -> None:
     pytest.skip(TODO)
 

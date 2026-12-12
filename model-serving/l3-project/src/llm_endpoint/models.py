@@ -25,7 +25,8 @@ class StepResult:
 
 @dataclass(frozen=True)
 class Slo:
-    """`p95_ttft_s` is the limit; `max_error_rate` is the allowed share of failed requests."""
+    """`p95_ttft_s` is the limit; `max_error_rate` is the allowed share of failed requests;
+    the error check is strict (error rate < `max_error_rate`), the TTFT check is inclusive (<=)."""
 
     p95_ttft_s: float
     max_error_rate: float

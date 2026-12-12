@@ -11,6 +11,12 @@ def test_labelled_queries_file_has_at_least_100_unique_queries() -> None:
     pytest.skip(TODO)
 
 
+def test_conversational_file_loads_15_cases_with_history_and_qrels() -> None:
+    """`data/conversational.jsonl` loads through `load_labelled_queries`: 15 unique cases, each
+    with a non-empty `history` and `relevant`."""
+    pytest.skip(TODO)
+
+
 def test_every_qrel_points_to_a_chunk_in_the_corpus() -> None:
     pytest.skip(TODO)
 

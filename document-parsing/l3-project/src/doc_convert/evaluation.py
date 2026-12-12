@@ -22,6 +22,10 @@ class EvalPage:
     expected_route: str | None = None
 
 
+DEFAULT_THRESHOLDS_PATH = Path("eval/thresholds.toml")
+DEFAULT_MANIFEST_PATH = Path("eval/manifest.json")
+
+
 @dataclass(frozen=True, slots=True)
 class EvalThresholds:
     """Pass bars read from the config file, not hard-coded in the CI step."""
@@ -57,7 +61,9 @@ class EvalReport:
 
 
 def load_thresholds(config: Path) -> EvalThresholds:
-    """Read the thresholds from the config file. Raises `ValueError` when a key is missing."""
+    """Read the thresholds from the TOML config file (`DEFAULT_THRESHOLDS_PATH`,
+    `eval/thresholds.toml`, which you create) with the keys `max_cer`, `min_table_accuracy` and
+    `max_reading_order_errors`. Raises `ValueError` when a key is missing."""
     raise NotImplementedError
 
 
@@ -79,7 +85,8 @@ async def run_eval(pages: list[EvalPage], root: Path, engines: PdfEngines) -> Ev
 
 
 def main(argv: list[str] | None = None) -> int:
-    """CLI used by CI: run the eval, print the table, return 0 if it passes the thresholds and
+    """CLI used by CI (`--manifest` default `eval/manifest.json`, `--thresholds` default
+    `eval/thresholds.toml`): run the eval, print the table, return 0 if it passes the thresholds and
     1 otherwise (so the workflow step fails). Add an
     `if __name__ == "__main__": raise SystemExit(main())` block: without it
     `python -m doc_convert.evaluation` (the CI step) imports the module and exits 0."""

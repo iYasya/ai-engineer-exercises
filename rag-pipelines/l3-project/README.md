@@ -13,7 +13,7 @@ pydantic. `ingestion.py` may wrap the `chunking-ingestion` package instead of re
 ## Scaffold
 
 - `src/rag_service/models.py` — `Principal`, `SourceDocument`, `Chunk`, `ScoredChunk`, `Citation`, `Answer`.
-- `src/rag_service/config.py` — `Settings` (answer model `model`, bulk `judge_model`) from `RAG_*` environment variables or `.env`; the token
+- `src/rag_service/config.py` — `Settings` (answer model `model`, bulk `judge_model`; `DEFAULT_JUDGE_MODEL` is also the `AnthropicJudge` default) from `RAG_*` environment variables or `.env`; the token
   prices (`RAG_PRICE_INPUT_PER_MTOK`, `RAG_PRICE_OUTPUT_PER_MTOK`) have no default, set them from
   the current price list.
 - `src/rag_service/protocols.py` — ports: `Embedder`, `Reranker`, `VectorStore`, `Generator`.

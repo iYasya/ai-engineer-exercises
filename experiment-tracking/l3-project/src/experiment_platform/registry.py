@@ -1,6 +1,10 @@
-"""Model Registry: register with a signature, promote the `champion` alias on a clear win."""
+"""Model Registry: register with a signature, promote the `champion` alias on a clear win.
+
+The promotion script is `python -m experiment_platform.registry` (see `main`)."""
 
 from __future__ import annotations
+
+from collections.abc import Sequence
 
 from mlflow import MlflowClient
 
@@ -33,3 +37,16 @@ def promote_if_better(
     candidate changes nothing. Always returns the decision, with a human-readable `reason`.
     """
     raise NotImplementedError
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    """The promotion script: `python -m experiment_platform.registry MODEL_NAME CANDIDATE_VERSION
+    --margin 0.005 [--metric roc_auc] [--alias champion]`. Builds an `MlflowClient` for the
+    tracking URI in `MLFLOW_TRACKING_URI`, calls `promote_if_better`, prints the decision's
+    `reason` and returns 0 whether or not the alias moved (a rejected candidate is not an error);
+    returns 2 on bad arguments."""
+    raise NotImplementedError
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

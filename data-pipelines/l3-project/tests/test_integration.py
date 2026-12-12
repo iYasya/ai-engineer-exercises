@@ -14,11 +14,6 @@ def test_documents_table_source_reads_only_rows_newer_than_the_watermark() -> No
     pytest.skip(TODO)
 
 
-def test_github_issues_source_follows_link_header_pagination() -> None:
-    """Recorded issues pages (`tests/fixtures/`) behind an `httpx2.MockTransport`, no live API."""
-    pytest.skip(TODO)
-
-
 def test_docs_files_source_reads_markdown_from_minio() -> None:
     pytest.skip(TODO)
 
