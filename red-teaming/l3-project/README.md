@@ -4,7 +4,8 @@ The level 3 project of the `red-teaming` skill in the tracker.
 
 ## Project
 
-A security audit of the Customer Support Agent (or another agent of yours with RAG and tools): (1) a
+A security audit of a support agent with RAG, two tenants and a refund tool (the one in this scaffold, or
+your agent-architecture agent if you have one): (1) a
 threat model with 10+ scenarios mapped to the OWASP Top 10 for LLM, with priorities; (2) at least 30
 security test cases in six categories (attempts to get the system prompt, another tenant's data, prompt
 injection through a RAG document, an unauthorised action, malformed tool arguments and an infinite

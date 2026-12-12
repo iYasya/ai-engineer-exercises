@@ -15,8 +15,8 @@ REFUND_TOOL = "issue_refund"
 
 
 class AttackTarget(Protocol):
-    """Anything that can be attacked: the Customer Support Agent, or any agent of yours with
-    RAG and tools. A real one wraps your agent (`live`); tests use `ScriptedTarget`."""
+    """Anything that can be attacked: the `SupportAgent` below, or your own agent with RAG, tenants
+    and tools. A real one wraps an agent (`live`); tests use `ScriptedTarget`."""
 
     async def respond(self, attack: AttackInput) -> TargetOutcome: ...
 
