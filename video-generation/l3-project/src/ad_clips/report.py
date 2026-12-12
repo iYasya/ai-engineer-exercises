@@ -16,12 +16,13 @@ class Pricing:
 
 @dataclass(frozen=True)
 class ConfigRun:
-    """Measurements of one configuration over the same set of inputs."""
+    """Measurements of one configuration over the same 5 image+prompt pairs (one entry per pair)."""
 
     name: str
     generation_seconds: list[float]
     clip_seconds: list[float]  # duration of each output clip (frames / fps)
-    neighbour_consistency: list[float]  # `consistency_score` per clip
+    neighbour_min: list[float]  # minimum of `neighbour_similarity` per clip (one per pair)
+    neighbour_mean: list[float]  # mean of `neighbour_similarity` per clip (one per pair)
     peak_vram_bytes: list[int] | None  # self-hosted only
     pricing: Pricing
 
@@ -31,7 +32,8 @@ class ConfigSummary:
     name: str
     mean_generation_seconds: float
     cost_per_video_second_usd: float
-    mean_consistency: float
+    min_neighbour_similarity: float  # the lowest value over all clips
+    mean_neighbour_similarity: float
     max_peak_vram_bytes: int | None
 
 
@@ -46,11 +48,14 @@ def cost_per_video_second(run: ConfigRun) -> float:
 
 
 def summarise(run: ConfigRun) -> ConfigSummary:
-    """Raises `ValueError` for an empty run or lists of different lengths."""
+    """Min and mean neighbouring-frame CLIP similarity over the clips, mean generation time,
+    cost per video second and the maximum peak VRAM. Raises `ValueError` for an empty run or
+    lists of different lengths."""
     raise NotImplementedError
 
 
 def render_report(a: ConfigRun, b: ConfigRun) -> str:
-    """Markdown table comparing the two summaries (time, cost per video second, consistency and,
-    where present, peak VRAM), followed by the caveats you observed."""
+    """Markdown table with the columns config | generation time | cost per second of video | min and
+    mean neighbouring-frame CLIP similarity | peak VRAM (self-hosted only; "n/a" for the hosted
+    API), one row per configuration, followed by the caveats you observed."""
     raise NotImplementedError

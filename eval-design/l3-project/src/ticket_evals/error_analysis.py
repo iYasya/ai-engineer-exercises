@@ -18,7 +18,7 @@ class TraceNote(BaseModel):
 
 
 class FailureMode(BaseModel):
-    """A named group of notes, e.g. "refund request labelled as billing/low priority"."""
+    """A named group of notes, e.g. "refund request labelled as ORDER/track_order"."""
 
     name: str
     definition: str

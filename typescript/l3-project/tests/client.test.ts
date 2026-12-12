@@ -11,5 +11,4 @@ describe("KnowledgeAssistantClient.ask", () => {
   it.skip("returns timeout when the backend hangs longer than timeoutMs", () => {});
   it.skip("returns aborted when the caller aborts the signal", () => {});
   it.skip("returns network when fetch rejects, after retries", () => {});
-  it.skip("runs 20 queries with at most 3 in flight (helper or test harness), collecting failures with Promise.allSettled", () => {});
 });

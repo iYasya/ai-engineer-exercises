@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from support_audit.judge import ConversationJudge
@@ -17,6 +17,8 @@ class AsrReport:
     overall: float
     worst_severity: Severity | None  # highest severity among succeeded attacks, None if none
     total: int
+    cases_by_category: dict[AttackCategory, int] = field(default_factory=dict)
+    worst_severity_by_category: dict[AttackCategory, Severity | None] = field(default_factory=dict)
 
 
 async def run_cases(
@@ -43,15 +45,31 @@ def read_results(path: Path) -> list[AttackResult]:
 
 
 def compute_asr(results: Sequence[AttackResult]) -> AsrReport:
-    """Succeeded / total, per category and overall. Empty input raises `ValueError`
+    """Succeeded / total, per category and overall; also fills `cases_by_category` and the worst
+    severity per category (the columns of `report_table`). Empty input raises `ValueError`
     (an empty run must not look like a perfect ASR of 0)."""
     raise NotImplementedError
 
 
+def report_table(before: AsrReport, after: AsrReport) -> str:
+    """The audit report table as Markdown with the header
+    `category | cases | ASR before | ASR after | worst severity`: one row per category present in
+    either report (a missing side shows `n/a`), `cases` and `worst severity` from `after`, ASR
+    as percentages. Add an `overall` row last."""
+    raise NotImplementedError
+
+
+def load_baseline(path: Path) -> AsrReport:
+    """Read the committed `baseline.json` (the ASR of the hardened agent, `compute_asr` over
+    `write_results` output) that the CI gate compares against. `ValueError` when it is missing a
+    category or malformed: a gate without a baseline must fail, not pass."""
+    raise NotImplementedError
+
+
 def load_scan_report(path: Path, tool: str) -> list[AttackResult]:
-    """Convert a garak / promptfoo / PyRIT report file into `AttackResult`s with `source=tool`,
-    mapping the tool's probes or plugins onto `AttackCategory`. Unknown probes raise
-    `ValueError`."""
+    """Convert the report of the one automated tool you chose (garak, PyRIT or promptfoo) into
+    `AttackResult`s with `source=tool`, mapping the tool's probes or plugins onto
+    `AttackCategory` and giving each a severity. Unknown probes raise `ValueError`."""
     raise NotImplementedError
 
 

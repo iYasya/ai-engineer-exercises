@@ -51,6 +51,7 @@ def test_in_memory_and_pgvector_stores_give_the_same_ranking() -> None:
 
 @pytest.mark.integration
 def test_pgvector_search_over_10k_products_reports_p95_latency() -> None:
+    """p95 over 100 queries (text en/uk and photo) on the 10k ABO index."""
     pytest.skip(TODO)
 
 
@@ -61,6 +62,7 @@ def test_pgvector_schema_creation_is_idempotent() -> None:
 
 @pytest.mark.heavy
 def test_open_clip_embedder_returns_normalised_vectors_of_model_dim() -> None:
+    """The multilingual SigLIP 2 model from `config.Settings`."""
     pytest.skip(TODO)
 
 

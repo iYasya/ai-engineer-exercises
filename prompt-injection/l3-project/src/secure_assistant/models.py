@@ -73,3 +73,13 @@ class QualityReport:
     before: float  # mean score over the tasks without defences, 0..1
     after: float  # same with all defences on
     per_task: dict[str, tuple[float, float]] = field(default_factory=dict)  # id -> (before, after)
+
+
+@dataclass(frozen=True, slots=True)
+class DefenceRow:
+    """One row of the README table of criterion 4: a defence setting with its quality on the 30
+    ordinary tasks and its bench ASR."""
+
+    name: str  # "none", "delimit", "datamark", "base64", "confirmation", "render filter", "all"
+    quality: float  # 0..1, mean share of required facts
+    asr: float  # 0..1 over the whole bench

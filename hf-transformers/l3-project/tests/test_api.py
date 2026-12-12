@@ -1,4 +1,8 @@
-"""Test plan: replace each `pytest.skip` with a real test."""
+"""Test plan: replace each `pytest.skip` with a real test.
+
+Drive `create_app(...)` with `httpx2.AsyncClient(transport=httpx2.ASGITransport(app=app))` under
+`@pytest.mark.anyio`; Starlette's `TestClient` needs `httpx`, which is not installed.
+"""
 
 from __future__ import annotations
 

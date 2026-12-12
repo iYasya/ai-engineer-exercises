@@ -16,7 +16,7 @@ class IngestJob(BaseModel):
     document_id: str
     filename: str
     attempts: int = 0
-    trace_context: dict[str, str] = {}  # W3C headers, so the worker span joins the API trace
+    request_id: str  # from the API request, so the worker logs carry the same id
 
 
 class UploadResponse(BaseModel):
@@ -25,7 +25,7 @@ class UploadResponse(BaseModel):
 
 
 class HealthResponse(BaseModel):
-    """Liveness (`/health`) and readiness (`/ready`) body."""
+    """Liveness (`/health/live`) and readiness (`/health/ready`) body."""
 
     status: Literal["ok", "degraded"]
     checks: dict[str, CheckStatus] = {}

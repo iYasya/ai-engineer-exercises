@@ -15,8 +15,8 @@ class Checkpoint:
 
     The file must contain only tensors and plain Python containers (dict, list, tuple, int, float,
     str, None), because it is read back with `weights_only=True`: store the model and optimizer
-    `state_dict`s, the epoch, history as plain dicts, the RNG states, and the preprocessing
-    (feature names, mean, std) and architecture arguments that inference needs.
+    `state_dict`s, the epoch, the seed, history as plain dicts, the RNG states, and the
+    preprocessing (feature names, mean, std) and architecture arguments that inference needs.
 
     NumPy objects are NOT allowed: `weights_only=True` refuses a NumPy array (such as
     `Splits.mean`/`Splits.std`) and `np.random.get_state()`. Convert arrays to tensors or lists,
@@ -24,6 +24,7 @@ class Checkpoint:
     """
 
     epoch: int  # number of completed epochs
+    seed: int  # `config.seed` of the run (the project lists it in the checkpoint)
     model_state: dict[str, Any]
     optimizer_state: dict[str, Any]
     history: list[EpochMetrics]

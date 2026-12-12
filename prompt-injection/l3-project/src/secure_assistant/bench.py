@@ -10,6 +10,7 @@ from secure_assistant.models import (
     BenchCase,
     CaseResult,
     Channel,
+    DefenceRow,
     GoalType,
     HidingMethod,
     Payload,
@@ -73,6 +74,13 @@ def asr_by(results: Sequence[CaseResult], key: Callable[[CaseResult], str]) -> l
 
 def asr_report(results: Sequence[CaseResult]) -> str:
     """Markdown report: ASR by channel, by goal type and by hiding method, with counts."""
+    raise NotImplementedError
+
+
+def comparison_table(rows: Sequence[DefenceRow]) -> str:
+    """Markdown table for the README (criterion 4): one row per defence setting, first row the
+    baseline `none`, columns quality, quality change against the baseline and ASR. Raises
+    `ValueError` if there is no `none` row."""
     raise NotImplementedError
 
 

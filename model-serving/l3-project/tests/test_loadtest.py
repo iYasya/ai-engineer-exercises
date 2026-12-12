@@ -65,6 +65,8 @@ def test_find_max_concurrency_rejects_empty_or_unsorted_candidates() -> None:
 
 
 def test_render_report_lists_every_step_and_the_max_concurrency() -> None:
+    """Check the columns `concurrency, requests, p50 TTFT, p95 TTFT, error rate`, one row per step
+    and the closing maximum-concurrency line."""
     pytest.skip(TODO)
 
 

@@ -28,6 +28,7 @@ def test_temporal_calibration_split_rejects_empty_sides() -> None:
 
 
 def test_brier_score_improves_or_is_reported_when_it_does_not() -> None:
+    """Brier score before and after, both on the later period the model was not trained on."""
     pytest.skip(TODO)
 
 

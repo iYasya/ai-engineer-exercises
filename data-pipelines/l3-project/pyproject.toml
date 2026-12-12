@@ -12,7 +12,7 @@ dependencies = [
 # Real backends and the orchestrator. Unit tests need none of them (everything sits behind Protocols).
 backends = [
     "psycopg[binary]>=3.3.10",
-    "httpx>=0.29.0",
+    "httpx2>=2.18.1",
     "boto3>=1.44.23",
 ]
 orchestrator = [
@@ -46,7 +46,7 @@ files = ["src", "tests"]
 plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
-module = ["psycopg.*", "httpx.*", "boto3.*", "botocore.*", "dagster.*"]
+module = ["psycopg.*", "httpx2.*", "boto3.*", "botocore.*", "dagster.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

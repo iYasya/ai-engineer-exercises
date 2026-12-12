@@ -115,7 +115,7 @@ def seeded_window(
     baseline_id: str,
     canary_id: str,
     *,
-    n: int = 100,
+    n: int = 200,
     canary_error_rate: float = 0.0,
     canary_judge_pass_rate: float = 0.9,
     canary_latency_ms: float = 800.0,

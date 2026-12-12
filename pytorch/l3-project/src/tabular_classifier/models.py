@@ -44,6 +44,6 @@ class BaselineComparison:
     baseline: ClassificationMetrics
 
     def to_markdown(self) -> str:
-        """A table with one row per model and the columns accuracy and macro F1, ready to paste
-        into the README."""
+        """A table with the columns model | accuracy | macro F1 and one row per model, ready
+        to paste into the README."""
         raise NotImplementedError

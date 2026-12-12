@@ -48,6 +48,7 @@ def test_backend_and_frontend_payloads_parse_to_the_same_event() -> None:
     pytest.skip(TODO)
 
 
-def test_every_demo_event_joins_a_trace_except_the_orphans() -> None:
-    """Runs sql/schema_check.sql on the seeded data."""
+def test_every_demo_event_joins_a_trace() -> None:
+    """Runs sql/schema_check.sql on the seeded data: 100% of events join a trace. Then insert one
+    event with an unknown `trace_id` by hand: the check reports it as the only orphan."""
     pytest.skip(TODO)

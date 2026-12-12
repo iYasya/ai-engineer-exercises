@@ -7,7 +7,12 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+# Model ids live here, not inline in calls. The drafter is the main answer role where quality
+# matters, so it stays Opus 5.5 (thinking cannot be disabled and counts toward `max_tokens`; use
+# `effort`, no `temperature`). The online judge is a bulk role (it scores many served replies), so
+# it defaults to Haiku 5.5.
 DEFAULT_MODEL_SNAPSHOT = "claude-opus-5-5"
+JUDGE_MODEL = "claude-haiku-5-5"
 
 
 class Frozen(BaseModel):

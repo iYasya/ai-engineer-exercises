@@ -17,3 +17,7 @@ def test_report_never_mixes_versions_in_one_series() -> None:
 
 def test_report_version_without_data_says_no_data() -> None:
     pytest.skip(TODO)
+
+
+def test_report_table_columns_are_week_psi_per_top_feature_precision_recall() -> None:
+    pytest.skip(TODO)

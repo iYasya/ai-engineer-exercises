@@ -58,11 +58,11 @@ def test_login_against_keycloak_in_docker() -> None:
 
 
 def test_http_jwks_provider_caches_and_refetches_on_force_refresh() -> None:
-    """Drive `HttpJwksProvider` with `httpx.MockTransport` and a fake clock (no network)."""
+    """Drive `HttpJwksProvider` with `httpx2.MockTransport` and a fake clock (no network)."""
     pytest.skip(TODO)
 
 
 def test_exchange_code_sends_verifier_and_rejects_error_response() -> None:
-    """`exchange_code` over `httpx.MockTransport`: form body has `code_verifier`;
+    """`exchange_code` over `httpx2.MockTransport`: form body has `code_verifier`;
     an `invalid_grant` response raises `TokenRejectedError`."""
     pytest.skip(TODO)

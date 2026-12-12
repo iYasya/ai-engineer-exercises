@@ -5,6 +5,7 @@ as_of = "TODO: YYYY-MM-DD"
 [usd_per_million_input_tokens]
 # "tiktoken:o200k_base" = TODO
 # "hf:gpt2" = TODO
+# "hf:Qwen/Qwen2.5-0.5B" = 0.0   # self-hosted: no API price
 # "anthropic:claude-opus-5-5" = TODO
 
 [context_window_tokens]

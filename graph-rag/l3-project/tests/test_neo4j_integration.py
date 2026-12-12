@@ -9,7 +9,9 @@ pytestmark = pytest.mark.integration
 TODO = "not written yet"
 
 
-def test_cypher_neighbours_path_and_aggregation_on_the_hand_built_graph() -> None:
+def test_neo4j_local_search_matches_in_memory_on_project_graph() -> None:
+    """Index a small project-like graph into both stores; `LocalGraphRetriever` returns the same
+    entities and relations within the hop limit."""
     pytest.skip(TODO)
 
 

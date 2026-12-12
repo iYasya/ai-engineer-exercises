@@ -26,10 +26,10 @@ def test_malformed_traceparent_starts_a_new_trace_without_failing() -> None:
 
 
 async def test_post_jobs_then_worker_gives_http_queue_llm_in_one_trace() -> None:
-    """Drive the app with httpx's ASGI transport, then run the worker once."""
+    """Drive the app with httpx2's ASGI transport, then run the worker once."""
     pytest.skip(TODO)
 
 
 async def test_post_chat_stream_records_ttft_and_an_llm_span_under_the_http_span() -> None:
-    """SSE via httpx's ASGI transport; the TTFT histogram gets one point."""
+    """SSE via httpx2's ASGI transport; the TTFT histogram gets one point."""
     pytest.skip(TODO)

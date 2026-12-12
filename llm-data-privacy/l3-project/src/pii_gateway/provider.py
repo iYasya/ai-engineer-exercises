@@ -7,7 +7,9 @@ from typing import Literal, Protocol
 
 import anthropic
 
-DEFAULT_MODEL = "claude-opus-5-5"
+from pii_gateway.config import PROVIDER_EFFORT, PROVIDER_MAX_TOKENS, PROVIDER_MODEL
+
+DEFAULT_MODEL = PROVIDER_MODEL
 
 
 @dataclass(frozen=True, slots=True)
@@ -39,17 +41,20 @@ class AnthropicProvider:
         self,
         client: anthropic.AsyncAnthropic,
         *,
-        max_tokens: int = 16000,
-        effort: Literal["low", "medium", "high", "xhigh", "max"] = "medium",
+        max_tokens: int = PROVIDER_MAX_TOKENS,
+        effort: Literal["low", "medium", "high", "xhigh", "max"] = PROVIDER_EFFORT,
     ) -> None:
         self._client = client
-        self._max_tokens = max_tokens  # thinking counts toward it on Opus 5.5
+        self._max_tokens = max_tokens  # with Opus 5.5 thinking counts toward it: use ~16000
         self._effort = effort
 
     async def complete(self, request: ProviderRequest) -> ProviderResponse:
         """One `messages.create` call with `output_config={"effort": ...}` (no `temperature`, no
-        thinking budget: both 400 on Opus 5.5). Join the `text` blocks; raise on a `refusal`
-        stop reason. Usage comes from `response.usage`."""
+        `budget_tokens`: both 400 on Haiku 5.5 and Opus 5.5). With the Haiku default also send
+        `thinking={"type": "disabled"}`; omit it for Opus 5.5, where it is a 400, and send at
+        least 16000 `max_tokens` there (its thinking counts toward the limit).
+        Join the `text` blocks; raise on a `refusal` stop reason.
+        Usage comes from `response.usage`."""
         raise NotImplementedError
 
 

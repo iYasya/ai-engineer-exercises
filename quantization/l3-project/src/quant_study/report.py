@@ -19,8 +19,9 @@ def recommend(
     quality: Sequence[QualityRow],
     threshold: float,
 ) -> Recommendation:
-    """Pick the best variant whose relative quality drop vs the baseline (first row) is at most
-    `threshold` overall AND in every segment. "Best" is the highest throughput; ties go to lower
-    memory. If only the baseline qualifies, recommend it and say so in `rationale`.
+    """Pick the best variant whose accuracy drop vs the baseline (first row) is at most
+    `threshold` (absolute, 0.02 = 2 pp, the documented default) in every segment
+    (ag_news class). "Best" is the highest throughput; ties go to lower memory.
+    If only the baseline qualifies, recommend it and say so in `rationale`.
     Raises `ValueError` on an empty or mismatched input."""
     raise NotImplementedError

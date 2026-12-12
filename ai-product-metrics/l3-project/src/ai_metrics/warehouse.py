@@ -39,7 +39,6 @@ CREATE TABLE eligible_users (
     user_id TEXT NOT NULL,
     feature TEXT NOT NULL,
     segment TEXT NOT NULL,
-    in_holdout INTEGER NOT NULL DEFAULT 0,
     PRIMARY KEY (user_id, feature)
 );
 CREATE TABLE complaints (
@@ -87,10 +86,11 @@ def run_sql_model(
 def seed_demo_data(conn: sqlite3.Connection, *, seed: int = 0) -> None:
     """Fill the tables with a deterministic demo dataset for the tests.
 
-    Must include: users in two segments, a holdout group, users who opted in (self-selection:
-    opt-in users complete more tasks even without AI), events for four weeks, every event joined
-    to a trace, a few orphan events (trace_id with no trace) for the join check to find, a known
-    true AI effect on task time (a module constant the holdout test compares against), some
-    guardrail-blocked traces and some complaints.
+    Must include: 500 users in two segments (`free` and `pro`), 8 weeks of events, every event
+    joined to a trace (the trace-join check must find 100%, so no orphans), some guardrail-blocked
+    traces and some complaints. Two `prompt_version`s around a release date in the middle of the
+    window: after the release acceptance rises, but `task_completed` durations do not improve
+    (the proxy metric moves opposite to the outcome, for the release review of part 4). Export the
+    release date and the two versions as module constants.
     """
     raise NotImplementedError

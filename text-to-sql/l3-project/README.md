@@ -4,14 +4,15 @@ The level 3 project of the `text-to-sql` skill in the tracker.
 
 ## Project
 
-A "chat with your analytics DB" service over a PostgreSQL demo database (Pagila or a generated
-e-commerce schema): (1) queries run under a read-only role with `statement_timeout`, `sqlglot` does the
-validation, and tests prove that write attempts, multi-statements and access to tables outside the
-allow-list are rejected; (2) schema linking and a store of verified question → SQL pairs from which
-few-shot examples are selected; (3) an eval set of 50+ questions labelled by difficulty (single table,
-joins, grouped aggregations, nested queries) with an execution-accuracy report for each category; (4) an
-answer contains the SQL, a result table and a short explanation, and for an ambiguous question the
-service asks a clarifying question instead of guessing.
+A "chat with your analytics DB" service over Pagila (`devrimgunduz/pagila`) in PostgreSQL: (1)
+queries run under a read-only role with `statement_timeout`, `sqlglot` does the validation, and
+tests prove that write attempts, multi-statements and access to tables outside the allow-list are
+rejected; (2) schema linking and a store of verified question → SQL pairs from which few-shot
+examples are selected; (3) an eval set of 50+ questions (extending the 20 from Task 3) labelled by
+difficulty (single table, joins, grouped aggregations, nested queries) with a report table `category
+| questions | execution_accuracy`; (4) an answer contains the SQL, a result table and a short
+explanation, and for an ambiguous question the service asks a clarifying question instead of
+guessing, checked on 5+ ambiguous questions in the eval set. (Paid API, ~$2.)
 
 **Stack:** PostgreSQL, `sqlglot`, `psycopg` (async), `anthropic` Messages API (default model
 `claude-opus-5-5`), pydantic.
@@ -24,10 +25,13 @@ service asks a clarifying question instead of guessing.
   protocol and `KeywordEmbedder` (a deterministic bag-of-words embedder, test infrastructure, already working).
 - `src/chat_sql/store.py` — `VerifiedPairStore` and few-shot selection.
 - `src/chat_sql/answer.py` — `SqlAnswer` / `Clarification` answer model, `ModelDraft`, `TextToSqlService.ask`.
-- `src/chat_sql/evalset.py` — `EvalCase` file format, `rows_match`, `run_eval`, `EvalReport`.
-- `db/schema.sql`, `db/roles.sql` — skeletons with TODOs for the demo schema and the `analyst_ro` role.
-- `eval/examples.jsonl` — three example eval rows (the 50+ are yours to write, including at least one
-  ambiguous question); `eval/verified_pairs.example.jsonl` — one example verified pair.
+- `src/chat_sql/evalset.py` — `EvalCase` file format, `rows_match`, `run_eval`, `EvalReport` and its
+  `format_table` (the `category | questions | execution_accuracy` report table).
+- `db/roles.sql` — a skeleton with TODOs for the `analyst_ro` role on Pagila (the schema itself comes from
+  Pagila, there is no schema file to write).
+- `eval/examples.jsonl` — three example eval rows on Pagila tables (the 50+ are yours to write: extend the
+  20 questions from L2 Task 3, with at least 5 ambiguous ones); `eval/verified_pairs.example.jsonl` — one
+  example verified pair.
 - `tests/conftest.py` — `scripted_client` (scripts `messages.create` and `messages.parse`),
   `text_reply`, `draft_reply`, `guard`, `tables`, `embedder`, `dsn` (working fixtures).
 - `tests/test_*.py` — a test plan: every test is skipped until you write it.
@@ -36,9 +40,10 @@ Stubs raise `NotImplementedError`; their contract is in the docstrings. Change t
 
 ## Demo database
 
-Not downloaded or created by the scaffold. Run PostgreSQL yourself (local install or your own
-container), load either Pagila or your own generated e-commerce data into `db/schema.sql`, apply
-`db/roles.sql`, and export `CHAT_SQL_DSN` with the `analyst_ro` credentials.
+Pagila (`devrimgunduz/pagila`), the DVD-rental sample database, already loaded in L2 Task 1. Not
+downloaded or created by the scaffold. Run PostgreSQL yourself (local install or your own container), load
+Pagila from `devrimgunduz/pagila`, apply `db/roles.sql`, and export `CHAT_SQL_DSN` with the `analyst_ro`
+credentials. The allow-list covers the rental tables; keep `staff` (password hashes) outside it.
 
 ## Markers
 

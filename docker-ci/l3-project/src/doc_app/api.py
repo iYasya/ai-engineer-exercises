@@ -1,4 +1,4 @@
-"""FastAPI app: health, readiness and document upload that enqueues ingestion."""
+"""FastAPI app: health, readiness, metrics and document upload that enqueues ingestion."""
 
 from __future__ import annotations
 
@@ -19,13 +19,16 @@ def create_app(
     """Build the app with injected dependencies (no globals, so tests pass fakes).
 
     Routes:
-    - `GET /health` - liveness: 200 `HealthResponse(status="ok")` without touching dependencies.
-    - `GET /ready` - readiness: runs every check in `checks` (e.g. `postgres`, `redis`), each
+    - `GET /health/live` - liveness: 200 `HealthResponse(status="ok")`, no dependency touched.
+    - `GET /health/ready` - readiness: runs every check in `checks` (`postgres`, `redis`), each
       with a short timeout; 200 if all pass, else 503 with the failing names in `checks`.
       A slow or raising check counts as `down`, it never makes the endpoint hang or 500.
+    - `GET /metrics` - the Prometheus registry in text format (LLM latency, tokens, cost).
+    - A middleware binds `X-Request-ID` (or `new_request_id()`), echoes it in the response and
+      logs one JSON line per request.
     - `POST /documents` - multipart upload: `store.save_document`, enqueues an `IngestJob`
-      (with trace context) and returns 202 `UploadResponse`. 503 if the queue is unavailable;
-      413/422 for an empty or oversized file.
+      with the current `request_id` and returns 202 `UploadResponse`. 503 if the queue is
+      unavailable; 413/422 for an empty or oversized file.
     """
     raise NotImplementedError
 

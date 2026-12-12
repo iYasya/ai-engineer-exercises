@@ -1,4 +1,7 @@
-"""Download the dataset into ./data (run: `uv run python scripts/fetch_data.py`)."""
+"""Download the Amazon Reviews 2023 `All_Beauty` data into ./data/reviews.csv.
+
+Run: `uv sync --extra fetch && uv run python scripts/fetch_data.py`.
+"""
 
 from __future__ import annotations
 

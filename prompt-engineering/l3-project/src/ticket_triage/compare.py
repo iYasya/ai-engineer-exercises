@@ -20,9 +20,8 @@ def load_dataset(path: Path) -> list[LabelledTicket]:
 class EvalReport:
     version: str
     total: int
-    category_accuracy: float
-    priority_accuracy: float
-    format_errors: int  # answers that did not parse
+    accuracy: float  # share of tickets whose `<category>` equals the label
+    format_errors: int  # answers that did not parse, were cut off, or had a bad `<summary>`
     per_category: dict[Category, float] = field(default_factory=dict)  # recall per true category
     misses: list[str] = field(default_factory=list)  # ids of wrong answers
 
@@ -35,7 +34,8 @@ async def evaluate(
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    """`triage-compare V1 V2 [--dataset eval/dataset.jsonl]`: a side-by-side table of both
-    `EvalReport`s and the tickets where the versions disagree. Builds an `AnthropicLLM`
+    """`triage-compare V1 V2 [--dataset eval/dataset.jsonl]`: prints the table
+    `version | accuracy | format_errors` with one row per version, then the tickets where the
+    versions disagree. Builds an `AnthropicLLM`
     and the registry from `prompts/` and `prompts.toml`. Exit code 0."""
     raise NotImplementedError

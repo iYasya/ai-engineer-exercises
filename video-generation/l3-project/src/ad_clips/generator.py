@@ -86,7 +86,7 @@ class FakeVideoGenerator:
 
 
 class DiffusersGenerator:
-    """Open model on an own GPU via diffusers (for example an I2V pipeline of CogVideoX or Wan).
+    """Open model on an own GPU via diffusers (LTX-Video, `LTXImageToVideoPipeline`, as in task 4).
 
     Needs the `gpu` extra; import torch and diffusers lazily inside methods so that importing this
     module works without them.

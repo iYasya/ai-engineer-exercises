@@ -7,7 +7,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any, Protocol
 
-import httpx
+import httpx2
 import jwt
 from cryptography.hazmat.primitives.asymmetric import rsa
 
@@ -51,7 +51,7 @@ class HttpJwksProvider:
     def __init__(
         self,
         jwks_uri: str,
-        http: httpx.AsyncClient,
+        http: httpx2.AsyncClient,
         *,
         ttl_s: float = 3600.0,
         clock: Callable[[], float] = time.monotonic,
@@ -64,7 +64,7 @@ class HttpJwksProvider:
     async def get_signing_key(self, kid: str, *, force_refresh: bool = False) -> Any:
         """Return the key for `kid` from the cached JWKS (`jwt.PyJWK(...).key`). Fetch when the
         cache is empty, older than `ttl_s` or `force_refresh` is set. Raises `KeyError` for an
-        unknown `kid` and `httpx.HTTPError` when the fetch fails."""
+        unknown `kid` and `httpx2.HTTPError` when the fetch fails."""
         raise NotImplementedError
 
 
@@ -79,7 +79,7 @@ class TokenSet:
 
 
 async def exchange_code(
-    http: httpx.AsyncClient,
+    http: httpx2.AsyncClient,
     token_endpoint: str,
     *,
     client_id: str,

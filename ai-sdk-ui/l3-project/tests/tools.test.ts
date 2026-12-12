@@ -1,9 +1,9 @@
-/** Test plan (project point 2): at least three tools with Zod schemas. Call tool `execute` functions directly with `FakeOpsData`. */
+/** Test plan (project point 2): at least four tools with Zod schemas. Call tool `execute` functions directly with `FakeOpsData`. */
 import { describe, it } from "vitest";
 import { TODO } from "./helpers";
 
 describe("tools: schemas, permissions, rendering inputs", () => {
-  it.skip("there are at least three tools, each with an inputSchema", () => {
+  it.skip("there are at least four tools, two of them in MUTATING_TOOLS, each with an inputSchema", () => {
     throw new Error(TODO);
   });
 

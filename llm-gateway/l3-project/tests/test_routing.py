@@ -32,6 +32,8 @@ def test_failed_probe_after_cooldown_cools_down_again() -> None:
 
 
 def test_fault_injection_traffic_moves_to_healthy_deployment_and_returns() -> None:
+    """Two deployments of one model (the real provider and a local mock you can stop): stop one
+    with `FaultyUpstream`, traffic moves to the other, and returns after cooldown."""
     pytest.skip(TODO)
 
 

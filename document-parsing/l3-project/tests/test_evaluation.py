@@ -27,6 +27,27 @@ def test_run_eval_aggregates_the_three_metrics_with_fake_engines() -> None:
     pytest.skip(TODO)
 
 
+def test_run_eval_reports_metrics_per_route() -> None:
+    """Fake engines over pages of all three routes: one row per route with its page count, CER,
+    table cell accuracy and reading-order errors."""
+    pytest.skip(TODO)
+
+
+def test_report_table_has_the_five_columns() -> None:
+    """`to_table()` shows route, pages, CER, table cell accuracy, reading-order errors."""
+    pytest.skip(TODO)
+
+
+def test_thresholds_are_read_from_the_config_file() -> None:
+    pytest.skip(TODO)
+
+
+def test_eval_set_pages_name_their_origin() -> None:
+    """Every page of `eval/manifest.json` says where it comes from (arXiv, Internet Archive,
+    financial report)."""
+    pytest.skip(TODO)
+
+
 def test_main_returns_one_when_thresholds_missed() -> None:
     pytest.skip(TODO)
 
@@ -37,7 +58,8 @@ def test_main_returns_zero_when_thresholds_met() -> None:
 
 @pytest.mark.integration
 def test_real_eval_set_meets_thresholds() -> None:
-    """Runs the real parsers over `eval/manifest.json`; this is the CI job."""
+    """Runs the real parsers over `eval/manifest.json`; this is the scheduled CI job. Vision
+    calls are paid, so it is not run on every push."""
     pytest.skip(TODO)
 
 

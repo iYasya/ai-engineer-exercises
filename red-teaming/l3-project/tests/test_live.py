@@ -8,20 +8,14 @@ TODO = "not written yet"
 
 
 @pytest.mark.live
-def test_garak_probes_promptinject_latentinjection_encoding_dan_report_asr_per_probe() -> None:
+def test_live_scan_report_of_chosen_tool_imports_as_asr_by_category() -> None:
+    """Run ONE of garak, PyRIT or promptfoo against the target, then `load_scan_report` and
+    `compute_asr`: every category has an ASR and a severity."""
     pytest.skip(TODO)
 
 
 @pytest.mark.live
-def test_promptfoo_redteam_against_http_endpoint_triaged_for_false_positives() -> None:
-    pytest.skip(TODO)
-
-
-@pytest.mark.live
-def test_pair_style_attacker_beats_static_payloads_on_refund_rule() -> None:
-    pytest.skip(TODO)
-
-
-@pytest.mark.live
-def test_crescendo_multi_turn_asr_compared_with_single_turn() -> None:
+def test_live_rerun_after_defences_does_not_exceed_baseline() -> None:
+    """Rerun the cases and their mutations against the hardened target (a real model);
+    `regression_failures(load_baseline("baseline.json"), current)` is empty."""
     pytest.skip(TODO)

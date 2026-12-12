@@ -9,8 +9,9 @@ def sample_requests(dist: LengthDistribution, n: int, seed: int) -> list[Request
     """Draw `n` requests from `dist`.
 
     Same `(dist, n, seed)` must give the same list. Lengths are clipped to the distribution's
-    bounds and every input is at least `shared_prefix_tokens` long. Raises ValueError for n < 1
-    or inconsistent bounds (min > max).
+    bounds. About `shared_prefix_fraction` of the requests (drawn with the same seed) carry
+    `shared_prefix_tokens` and have an input at least that long; the rest carry 0. Raises
+    ValueError for n < 1 or inconsistent bounds (min > max).
     """
     raise NotImplementedError
 

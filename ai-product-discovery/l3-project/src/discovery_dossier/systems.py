@@ -7,9 +7,20 @@ from typing import Protocol
 
 from anthropic import AsyncAnthropic
 
+from discovery_dossier.config import CHEAP_MODEL
 from discovery_dossier.models import LabelledExample, Prediction, RunResult
 
-DEFAULT_MODEL = "claude-opus-5-5"
+# Keyword rules for the Bitext customer-support categories, UPPERCASE as in the dataset.
+# Cancelling an order is `ORDER` (intent `cancel_order`), not `CANCEL` (cancellation fees).
+# A starting point: extend it after reading the misses. Label -> lowercase keywords.
+SEED_RULES: dict[str, list[str]] = {
+    "ORDER": ["cancel my order", "cancel the order", "change my order"],
+    "REFUND": ["refund", "money back"],
+    "INVOICE": ["invoice", "receipt"],
+    "PAYMENT": ["payment", "card", "charge"],
+    "SHIPPING": ["shipping address", "shipping"],
+    "ACCOUNT": ["log in", "login", "password", "account"],
+}
 
 
 class Categoriser(Protocol):
@@ -46,7 +57,7 @@ class ModelCategoriser:
         *,
         prompt: str,
         labels: Sequence[str],
-        model: str = DEFAULT_MODEL,
+        model: str = CHEAP_MODEL,
     ) -> None:
         self.client = client
         self.prompt = prompt
@@ -61,10 +72,14 @@ class ModelCategoriser:
         with `label=None`. An API failure becomes a `Prediction` with `error` set instead of
         raising, so one bad call does not abort a whole run.
 
-        On `claude-opus-5-5`: no `temperature` (rejected with 400), thinking is always on and counts
-        toward `max_tokens` (use ~16000 and set `output_config={"effort": ...}`), and forced
-        `tool_choice` is rejected: get the label with `messages.parse(output_format=...)`.
-        Thinking tokens are billed as output, so they belong in `output_tokens`.
+        Model ids come from `config` (`CHEAP_MODEL` default, `STRONG_MODEL` for the second system
+        of the spike). Both are Claude 5.5 models: no `temperature` (a non-default value is
+        rejected with 400) and adaptive thinking is on by default and counts toward `max_tokens`.
+        On `claude-opus-5-5` thinking cannot be disabled: use ~16000 `max_tokens` and
+        `output_config={"effort": ...}`; on `claude-haiku-5-5` (a bulk classifier, `effort` "low")
+        a few thousand is enough. Forced `tool_choice` is rejected on Opus: get the label with
+        `messages.parse(output_format=...)`. Thinking tokens are billed as output, so they belong
+        in `output_tokens`.
         """
         raise NotImplementedError
 

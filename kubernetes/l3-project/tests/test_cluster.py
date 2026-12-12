@@ -24,6 +24,9 @@ def test_rollout_restart_under_load_breaks_zero_streams() -> None:
 
 
 def test_hpa_scales_up_under_load_and_back_down_without_errors() -> None:
+    """Run `load/k6.js` (50 VUs, 5 min) against the fake provider and sample replicas, in-flight
+    requests, p95 and errors every minute (the scale table). Assert at least 4 replicas at the
+    peak, 2 replicas at the end and 0 errors."""
     pytest.skip(TODO)
 
 

@@ -27,6 +27,10 @@ def test_model_categoriser_turns_api_error_into_error_prediction() -> None:
     pytest.skip(TODO)
 
 
+def test_model_categoriser_defaults_to_the_cheap_model_from_config() -> None:
+    pytest.skip(TODO)
+
+
 def test_run_system_keeps_example_order_and_one_prediction_each() -> None:
     pytest.skip(TODO)
 
@@ -37,7 +41,8 @@ def test_run_system_respects_concurrency_limit() -> None:
 
 @pytest.mark.live
 def test_live_spike_runs_two_models_on_the_labelled_set() -> None:
-    """Real `AsyncAnthropic()`: `run_system` with two `ModelCategoriser`s (two model ids) and the
+    """Real `AsyncAnthropic()`: `run_system` with two `ModelCategoriser`s (`config.CHEAP_MODEL` and
+    `config.STRONG_MODEL`) and the
     `RulesBaseline` over your 100+ examples; every example gets one prediction with token usage.
     Needs ANTHROPIC_API_KEY (or `ant auth login`); costs money."""
     pytest.skip(TODO)

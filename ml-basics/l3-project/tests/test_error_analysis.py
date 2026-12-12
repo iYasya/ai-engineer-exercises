@@ -12,6 +12,7 @@ def test_collect_errors_returns_only_misclassified_rows() -> None:
 
 
 def test_collect_errors_has_the_documented_columns() -> None:
+    """Exactly `text, true, predicted, probability, cause`, in this order; `cause` is empty."""
     pytest.skip(TODO)
 
 
@@ -24,7 +25,7 @@ def test_collect_errors_raises_when_fewer_than_min_errors() -> None:
     pytest.skip(TODO)
 
 
-def test_collect_errors_confidence_is_nan_without_predict_proba() -> None:
+def test_collect_errors_probability_is_nan_without_predict_proba() -> None:
     pytest.skip(TODO)
 
 

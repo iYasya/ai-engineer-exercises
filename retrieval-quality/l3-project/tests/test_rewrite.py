@@ -40,6 +40,16 @@ def test_anthropic_text_model_sends_system_and_user_and_joins_text() -> None:
     pytest.skip(TODO)
 
 
-def test_llm_reranker_scores_in_input_order_and_unparsable_is_zero() -> None:
-    """Drive it with `ScriptedTextModel`."""
+def test_cross_encoder_reranker_scores_in_input_order() -> None:
+    """Inject a fake `CrossEncoder` (monkeypatch the lazy import); no model download."""
+    pytest.skip(TODO)
+
+
+def test_cross_encoder_reranker_empty_input_returns_empty_list() -> None:
+    pytest.skip(TODO)
+
+
+def test_rewrite_report_has_raw_standalone_and_multi_query_rows() -> None:
+    """The table `mode | recall@5` over the 15 conversational cases has exactly the rows raw,
+    standalone and multi-query, each with a recall@5 value."""
     pytest.skip(TODO)

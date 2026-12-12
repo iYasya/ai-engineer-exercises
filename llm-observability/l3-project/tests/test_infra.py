@@ -25,6 +25,8 @@ def test_collector_masking_patterns_catch_what_redact_catches() -> None:
 
 
 def test_alert_rules_have_error_ratio_and_hourly_cost_alerts(infra_dir: object) -> None:
+    """The error-ratio alert uses a `[5m]` window and the 0.05 threshold; the cost alert has a
+    threshold number."""
     pytest.skip(TODO)
 
 

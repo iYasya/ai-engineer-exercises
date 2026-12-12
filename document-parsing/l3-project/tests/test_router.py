@@ -24,6 +24,10 @@ def test_scan_with_hidden_text_layer_decision_is_deliberate() -> None:
     pytest.skip(TODO)
 
 
+def test_multi_column_page_routes_to_vision() -> None:
+    pytest.skip(TODO)
+
+
 def test_reason_mentions_the_signal_that_decided() -> None:
     pytest.skip(TODO)
 

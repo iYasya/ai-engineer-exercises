@@ -1,4 +1,5 @@
-"""Registry: signature, alias, promotion by margin."""
+"""Criterion 4: the promotion script moves the `champion` alias only when the candidate beats the
+champion by a margin (plus registration with a signature)."""
 
 from __future__ import annotations
 

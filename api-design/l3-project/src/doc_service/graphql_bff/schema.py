@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from collections.abc import AsyncGenerator
-from typing import Annotated
 
 import strawberry
 from strawberry.dataloader import DataLoader
@@ -50,21 +49,6 @@ class Classification:
     label: str
 
 
-@strawberry.type
-class NotFound:
-    message: str
-
-
-@strawberry.type
-class InvalidInput:
-    message: str
-
-
-ClassifyResult = Annotated[
-    Classification | NotFound | InvalidInput, strawberry.union("ClassifyResult")
-]
-
-
 class Context:
     """Per-request context: store, llm and fresh DataLoaders (one set per request)."""
 
@@ -88,8 +72,8 @@ class Query:
 @strawberry.type
 class Mutation:
     @strawberry.mutation
-    async def classify_document(self, info: Info, input: ClassifyDocumentInput) -> ClassifyResult:
-        """Errors are part of the schema: `NotFound` / `InvalidInput`, not exceptions."""
+    async def classify_document(self, info: Info, input: ClassifyDocumentInput) -> Classification:
+        """One `llm.classify` call. An unknown document is a GraphQL error (`NotFoundError`)."""
         raise NotImplementedError
 
 
@@ -107,13 +91,14 @@ schema = strawberry.Schema(query=Query, mutation=Mutation, subscription=Subscrip
 
 def check_query_limits(query: str, *, max_depth: int = 6, max_complexity: int = 200) -> None:
     """Reject too deep or too expensive queries before execution (raise `InvalidArgumentError`).
-    Complexity: your own cost model (e.g. list fields cost `limit` x child cost)."""
+
+    Strawberry ships `QueryDepthLimiter`, `MaxTokensLimiter` and `MaxAliasesLimiter` but no cost
+    analysis, so "complexity" means one of the two limiters or a custom validation rule of your
+    own (e.g. list fields cost `limit` x child cost)."""
     raise NotImplementedError
 
 
-def build_schema(*, production: bool = False) -> strawberry.Schema:
-    """The schema with protections as Strawberry extensions: `QueryDepthLimiter` / your
-    complexity check (`check_query_limits`) always; when `production` is True also no
-    introspection (`AddValidationRules([NoSchemaIntrospectionCustomRule])`) and persisted query
-    ids only (an unknown id is rejected)."""
+def build_schema() -> strawberry.Schema:
+    """The schema with the limits applied as Strawberry extensions: `QueryDepthLimiter` and your
+    complexity rule (`check_query_limits`)."""
     raise NotImplementedError

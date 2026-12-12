@@ -6,6 +6,8 @@ from typing import Protocol
 
 from anthropic import Anthropic
 
+from llm_internals.config import ANTHROPIC_COUNT_MODEL
+
 
 class TokenCounter(Protocol):
     name: str  # e.g. "tiktoken:o200k_base", "hf:gpt2", "anthropic:claude-opus-5-5"
@@ -60,11 +62,11 @@ class AnthropicCounter:
     """Counts through `client.messages.count_tokens` (a network call, needs an API key).
 
     `client` is injected so tests can pass `FakeAnthropicClient` (via `typing.cast`).
-    Default model `claude-opus-5-5`.
+    Default model `ANTHROPIC_COUNT_MODEL` from `config.py`.
     `pieces` is not available and raises NotImplementedError.
     """
 
-    def __init__(self, client: Anthropic, model: str = "claude-opus-5-5") -> None:
+    def __init__(self, client: Anthropic, model: str = ANTHROPIC_COUNT_MODEL) -> None:
         raise NotImplementedError
 
     name: str

@@ -7,7 +7,7 @@ requires-python = ">=3.12"
 dependencies = [
     "anthropic>=2.20.0",
     "fastapi>=0.167.0",
-    "httpx>=0.29.0",
+    "httpx2>=2.18.1",
     "prometheus-client>=0.26.0",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.4",
@@ -47,8 +47,9 @@ plugins = ["pydantic.mypy"]
 testpaths = ["tests"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
-addopts = "-m 'not helm and not cluster'"
+addopts = "-m 'not helm and not cluster and not live'"
 markers = [
     "helm: needs the `helm` binary (lint/template); run with `pytest -m helm`",
     "cluster: needs a kind cluster and kubectl; run with `pytest -m cluster`",
+    "live: calls the real Anthropic API (paid, ~$0.1); run with `pytest -m live`",
 ]

@@ -5,23 +5,19 @@ from __future__ import annotations
 import logging
 
 from ticket_triage.llm import LLM
-from ticket_triage.models import Category, Priority, Ticket, TriageResult
+from ticket_triage.models import Category, Ticket, TriageResult
 from ticket_triage.prompts import PromptRegistry
 
 logger = logging.getLogger(__name__)
 
 
-class AnswerFormatError(Exception):
-    """The model's answer has no valid answer tag."""
-
-
-def parse_triage(answer: str) -> tuple[Category, Priority]:
-    """Read `<category>` and `<priority>`; `AnswerFormatError` if either is missing or invalid."""
+def parse_triage(answer: str) -> Category:
+    """Read `<category>`; `AnswerFormatError` if it is missing or not one of the categories."""
     raise NotImplementedError
 
 
 def parse_summary(answer: str) -> str:
-    """Read `<summary>`; `AnswerFormatError` if missing."""
+    """Read `<summary>`; `AnswerFormatError` if it is missing, empty or more than one sentence."""
     raise NotImplementedError
 
 

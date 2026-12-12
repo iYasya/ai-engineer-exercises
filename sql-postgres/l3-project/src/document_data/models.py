@@ -36,12 +36,12 @@ class Document(Base):
     # expired attribute later would need lazy IO, which async SQLAlchemy forbids.
     __mapper_args__ = {"eager_defaults": True}
     # TODO: __table_args__ with
-    #   - a composite B-tree index for "owner's documents, newest first" (owner_id, created_at),
+    #   - a composite B-tree index for "owner's documents, newest first" (user_id, created_at),
     #   - a GIN index on the JSONB column for `@>` search,
     #   - a CHECK constraint on `status`, and a unique constraint if the design needs one.
 
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
-    owner_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
     title: Mapped[str] = mapped_column(String(255))
     description: Mapped[str | None] = mapped_column(String(2000))
     filename: Mapped[str] = mapped_column(String(255))

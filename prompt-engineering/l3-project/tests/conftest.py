@@ -16,7 +16,7 @@ class FakeLLM:
         self.answers = answers
         self.prompts: list[str] = []
 
-    async def complete(self, prompt: str, *, max_tokens: int = 512) -> str:
+    async def complete(self, prompt: str, *, max_tokens: int = 4000) -> str:
         self.prompts.append(prompt)
         return self.answers.pop(0)
 

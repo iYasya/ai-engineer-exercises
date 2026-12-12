@@ -16,6 +16,7 @@ def test_random_seed_is_picked_and_recorded_when_request_has_none() -> None:
 
 
 def test_same_metadata_in_same_environment_reproduces_identical_frames() -> None:
+    """Assert `clip_similarity` (mean per-frame SSIM) >= 0.99 and `reproduce_and_check` is True."""
     pytest.skip(TODO)
 
 

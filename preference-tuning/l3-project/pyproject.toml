@@ -56,6 +56,6 @@ ignore_missing_imports = true
 testpaths = ["tests"]
 addopts = "-m 'not gpu and not live'"
 markers = [
-    "gpu: needs a GPU and the `train` extra (a real DPO run)",
+    "gpu: needs a GPU (a Colab T4 is enough) and the `train` extra (a real DPO run)",
     "live: calls a real API (Anthropic judge) and needs credentials",
 ]

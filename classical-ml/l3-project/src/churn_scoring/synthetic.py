@@ -14,9 +14,10 @@ from churn_scoring.models import RANDOM_STATE
 
 
 def make_churn_frame(
-    n_customers: int = 300, n_periods: int = 6, seed: int = RANDOM_STATE
+    n_customers: int = 5000, n_periods: int = 12, seed: int = RANDOM_STATE
 ) -> pd.DataFrame:
-    """One row per customer per period (1..n_periods), columns as in `ColumnSpec` defaults.
+    """One row per customer per period (1..n_periods), columns as in `ColumnSpec` defaults. The
+    defaults (5,000 customers x 12 monthly periods) are the project's main input.
 
     Deterministic for a given `seed`. A few `contract` and `monthly_charges` values are
     missing so the imputers have work to do. `account_number` is unique per customer and

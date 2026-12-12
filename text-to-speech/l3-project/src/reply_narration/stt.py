@@ -17,6 +17,12 @@ class SttClient(Protocol):
 class HttpSttClient:
     """Real `SttClient` over a provider's HTTP transcription API (used by `live` tests only).
 
+    The round-trip STT is a choice you make and name here: this adapter targets OpenAI
+    `gpt-transcribe` (`/v1/audio/transcriptions`; the round-trip needs only text, no word
+    timestamps). The alternative is local `faster-whisper` `small` behind the same `SttClient`
+    protocol (add `faster-whisper` yourself if you pick it; its tests go under the `heavy`
+    marker).
+
     Wraps `pcm` (PCM16 mono, `sample_rate`) in a WAV container with the stdlib `wave` module,
     uploads it with the shared `client` to `base_url` as multipart form data with `model`, and
     returns the transcript text. Transport errors and non-2xx statuses raise `RuntimeError`.

@@ -32,6 +32,10 @@ def test_missing_file_reads_are_file_not_found() -> None:
     pytest.skip(TODO)
 
 
+def test_failure_table_has_a_row_for_every_failure_kind_including_no_change() -> None:
+    pytest.skip(TODO)
+
+
 def test_failure_counts_only_cover_unsolved_records() -> None:
     pytest.skip(TODO)
 

@@ -22,6 +22,7 @@ def dist() -> LengthDistribution:
         output_min=8,
         output_max=1024,
         shared_prefix_tokens=512,
+        shared_prefix_fraction=0.5,
     )
 
 

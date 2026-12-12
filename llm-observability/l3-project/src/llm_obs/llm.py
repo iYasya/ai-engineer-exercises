@@ -9,6 +9,8 @@ from anthropic import AsyncAnthropic
 
 from llm_obs.models import LlmError, LlmRequest, LlmResponse, StreamChunk, Usage
 
+# The model id lives here (one constant), not inline in calls. This is the main answer role where
+# quality matters, so it stays Opus; bulk roles (judges, classifiers) would use `claude-haiku-5-5`.
 DEFAULT_MODEL = "claude-opus-5-5"
 
 

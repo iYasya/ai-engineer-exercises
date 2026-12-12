@@ -43,6 +43,11 @@ class EvalReport:
             buckets[o.case.difficulty].append(o.correct)
         return {k: sum(v) / len(v) for k, v in buckets.items()}
 
+    def format_table(self) -> str:
+        """A plain-text `category | questions | execution_accuracy` table, one row per difficulty
+        category (single_table, join, aggregation, nested) plus the number of questions in each."""
+        raise NotImplementedError
+
 
 # Generates SQL for a question; returns None for a clarification.
 Generator = Callable[[str], Awaitable[str | None]]

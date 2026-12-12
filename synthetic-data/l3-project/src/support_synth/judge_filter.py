@@ -8,6 +8,10 @@ from dataclasses import dataclass
 from support_synth.client import LLMClient
 from support_synth.models import Example, JudgeVerdict
 
+MIN_TPR = 0.8
+MIN_TNR = 0.8
+MIN_LABELS = 50  # hand labels needed to trust a calibration
+
 
 def parse_verdict(raw: str) -> JudgeVerdict:
     """Parse `{"critique": ..., "pass": bool}`, bare or inside a code fence. Raises `ValueError`
@@ -30,7 +34,8 @@ class Calibration:
     n_good: int
     n_bad: int
 
-    def meets(self, min_tpr: float, min_tnr: float) -> bool:
+    def meets(self, min_tpr: float = MIN_TPR, min_tnr: float = MIN_TNR) -> bool:
+        """True when both rates reach their thresholds (defaults 0.8 / 0.8, the project bar)."""
         raise NotImplementedError
 
 
@@ -47,7 +52,8 @@ class SupportJudge:
 
     def calibrate(self, labeled: Sequence[LabeledExample]) -> Calibration:
         """TPR/TNR of the judge against the human labels. Raises `ValueError` when either class
-        is empty (a rate over zero examples is meaningless)."""
+        is empty (a rate over zero examples is meaningless) or there are fewer than `MIN_LABELS`
+        labels in total."""
         raise NotImplementedError
 
 

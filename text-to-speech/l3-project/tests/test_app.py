@@ -22,6 +22,7 @@ async def test_narrate_is_502_when_every_provider_fails_before_first_byte() -> N
 
 
 async def test_metrics_shows_ttfa_percentiles_and_hit_rate_after_requests() -> None:
+    """After 20+ requests `/metrics` shows TTFA p50/p95 and the cache hit rate."""
     pytest.skip(TODO)
 
 

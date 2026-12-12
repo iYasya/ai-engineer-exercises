@@ -56,6 +56,14 @@ def test_summary_cost_per_solved_is_none_when_nothing_solved() -> None:
     pytest.skip(TODO)
 
 
+def test_summary_median_duration_is_per_task_median_of_attempt_means() -> None:
+    pytest.skip(TODO)
+
+
+def test_summary_pass_at_1_equals_solve_rate() -> None:
+    pytest.skip(TODO)
+
+
 def test_summary_rejects_empty_or_uneven_records() -> None:
     pytest.skip(TODO)
 

@@ -20,15 +20,6 @@ def permutation_report(
     """Permutation importance of every column in `spec.features` of the FITTED `pipeline`,
     computed on validation rows (never train), on the raw input columns (permute before the
     preprocessing, so one-hot columns of one feature are shuffled together). Returns them
-    ranked, most important first. Deterministic for a given `seed`."""
-    raise NotImplementedError
-
-
-def compare_with_builtin_importance(
-    report: ImportanceReport, builtin: dict[str, float]
-) -> dict[str, tuple[int, int]]:
-    """For each feature present in both, return (rank by permutation, rank by `builtin`
-    importance), 1-based, so the README can explain where they disagree (the ID-like column).
-    `builtin` maps input column -> importance, e.g. a RandomForest's `feature_importances_`
-    summed back onto its input columns (`HistGradientBoostingClassifier` has none)."""
+    ranked, most important first (the README shows `report.top(10)` as a table). The ID-like
+    `account_number` must come out near zero. Deterministic for a given `seed`."""
     raise NotImplementedError

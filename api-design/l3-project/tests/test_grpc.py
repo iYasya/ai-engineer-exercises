@@ -11,6 +11,10 @@ def test_get_document_returns_the_document() -> None:
     pytest.skip(TODO)
 
 
+def test_classify_returns_a_label() -> None:
+    pytest.skip(TODO)
+
+
 def test_summarize_streams_every_token_in_order() -> None:
     pytest.skip(TODO)
 

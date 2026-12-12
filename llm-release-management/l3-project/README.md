@@ -1,18 +1,13 @@
 # llm-release-management, level 3 — Release process for an LLM feature
 
 The level 3 project of the `llm-release-management` skill in the tracker. The feature is a
-ticket-reply drafter (the same domain as `eval-design`), but this project is standalone.
+ticket-reply drafter on Bitext customer-support tickets (the same domain as `eval-design`), but this project is standalone.
 
 ## Project
 
-A release process for an LLM feature: (1) prompts and model configs are versioned release bundles
-in a registry, and changes go through a PR with an eval gate; (2) one command or flag rolls out a
-new bundle through shadow and a 5/25/100 canary with sticky assignment; (3) automated analysis
-compares the canary with the baseline on quality, latency, cost and errors and rolls back without a
-code deploy; (4) rolling back to the previous bundle takes under a minute, shown in a drill with a
-broken prompt, and a release log records who changed what and when.
+A release process for a reply drafter on Bitext customer-support tickets: (1) prompts and model configs are versioned release bundles (`bundles/*.yaml`: prompt version, pinned model, parameters, tool schema version) in a registry, and a PR that changes a bundle passes an eval gate in CI on 50+ labelled tickets; (2) one command (`releasectl`) rolls out a new bundle through shadow and a 5/25/100 canary with sticky assignment by a hash of `user_id`; (3) automated analysis on 200+ requests per side rolls back without a code deploy when the canary is worse than the baseline by more than +2 pp errors, +20% p95 latency, +10% cost or −5 pp online-judge pass rate; (4) rolling back to the previous bundle takes under a minute, shown in a drill with a broken prompt, and a release log records who changed what and when. (Paid API, ~$5 with Opus 5.5.)
 
-**Stack:** `anthropic` SDK (default model `claude-opus-5-5`, `effort` instead of `temperature`),
+**Stack:** `anthropic` SDK (the drafter defaults to `claude-opus-5-5`, thinking counts toward `max_tokens`, `effort` instead of `temperature`; the online judge, a bulk role, defaults to `claude-haiku-5-5`; both ids live in `models.py`),
 OpenFeature Python SDK with its in-memory (local) provider, pydantic, PyYAML (bundle files), `asyncio`; the registry is
 in memory first, then PostgreSQL via `psycopg`.
 
@@ -23,13 +18,13 @@ in memory first, then PostgreSQL via `psycopg`.
 - `src/llm_release/registry.py` — `compute_bundle_id`, the `Registry` protocol, `InMemoryRegistry`,
   `PostgresRegistry`, `CachedRegistryClient` (TTL cache, last-known fallback).
 - `src/llm_release/gate.py` — the PR eval gate: `BundleSpec`, `load_bundle_spec` (`bundles/*.yaml`),
-  `evaluate_gate`, `EvalRunner`, `LlmEvalRunner`, `load_cases`, `changed_bundle_files`.
+  `evaluate_gate`, `EvalRunner`, `LlmEvalRunner`, `load_cases` (the gate needs at least 50 cases), `changed_bundle_files`.
 - `src/llm_release/serving.py` — `LLMClient`, `AnthropicLLMClient`, `FeatureService`,
   `estimate_cost_usd` (price table is an input).
 - `src/llm_release/shadow.py` — `ShadowRunner`, `ShadowBudget`, `ShadowStore`.
 - `src/llm_release/rollout.py` — `bucket`, `build_flags` (OpenFeature `InMemoryProvider`), `Rollout`
   (`reload` picks up a state written by `releasectl` in another process).
-- `src/llm_release/analysis.py` — `window_stats`, `decide`, `OnlineJudge`, `AnthropicJudge`,
+- `src/llm_release/analysis.py` — `window_stats`, `decide` (the four thresholds and a 200-sample minimum are the documented defaults), `OnlineJudge`, `AnthropicJudge`,
   `CanaryController`.
 - `src/llm_release/releaselog.py` — append-only `JsonlReleaseLog`, `who_changed`.
 - `src/llm_release/releasectl.py` — the one release command (`uv run releasectl gate|rollout|advance|rollback|status`), with a

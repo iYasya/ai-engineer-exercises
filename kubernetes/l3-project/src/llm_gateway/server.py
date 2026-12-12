@@ -16,9 +16,9 @@ async def shutdown_sequence(tracker: StreamTracker, settings: Settings) -> bool:
 
 
 def main() -> None:
-    """Build settings, the app and the tracker, and run uvicorn so that SIGTERM triggers
-    `shutdown_sequence` and uvicorn's own graceful shutdown does not close connections earlier
-    (check `timeout_graceful_shutdown` against the drain time).
+    """Build settings, the streamer (`build_streamer`), the app and the tracker, and run uvicorn
+    so that SIGTERM triggers `shutdown_sequence` and uvicorn's own graceful shutdown does not
+    close connections earlier (check `timeout_graceful_shutdown` against the drain time).
 
     PID 1 in the container must receive SIGTERM: the Dockerfile uses exec-form `CMD`.
     """

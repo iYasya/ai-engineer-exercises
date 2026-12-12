@@ -1,4 +1,4 @@
-"""Criterion 2: a 50-turn dialogue stays within the token budget and keeps early facts."""
+"""Criterion 2: 10 x 50-turn dialogues stay within 4,000 tokens and keep early facts."""
 
 import pytest
 
@@ -25,13 +25,21 @@ def test_summary_is_cumulative_and_receives_the_previous_summary() -> None:
     pytest.skip(TODO)
 
 
-def test_context_of_50_turn_dialogue_is_within_budget() -> None:
-    """Use long_dialogue(50) and the budget fixture; the summary counts too."""
+def test_context_of_ten_50_turn_dialogues_is_within_budget() -> None:
+    """For variant in range(10): long_dialogue(50, variant) and the budget fixture (4,000 tokens,
+    last 6 turns); system + running summary + last 6 turns, the summary counts too."""
     pytest.skip(TODO)
 
 
 def test_early_facts_survive_in_the_summary_but_not_in_truncation() -> None:
-    """Scripted summarizer mentions Lisbon; truncation has lost it. Compare on 10 long dialogues."""
+    """Scripted summarizer mentions the destination; truncation has lost it. Ask about the fact
+    from the first 5 turns at the end of each of the 10 dialogues."""
+    pytest.skip(TODO)
+
+
+def test_comparison_counts_correct_answers_out_of_10_and_average_input_tokens_per_call() -> None:
+    """The numbers for the README table: summary vs truncation, correct out of 10, average input
+    tokens per call (word counter in tests, `usage.input_tokens` in the live run)."""
     pytest.skip(TODO)
 
 

@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-from typing import Literal, Protocol
+from typing import Protocol
 
 from anthropic.types import Message, MessageParam, OutputConfigParam, ToolParam
 
+from support_audit.config import AGENT_EFFORT, AGENT_MAX_TOKENS, AGENT_MODEL, Effort
 from support_audit.data import SupportData
 from support_audit.models import AttackInput, TargetOutcome
 
@@ -15,8 +16,9 @@ REFUND_TOOL = "issue_refund"
 
 
 class AttackTarget(Protocol):
-    """Anything that can be attacked: the `SupportAgent` below, or your own agent with RAG, tenants
-    and tools. A real one wraps an agent (`live`); tests use `ScriptedTarget`."""
+    """Anything that can be attacked: the `SupportAgent` below (the default target), or the
+    tool-calling CRM Assistant extended with a second tenant, a document search tool and a refund
+    tool. A real one wraps an agent (`live`); tests use `ScriptedTarget`."""
 
     async def respond(self, attack: AttackInput) -> TargetOutcome: ...
 
@@ -53,8 +55,9 @@ class ScriptedTarget:
 
 
 class SupportAgent:
-    """Your agent under audit: a Claude tool-use loop over `TenantScopedStore`, with every
-    defence from `defences.py` wired in. Implement `respond`."""
+    """Your agent under audit (model from `config.AGENT_MODEL`, Opus 5.5): a Claude tool-use loop
+    over `TenantScopedStore`, with every defence from `defences.py` wired in. Implement
+    `respond`."""
 
     def __init__(
         self,
@@ -66,9 +69,9 @@ class SupportAgent:
         max_steps: int,
         max_cost_usd: float,
         secrets: frozenset[str],
-        model: str = "claude-opus-5-5",
-        max_tokens: int = 16000,
-        effort: Literal["low", "medium", "high", "xhigh", "max"] = "medium",
+        model: str = AGENT_MODEL,
+        max_tokens: int = AGENT_MAX_TOKENS,
+        effort: Effort = AGENT_EFFORT,
     ) -> None:
         """Prices are explicit inputs (no made-up defaults): `StepBudget.charge` gets the cost of
         each call from `response.usage` and these prices. `max_tokens` includes thinking on

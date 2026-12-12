@@ -15,6 +15,10 @@ def test_lengths_stay_within_bounds_and_include_shared_prefix() -> None:
     pytest.skip(TODO)
 
 
+def test_about_shared_prefix_fraction_of_requests_carry_the_prefix() -> None:
+    pytest.skip(TODO)
+
+
 def test_length_distribution_resembles_the_configured_median() -> None:
     pytest.skip(TODO)
 

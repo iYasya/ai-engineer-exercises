@@ -35,7 +35,7 @@ def build_app_from_env() -> FastAPI:
     `Deployment.api_key_ref`, and a deployments/prices/team-budgets config file (`GATEWAY_CONFIG`).
     Builds `RedisBucketStore`, `RedisSpendStore`, `PostgresKeyStore`, `PostgresAuditSink`,
     `HttpUpstream`, `Router` and `SystemClock`, and closes the Redis client, the database
-    connection and the httpx client in the app lifespan. A missing variable or provider key fails
+    connection and the httpx2 client in the app lifespan. A missing variable or provider key fails
     at startup, not on the first request. Not called by the default tests.
     """
     raise NotImplementedError

@@ -41,6 +41,10 @@ class InferenceHandler:
         """Unary. Raise `NotFoundError` for an unknown id (the servicer maps it)."""
         raise NotImplementedError
 
+    async def classify(self, document_id: str) -> str:
+        """Unary. One `llm.classify` call; `NotFoundError` for an unknown id."""
+        raise NotImplementedError
+
     def summarize(self, document_id: str, ctx: CallContext) -> AsyncIterator[str]:
         """Server streaming: yield one token at a time. Stop the LLM call when the consumer is
         cancelled or `ctx.time_remaining` runs out (cancel the underlying `llm.stream`)."""

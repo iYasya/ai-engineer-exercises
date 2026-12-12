@@ -1,7 +1,7 @@
 """Dagster (or Airflow 3) wiring. Needs the `orchestrator` extra; not imported by the unit tests.
 
 TODO (see the README for the layout):
-- one asset per source (`articles`, `tickets`, `files`) with a `DailyPartitionsDefinition`,
+- one asset per source (`documents`, `issues`, `docs_files`) with a `DailyPartitionsDefinition`,
   calling `load_incremental` for the latest partition and `backfill` for a requested range;
 - a downstream asset per source that depends on its loader and calls `process_downstream`,
   so a failed loader only blocks its own downstream asset;

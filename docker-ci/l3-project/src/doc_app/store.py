@@ -15,9 +15,25 @@ class Chunk:
 
 
 class Embedder(Protocol):
-    """Text -> vectors (the embedding model is your choice; tests use a fake)."""
+    """Text -> vectors. Production: `OllamaEmbedder` (`nomic-embed-text`); tests use a fake."""
 
     async def embed(self, texts: list[str]) -> list[list[float]]: ...
+
+
+class OllamaEmbedder:
+    """`Embedder` on a local Ollama server (`Settings.ollama_url`, `Settings.embedding_model`,
+    `nomic-embed-text`), called with `httpx2` (`POST /api/embed`). Returns one vector per text, in
+    order. Raises `EmbedderUnavailable` when Ollama cannot be reached or the model is not pulled."""
+
+    def __init__(self, base_url: str, model: str) -> None:
+        raise NotImplementedError
+
+    async def embed(self, texts: list[str]) -> list[list[float]]:
+        raise NotImplementedError
+
+
+class EmbedderUnavailable(Exception):
+    """Ollama is down or the model is missing; the worker retries the job like `LlmUnavailable`."""
 
 
 class DocumentStore(Protocol):

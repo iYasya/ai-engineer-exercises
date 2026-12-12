@@ -32,8 +32,17 @@ def test_load_test_counts_failures() -> None:
     pytest.skip(TODO)
 
 
+def test_load_test_counts_empty_responses_as_failures() -> None:
+    """A search that returns an empty list is counted in `LoadResult.empty`."""
+    pytest.skip(TODO)
+
+
+def test_load_test_polls_about_every_50_ms() -> None:
+    pytest.skip(TODO)
+
+
 def test_no_request_fails_during_switch_under_load() -> None:
-    """FakeSearchEngine alias switch while LoadTest runs."""
+    """FakeSearchEngine alias switch while LoadTest runs: 0 errors and 0 empty responses."""
     pytest.skip(TODO)
 
 

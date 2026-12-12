@@ -21,7 +21,7 @@ from chat_sql.answer import ModelDraft
 from chat_sql.guard import SqlGuard
 from chat_sql.schema import ColumnInfo, KeywordEmbedder, TableInfo
 
-ALLOWED = ["customers", "orders", "order_items", "products"]
+ALLOWED = ["customer", "rental", "payment", "film"]
 
 
 def text_reply(text: str) -> Message:
@@ -80,16 +80,16 @@ def tables() -> list[TableInfo]:
         return TableInfo(name, comment, tuple(ColumnInfo(c, "text") for c in cols), fks)
 
     return [
-        t("customers", "people who buy", "id", "name", "country"),
-        t("orders", "customer orders", "id", "customer_id", "created_at", fks=("customers",)),
-        t("order_items", "order lines", "order_id", "product_id", "quantity", fks=("orders",)),
-        t("products", "catalog of products", "id", "category", "price"),
+        t("customer", "people who rent films", "customer_id", "first_name", "email"),
+        t("rental", "film rentals", "rental_id", "customer_id", "rental_date", fks=("customer",)),
+        t("payment", "payments for rentals", "payment_id", "rental_id", "amount", fks=("rental",)),
+        t("film", "catalog of films", "film_id", "title", "rating"),
     ]
 
 
 @pytest.fixture
 def embedder() -> KeywordEmbedder:
-    return KeywordEmbedder(["customer", "order", "product", "revenue", "category", "people"])
+    return KeywordEmbedder(["customer", "rental", "film", "payment", "rating", "people"])
 
 
 @pytest.fixture

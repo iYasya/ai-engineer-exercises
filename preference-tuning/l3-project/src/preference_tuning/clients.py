@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Literal, Protocol
 
 from preference_tuning.models import Message, Verdict
+from preference_tuning.settings import JUDGE_MODEL
 
 if TYPE_CHECKING:
     import anthropic
@@ -13,7 +14,7 @@ Effort = Literal["low", "medium", "high", "xhigh", "max"]
 
 
 class ReplyGenerator(Protocol):
-    """The SFT model as a sampler."""
+    """The SFT model as a sampler (`Qwen/Qwen2.5-0.5B-Instruct` + the peft-lora LoRA adapter)."""
 
     model_id: str
 
@@ -40,7 +41,7 @@ class PairJudge(Protocol):
 
 
 class Tracker(Protocol):
-    """Experiment tracker (MLflow, W&B, ...). The project must work with any implementation."""
+    """Experiment tracker (trackio or W&B). The project must work with any implementation."""
 
     def start_run(self, name: str, params: dict[str, str | int | float]) -> str:
         """Open a run and return its id."""
@@ -59,17 +60,20 @@ class AnthropicPairJudge:
     when `client` is None the SDK client is built lazily on the first call, so importing the
     package needs no API key.
 
-    Opus 5.5 always thinks and thinking counts toward `max_tokens` (keep ~16000); set depth with
-    `output_config={"effort": ...}`. Do not send `temperature` (rejected). A `refusal` stop
-    reason or an unparsed output raises `RuntimeError` instead of silently becoming a tie."""
+    The model id comes from `settings.JUDGE_MODEL`, `claude-haiku-5-5`: the judge is a bulk role
+    (about 1,200 scoring calls plus about 200 win-rate calls), roughly $1 in total; switching to
+    `claude-opus-5-5` costs roughly $10. Both think by default and thinking counts toward
+    `max_tokens` (keep ~16000); set depth with `output_config={"effort": ...}`. Do not send
+    `temperature` or `top_p` (rejected). A `refusal` stop reason or an unparsed output raises
+    `RuntimeError` instead of silently becoming a tie."""
 
     def __init__(
         self,
-        model: str = "claude-opus-5-5",
+        model: str = JUDGE_MODEL,
         *,
         client: anthropic.Anthropic | None = None,
         max_tokens: int = 16000,
-        effort: Effort = "medium",
+        effort: Effort = "low",
     ) -> None:
         self.model = model
         self.max_tokens = max_tokens

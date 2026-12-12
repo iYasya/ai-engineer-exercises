@@ -34,7 +34,7 @@ class PromptRegistry:
 
 
 def isolate(ticket: Ticket) -> str:
-    """Wrap the ticket in `<ticket><subject>…</subject><body>…</body></ticket>`.
+    """Wrap the ticket text in `<ticket>…</ticket>`.
 
     Escape `<`, `>` and `&` in the ticket text, so content can never close the tag
     or fake an answer tag.

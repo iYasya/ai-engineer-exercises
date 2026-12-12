@@ -9,7 +9,9 @@ pytestmark = pytest.mark.live
 TODO = "not written yet"
 
 
-def test_live_extraction_on_five_documents_matches_manual_labels() -> None:
+def test_live_schema_bound_extraction_smoke() -> None:
+    """Five documents through `claude-haiku-5-5`: the output validates against the schema and
+    contains entities and relations. No precision claim."""
     pytest.skip(TODO)
 
 

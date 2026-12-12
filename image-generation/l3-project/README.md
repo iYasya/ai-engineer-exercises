@@ -4,17 +4,10 @@ The level 3 project of the `image-generation` skill in the tracker.
 
 ## Project
 
-A scene-generation service for product photos: (1) the API takes a product photo and a scene
-description and generates the background via inpainting or ControlNet, while product pixels inside
-the mask stay unchanged (checked by a pixel-difference test); (2) for every image the model and its
-revision, LoRA, seed and parameters are stored, and the result is reproduced from that metadata in
-the same environment; (3) prompts and generated images pass a safety classifier, blocked cases are
-logged, and outputs carry a C2PA manifest or metadata marking them as AI-generated; (4) a report
-compares p50/p95 latency, cost per image and CLIPScore for two configurations (for example, the
-full step count versus a distilled few-step model).
+A scene-generation service for product photos: (1) the API takes a product photo (10 of your own photos of products on a plain background, masked with `rembg` as in task 4) and a scene description, and generates the background with SDXL inpainting or ControlNet, while product pixels inside the mask stay bit-identical after compositing (checked by a pixel-difference test); (2) for every image the model id and its revision, LoRA, seed, parameters and input and output hashes are stored, and the result is reproduced from that metadata in the same environment with identical pixels; (3) prompts pass a text safety classifier and generated images pass `CompVis/stable-diffusion-safety-checker` before they are returned, blocked cases are logged with the category only, and outputs carry an AI-generated marking in PNG metadata or a C2PA manifest; (4) a README table config | p50 latency | p95 latency | cost per image | mean CLIPScore over 10 photos × 2 scenes compares 30-step SDXL inpainting with a distilled few-step setup (for example SDXL-Lightning or LCM-LoRA, 4-8 steps) on the same GPU. (Free Colab T4 or a rented L4, ~$0.5-1/h, about $1-2 in total.)
 
 **Stack:** `diffusers` (SDXL inpainting / ControlNet, LoRA), `torchmetrics` `CLIPScore`, FastAPI,
-Pillow, pydantic. The heavy libraries live in the optional `diffusion` extra.
+Pillow, pydantic; `rembg` only for preparing the 10 masks in task 4's way, outside the scaffold. The heavy libraries live in the optional `diffusion` extra.
 
 ## Scaffold
 
@@ -31,12 +24,12 @@ Pillow, pydantic. The heavy libraries live in the optional `diffusion` extra.
 - `src/scene_studio/report.py` — percentile, cost per image, `measure_config` (latency and CLIPScore
   of one configuration), report rows and markdown.
 - `src/scene_studio/diffusers_backend.py` — real `DiffusersInpainter`, CLIPScore adapter and
-  `TransformersSafetyClassifier` (lazy heavy imports).
+  `TransformersSafetyClassifier` (lazy heavy imports; images are checked with `CompVis/stable-diffusion-safety-checker`).
 - `tests/conftest.py` — `photo`, `mask`, `request_`, `store`, `block_log`, `service` fixtures.
 - `tests/test_*.py` — a test plan: every test is skipped until you write it.
 
 Stubs raise `NotImplementedError`; their contract is in the docstrings. Change the types if your design needs it.
-The written comparison report and the notes on C2PA signing are deliverables outside the scaffold.
+The 10 product photos with their `rembg` masks, the README comparison table (config | p50 latency | p95 latency | cost per image | mean CLIPScore) and the notes on C2PA signing are deliverables outside the scaffold. The heavy runs need a GPU: a free Colab T4 or a rented L4 (~$0.5-1/h, about $1-2 in total).
 
 Markers: `heavy` (needs the `diffusion` extra and a GPU) and `live` (real hosted API) are deselected
 by default via `addopts`; run them with `uv sync --extra diffusion` and `uv run pytest -m heavy`.

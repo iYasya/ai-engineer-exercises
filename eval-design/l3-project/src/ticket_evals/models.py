@@ -1,5 +1,6 @@
-"""Shared data types. The feature under eval is a ticket classifier; swap the domain if you
-evaluate another feature, but keep the shape: input, reference, tags."""
+"""Shared data types. The feature under eval is the llm-apis Task 7 ticket classifier over the
+Bitext customer-support dataset; swap the domain if you evaluate another feature, but keep the
+shape: input, reference, tags."""
 
 from __future__ import annotations
 
@@ -7,26 +8,67 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-Category = Literal["billing", "technical", "account", "feature_request", "other"]
-Priority = Literal["low", "medium", "high", "urgent"]
+Category = Literal[
+    "ACCOUNT",
+    "CANCEL",
+    "CONTACT",
+    "DELIVERY",
+    "FEEDBACK",
+    "INVOICE",
+    "ORDER",
+    "PAYMENT",
+    "REFUND",
+    "SHIPPING",
+    "SUBSCRIPTION",
+]
+Intent = Literal[
+    "cancel_order",
+    "change_order",
+    "change_shipping_address",
+    "check_cancellation_fee",
+    "check_invoice",
+    "check_payment_methods",
+    "check_refund_policy",
+    "complaint",
+    "contact_customer_service",
+    "contact_human_agent",
+    "create_account",
+    "delete_account",
+    "delivery_options",
+    "delivery_period",
+    "edit_account",
+    "get_invoice",
+    "get_refund",
+    "newsletter_subscription",
+    "payment_issue",
+    "place_order",
+    "recover_password",
+    "registration_problems",
+    "review",
+    "set_up_shipping_address",
+    "switch_account",
+    "track_order",
+    "track_refund",
+]
 Difficulty = Literal["easy", "medium", "hard"]
 
 
 class TicketInput(BaseModel):
-    subject: str
-    body: str
+    """A Bitext ticket is one free-text message (the `instruction` column)."""
+
+    text: str
 
 
 class Label(BaseModel):
     """What the classifier returns and what the reference holds."""
 
     category: Category
-    priority: Priority
+    intent: Intent
 
 
 class Tags(BaseModel):
     """Slice keys for per-segment reporting. `source` says where the case came from, e.g.
-    `production-like`, `synthetic` or `error-analysis` (the edge cases)."""
+    `bitext` (a Bitext row), `edge` (a hard case from the error analysis) or `synthetic`."""
 
     segment: str
     difficulty: Difficulty

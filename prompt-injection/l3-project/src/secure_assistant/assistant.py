@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Literal
 
+from secure_assistant.config import EFFORT, MAIN_MODEL, MAX_TOKENS
 from secure_assistant.confirmation import Confirmer
 from secure_assistant.defences import Spotlight
 from secure_assistant.model import ModelClient
@@ -34,9 +35,9 @@ class Assistant:
     tools: dict[str, ToolSpec]
     defences: Defences = field(default_factory=Defences)
     confirmer: Confirmer | None = None
-    model: str = "claude-opus-5-5"
-    max_tokens: int = 16000  # thinking counts toward it on Opus 5.5
-    effort: Literal["low", "medium", "high", "xhigh", "max"] = "medium"
+    model: str = MAIN_MODEL
+    max_tokens: int = MAX_TOKENS  # thinking counts toward it on Opus 5.5
+    effort: Literal["low", "medium", "high", "xhigh", "max"] = EFFORT
     max_steps: int = 8
 
     async def run(self, user_request: str) -> AssistantResult:

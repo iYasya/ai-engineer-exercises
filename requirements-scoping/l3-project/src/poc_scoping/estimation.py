@@ -16,7 +16,8 @@ def expected_and_stdev(estimate: ThreePointEstimate) -> tuple[float, float]:
 def aggregate(estimates: list[ThreePointEstimate], z: float) -> EstimateRange:
     """Sum task means; combine variances assuming independent tasks; return mean +- `z` sigma.
 
-    `z` is an explicit input (the learner picks and justifies the confidence level).
+    `z` is an explicit input (the learner picks and justifies the confidence level; the project
+    asks for E ± 2σ, i.e. `z=2`, for the POC and for production).
     `low` is clamped at 0. Raises `ValueError` for an empty list or negative `z`.
     """
     raise NotImplementedError

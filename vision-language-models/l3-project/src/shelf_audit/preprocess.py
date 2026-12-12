@@ -12,13 +12,17 @@ from PIL import Image
 class PreprocessPolicy:
     """How a photo is prepared before it is sent.
 
-    `kind`: "full" (the whole photo, longest side capped at `max_side` when set), "resize"
-    (longest side forced to `max_side`) or "tiles" (a `rows` x `cols` grid with `overlap` pixels
-    of overlap between neighbours). `name` identifies the policy in eval reports.
+    `kind`: "full" (the whole photo, longest side capped at `max_side` when set, for example the
+    model's own limit from `claude_fit_size`), "resize" (longest side forced to `max_side`),
+    "tiles" (a `rows` x `cols` grid with `overlap` pixels of overlap between neighbours; the
+    project compares 2x2) or "ground_then_crop" (two calls: the model first locates the products
+    on a resized full photo, then each located region is cropped from the ORIGINAL photo with
+    `crop_regions` and counted; `ShelfAuditor.audit` runs the two steps, `prepare` returns only
+    the first image). `name` identifies the policy in eval reports and in the policy table.
     """
 
     name: str
-    kind: Literal["full", "resize", "tiles"]
+    kind: Literal["full", "resize", "tiles", "ground_then_crop"]
     max_side: int | None = None
     rows: int = 1
     cols: int = 1
@@ -49,6 +53,17 @@ def prepare(photo: Image.Image, policy: PreprocessPolicy) -> list[PreparedImage]
     configured overlap and each tile records its `offset`. Raises `ValueError` for an
     impossible policy (rows/cols < 1, overlap larger than a tile, `max_side` < 1).
     """
+    raise NotImplementedError
+
+
+def crop_regions(
+    photo: Image.Image, boxes: list[tuple[float, float, float, float]], margin: float = 0.1
+) -> list[PreparedImage]:
+    """Second step of the "ground_then_crop" policy: one `PreparedImage` per original-pixel box,
+    cut from the full-resolution `photo` with `margin` (a fraction of the box size) on every
+    side, clipped to the photo. Each result records its `offset` and `region_size`, so boxes the
+    model returns for a crop map back to the original photo. Raises `ValueError` for a box with
+    no area inside the photo."""
     raise NotImplementedError
 
 

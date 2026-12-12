@@ -64,7 +64,9 @@ class FitRequest:
     kv_dtype: Dtype
     context_length: int  # tokens per sequence
     concurrency: int  # simultaneous sequences
-    headroom_fraction: float  # share of VRAM kept free for activations, CUDA context, fragmentation
+    # share of VRAM kept free for activations, the CUDA context (seen in nvidia-smi, not in
+    # max_memory_allocated) and fragmentation
+    headroom_fraction: float
 
 
 @dataclass(frozen=True, slots=True)

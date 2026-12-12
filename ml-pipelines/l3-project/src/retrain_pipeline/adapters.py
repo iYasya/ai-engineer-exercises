@@ -11,14 +11,29 @@ from retrain_pipeline.models import DateRange, Model, Prediction, RawRow
 
 
 class CsvDataSource:
-    """`DataSource` over a CSV export. `event_time` is parsed to a `date`."""
+    """`DataSource` over a CSV export. `ingested_at` is parsed to a `date`."""
 
     def __init__(self, path: Path) -> None:
         self.path = path
 
     def fetch(self, window: DateRange) -> list[RawRow]:
-        """Rows with `window.start <= event_time < window.end`, in file order. A missing file
+        """Rows with `window.start <= ingested_at < window.end`, in file order. A missing file
         raises `FileNotFoundError` (not retried)."""
+        raise NotImplementedError
+
+
+class PostgresDataSource:
+    """`DataSource` over the PostgreSQL table of adult rows from the ingestion task, filtered by
+    `ingested_at`. psycopg imported lazily (the `db` extra), never connects in `__init__`.
+    Marker `integration`."""
+
+    def __init__(self, dsn: str, table: str = "adult") -> None:
+        self.dsn = dsn
+        self.table = table
+
+    def fetch(self, window: DateRange) -> list[RawRow]:
+        """Rows with `window.start <= ingested_at < window.end`; connection errors are
+        `TransientError`, a missing table is not."""
         raise NotImplementedError
 
 

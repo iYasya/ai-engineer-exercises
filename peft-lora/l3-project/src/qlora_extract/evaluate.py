@@ -9,6 +9,7 @@ from typing import Literal, Protocol
 
 import anthropic
 
+from .config import API_MODEL
 from .data import Example
 from .metrics import AggregateScore
 
@@ -38,7 +39,8 @@ Effort = Literal["low", "medium", "high", "xhigh", "max"]
 
 
 class AnthropicExtractor:
-    """`Extractor` over the Anthropic Messages API (default model `claude-opus-5-5`).
+    """`Extractor` over the Anthropic Messages API (model id from `config.API_MODEL`, Opus 5.5:
+    the quality system of the comparison, not a bulk job).
 
     Opus 5.5 always thinks (thinking cannot be disabled) and thinking tokens count toward
     `max_tokens`, so keep it large; control depth with `output_config={"effort": ...}`. Sampling
@@ -48,7 +50,7 @@ class AnthropicExtractor:
     def __init__(
         self,
         client: anthropic.Anthropic,
-        model: str = "claude-opus-5-5",
+        model: str = API_MODEL,
         *,
         max_tokens: int = 16000,
         effort: Effort = "medium",
@@ -103,6 +105,6 @@ def compare_systems(
 
 
 def render_report(report: ComparisonReport) -> str:
-    """Markdown table: one row per system with n, JSON-valid rate, exact match and F1,
+    """Markdown table: one row per system (system, n, JSON-valid rate, exact match, field F1),
     sorted by F1 descending; ties keep input order."""
     raise NotImplementedError

@@ -19,14 +19,14 @@ class UserDocumentCount:
     document_count: int
 
 
-def owner_documents_stmt(owner_id: uuid.UUID, *, limit: int, offset: int) -> Select[Any]:
-    """The owner's documents, newest first, paginated: `WHERE owner_id = :id ORDER BY
-    created_at DESC LIMIT/OFFSET`. Must be served by the composite (owner_id, created_at) index.
+def owner_documents_stmt(user_id: uuid.UUID, *, limit: int, offset: int) -> Select[Any]:
+    """The owner's documents, newest first, paginated: `WHERE user_id = :id ORDER BY
+    created_at DESC LIMIT/OFFSET`. Must be served by the composite (user_id, created_at) index.
     """
     raise NotImplementedError
 
 
-def metadata_contains_stmt(owner_id: uuid.UUID, fragment: dict[str, Any]) -> Select[Any]:
+def metadata_contains_stmt(user_id: uuid.UUID, fragment: dict[str, Any]) -> Select[Any]:
     """The owner's documents whose JSONB `metadata` contains `fragment` (the `@>` operator).
 
     Must be served by the GIN index. An empty `fragment` matches every document.
@@ -36,7 +36,7 @@ def metadata_contains_stmt(owner_id: uuid.UUID, fragment: dict[str, Any]) -> Sel
 
 def latest_document_per_user_stmt() -> Select[Any]:
     """Each user's most recent document, via a CTE and
-    `row_number() over (partition by owner_id order by created_at desc)`, keeping row 1.
+    `row_number() over (partition by user_id order by created_at desc)`, keeping row 1.
     Users without documents do not appear. Ties on `created_at` break by `id`, so the result is
     deterministic.
     """

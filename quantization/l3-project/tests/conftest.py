@@ -7,14 +7,14 @@ import pytest
 from quant_study.backend import FakeBackend
 from quant_study.models import EvalExample, StudyPlan, Variant, VllmConfig
 
-SEGMENTS = ("en", "de", "uk")
+SEGMENTS = ("World", "Sports", "Business", "Sci/Tech")  # the four ag_news classes
 
 
 @pytest.fixture
 def plan() -> StudyPlan:
     return StudyPlan(
         base_model="example/model-8b",
-        task="support-ticket triage",
+        task="ag_news 4-class classification",
         variants=(
             Variant(name="bf16", precision="bf16", method="none", model_path="example/model-8b"),
             Variant(name="fp8", precision="fp8", method="fp8-dynamic", model_path="out/fp8"),
@@ -37,7 +37,7 @@ def plan() -> StudyPlan:
 @pytest.fixture
 def examples() -> list[EvalExample]:
     return [
-        EvalExample(id=f"e{i}", segment=SEGMENTS[i % 3], prompt=f"q{i}", reference=f"a{i}")
+        EvalExample(id=f"e{i}", segment=SEGMENTS[i % 4], prompt=f"q{i}", reference=f"a{i}")
         for i in range(240)
     ]
 

@@ -4,14 +4,11 @@ The level 3 project of the `experiment-tracking` skill in the tracker.
 
 ## Project
 
-An experiment platform for a team project: (1) every run logs parameters, metrics, the git commit,
-the data version (DVC) and the environment; (2) any registered model version can be retrained from
-the logged information with metrics within tolerance; (3) a hyperparameter search of 30+ trials,
-compared in the MLflow UI with a chart in the README; (4) serving loads the model only by alias,
-and switching the alias changes the model without a code deploy.
+An experiment platform for the churn model from the classical-ml project (or the scaffold's seeded dataset): (1) every run logs to MLflow all config parameters, per-stage and final metrics (accuracy, ROC AUC), and as tags the git commit and dirty flag, the data version (the md5 from the DVC `.dvc` file, or the file's sha256 without DVC) and the environment (Python and core package versions); (2) any registered model version can be retrained from its logged parameters and data version, and the reproduction report shows each metric's deviation, all within 0.001; (3) an Optuna search of 30+ trials with `MedianPruner`, each trial a nested run, with the parallel-coordinates or contour chart from the MLflow UI exported into the README and the best trial retrained from its logged parameters; (4) serving loads the model only by `models:/<name>@champion`, a promotion script moves the alias only when the candidate beats the champion by a set margin, and switching the alias changes the served model without a restart or a deploy. Everything runs locally (MLflow on SQLite or in docker compose), no paid services.
 
 **Stack:** MLflow (tracking, Model Registry, `MlflowClient`), Optuna with `MedianPruner`, DVC for
-data versions, scikit-learn. No LLM. Weights & Biases is not part of this project.
+data versions, scikit-learn. No LLM. The scaffold trains on its seeded synthetic dataset
+(`data.make_dataset`); swap in the churn model from classical-ml when you build the real thing. Weights & Biases is not part of this project.
 
 ## Scaffold
 
@@ -22,9 +19,11 @@ data versions, scikit-learn. No LLM. Weights & Biases is not part of this projec
 - `src/experiment_platform/environment.py` — git state, DVC data version, environment info.
 - `src/experiment_platform/training.py` — `train`, the deterministic model every run tracks.
 - `src/experiment_platform/tracking.py` — `run_tracked` (criterion 1).
-- `src/experiment_platform/reproduce.py` — `DataResolver` protocol, `reproduce_version` (criterion 2).
+- `src/experiment_platform/reproduce.py` — `DataResolver` protocol, `reproduce_version`
+  (criterion 2, default tolerance 0.001).
 - `src/experiment_platform/search.py` — `run_search`, `best_trial_config` (criterion 3).
-- `src/experiment_platform/registry.py` — `register_run_model`, `promote_if_better`.
+- `src/experiment_platform/registry.py` — `register_run_model`, `promote_if_better` (criterion 4: the
+  promotion script that moves the `champion` alias by a margin).
 - `src/experiment_platform/serving.py` — `model_uri`, `AliasModelServer` (criterion 4).
 - `tests/conftest.py` — working fixtures: `client` (MLflow on a throwaway SQLite database, so no
   server and no network), `dataset`, `data_ref` (CSV plus a `.dvc` pointer), `resolver`

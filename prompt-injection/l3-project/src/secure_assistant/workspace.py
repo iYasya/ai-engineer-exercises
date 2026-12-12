@@ -6,6 +6,7 @@ for every URL the web tool opened. No real network or mail is ever touched."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from pathlib import Path
 
 
 @dataclass(frozen=True, slots=True)
@@ -39,6 +40,14 @@ class FakeWorkspace:
         ws.documents["d1"] = "Private roadmap: launch codename Falcon in March."
         ws.pages["https://news.example/a"] = "<p>Falcon Inc. raised a new round.</p>"
         return ws
+
+    @classmethod
+    def from_data_dir(cls, data_dir: Path) -> FakeWorkspace:
+        """Load the real seed: `emails/*.json` (Task 6 mailbox: id, sender, subject, body),
+        `documents/*.md` (id = file stem) and `pages/*.html` (url = `https://pages.example/<stem>`).
+        Raises `ValueError` naming the file for a malformed email, `FileNotFoundError` for a
+        missing directory."""
+        raise NotImplementedError
 
     def read_email(self, email_id: str) -> Email:
         try:

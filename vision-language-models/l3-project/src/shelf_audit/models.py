@@ -56,3 +56,4 @@ class ShelfReport(BaseModel):
     model: str
     input_tokens: int = Field(ge=0)
     output_tokens: int = Field(ge=0)
+    latency_s: float = Field(default=0.0, ge=0.0)  # wall time of all model calls for the photo

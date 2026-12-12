@@ -1,16 +1,14 @@
-"""Real adapters for the `TextModel` and `Reranker` ports. Used only by `live` tests and runs."""
+"""Real adapter for the `TextModel` port (query rewriting). Used only by `live` tests and runs.
+
+The real reranker is the local cross-encoder in `rerank.py`."""
 
 from __future__ import annotations
 
-from collections.abc import Sequence
 from typing import Literal
 
 from anthropic import AsyncAnthropic
 
-from retrieval_lab.models import Chunk
-from retrieval_lab.ports import TextModel
-
-DEFAULT_MODEL = "claude-opus-5-5"
+from retrieval_lab.settings import REWRITE_MODEL
 
 Effort = Literal["low", "medium", "high", "xhigh", "max"]
 
@@ -18,16 +16,19 @@ Effort = Literal["low", "medium", "high", "xhigh", "max"]
 class AnthropicTextModel:
     """`TextModel` over the Anthropic Messages API (`client.messages.create`).
 
-    On `claude-opus-5-5` thinking is always on and its tokens count toward `max_tokens`, so keep
-    the cap generous and steer depth with `effort` (sent as `output_config={"effort": ...}`).
-    Do not send `temperature`/`top_p`/`top_k`: the model rejects them with a 400.
+    The default model is `settings.REWRITE_MODEL` (`claude-haiku-5-5`): rewriting is a bulk role
+    (one call per query), so the cheap model is the default; pass `claude-opus-5-5` if quality
+    needs it. Both run adaptive thinking by default and its tokens count toward `max_tokens`, so
+    keep the cap generous and steer depth with `effort` (sent as `output_config={"effort": ...}`;
+    the default `low` suits rewriting). Do not send `temperature`/`top_p`/`top_k`: non-default
+    values are rejected with a 400.
     """
 
     def __init__(
         self,
         client: AsyncAnthropic,
         *,
-        model: str = DEFAULT_MODEL,
+        model: str = REWRITE_MODEL,
         max_tokens: int = 16000,
         effort: Effort = "low",
     ) -> None:
@@ -37,16 +38,4 @@ class AnthropicTextModel:
         """One `messages.create` call with `system` and one user turn; returns the joined text
         blocks (thinking blocks skipped). API errors propagate (the rewriter decides how to
         degrade); `stop_reason == "max_tokens"` or `"refusal"` raises `RuntimeError`."""
-        raise NotImplementedError
-
-
-class LlmReranker:
-    """`Reranker` that asks a `TextModel` to grade each candidate (the live reranker; swap in a
-    hosted cross-encoder rerank API if you add its SDK)."""
-
-    def __init__(self, model: TextModel) -> None:
-        raise NotImplementedError
-
-    async def rerank(self, query: str, chunks: Sequence[Chunk]) -> list[float]:
-        """One score in [0, 1] per chunk, in input order. Unparsable grades count as 0.0."""
         raise NotImplementedError

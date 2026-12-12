@@ -62,8 +62,8 @@ class Comparison(BaseModel):
     prompt_id: str
     verdict_dpo_first: Verdict  # "a" means the DPO reply (it was shown first)
     verdict_sft_first: Verdict  # "a" means the SFT reply (it was shown first)
-    dpo_chars: int
-    sft_chars: int
+    dpo_tokens: int  # reply length in tokens (see `evaluate.compare_position_swapped`)
+    sft_tokens: int
 
 
 class ConfidenceInterval(BaseModel):
@@ -77,8 +77,8 @@ class WinRateReport(BaseModel):
 
     win_rate: float
     ci: ConfidenceInterval
-    mean_len_sft: float
-    mean_len_dpo: float
+    mean_len_sft: float  # tokens
+    mean_len_dpo: float  # tokens
     similar_length_win_rate: float | None  # None when no pair is within the length tolerance
     num_prompts: int
     num_inconsistent: int  # position-swapped verdicts that disagreed (counted as ties)

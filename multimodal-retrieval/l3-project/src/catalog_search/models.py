@@ -11,6 +11,9 @@ from numpy.typing import NDArray
 Vector = NDArray[np.float32]
 """A 1-D float32 embedding. Embedders return L2-normalised vectors unless stated otherwise."""
 
+QueryKind = Literal["en", "uk", "photo"]
+"""The three query groups of the eval table: English text, Ukrainian text, photo."""
+
 Modality = Literal["image", "caption"]
 """Which representation of a product a ranking comes from."""
 
@@ -21,6 +24,8 @@ class Product:
     title: str
     image_bytes: bytes
     """Raw encoded photo (JPEG/PNG), possibly with an EXIF orientation tag."""
+    product_type: str = ""
+    """ABO `product_type`; the near-duplicate negatives are different products of one type."""
 
 
 @dataclass(frozen=True)
@@ -50,6 +55,12 @@ class LabelledQuery:
     relevant: frozenset[str]
     """Product ids judged relevant. Never empty."""
 
+    @property
+    def kind(self) -> QueryKind:
+        """ "photo" when `image_bytes` is set, else `language`. `ValueError` for a text query
+        without a language or a query with neither text nor image."""
+        raise NotImplementedError
+
 
 @dataclass(frozen=True)
 class LabelledPair:
@@ -62,6 +73,7 @@ class LabelledPair:
 
 @dataclass
 class EvalReport:
-    recall_at_10: dict[str, float] = field(default_factory=dict)
-    """`SearchConfig.name` -> Recall@10 over the eval queries."""
+    recall_at_10: dict[str, dict[QueryKind, float]] = field(default_factory=dict)
+    """`SearchConfig.name` -> query kind -> Recall@10 over the queries of that kind: the columns
+    Recall@10 en | Recall@10 uk | Recall@10 photo of the results table."""
     chosen: str | None = None

@@ -67,3 +67,24 @@ class FakeBookingStore:
 
     async def all_bookings(self) -> list[Booking]:
         return list(self._bookings.values())
+
+
+class PgBookingStore:
+    """`BookingStore` over the PostgreSQL `bookings` table (see `docker/init.sql`), same contract
+    as `FakeBookingStore`; `book` must be atomic (no double booking under concurrent calls).
+    Add a driver (`psycopg`/`asyncpg`) yourself. Used by `integration` tests only."""
+
+    def __init__(self, dsn: str) -> None:
+        raise NotImplementedError
+
+    async def free_slots(self, day: datetime) -> list[Slot]:
+        raise NotImplementedError
+
+    async def book(self, slot_id: str, customer_name: str) -> Booking:
+        raise NotImplementedError
+
+    async def cancel(self, booking_id: str) -> Booking:
+        raise NotImplementedError
+
+    async def all_bookings(self) -> list[Booking]:
+        raise NotImplementedError

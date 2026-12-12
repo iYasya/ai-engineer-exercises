@@ -31,5 +31,15 @@ def test_compare_rejects_fewer_than_three_seeds() -> None:
     pytest.skip(TODO)
 
 
+def test_tfidf_task_returns_macro_f1_on_the_heldout_set() -> None:
+    """`pytest.importorskip("sklearn")` (needs `uv sync --extra downstream`); train on a few
+    seeded examples per category and check the score is in [0, 1]."""
+    pytest.skip(TODO)
+
+
+def test_tfidf_task_is_deterministic_for_a_seed() -> None:
+    pytest.skip(TODO)
+
+
 def test_compare_never_scores_synthetic_data_alone() -> None:
     pytest.skip(TODO)

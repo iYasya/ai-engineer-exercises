@@ -35,7 +35,7 @@ class Verdict:
 
 @dataclass(frozen=True, slots=True)
 class Calibration:
-    """Judge versus manual labels."""
+    """Judge versus manual labels. Record `agreement` and `cohens_kappa` in the README."""
 
     n: int
     agreement: float
@@ -47,18 +47,27 @@ def load_eval_set(path: Path) -> list[EvalQuestion]:
     raise NotImplementedError
 
 
-def check_eval_set(questions: list[EvalQuestion], minimum: int = 60) -> None:
-    """Raise `ValueError` if fewer than `minimum` questions or a kind has fewer than 10."""
+MIN_PER_KIND = 20
+MIN_CALIBRATION = 30
+
+
+def check_eval_set(
+    questions: list[EvalQuestion], minimum: int = 60, per_kind: int = MIN_PER_KIND
+) -> None:
+    """Raise `ValueError` if fewer than `minimum` questions or a kind has fewer than `per_kind`
+    (20 by default: single-hop, multi-hop and global each need 20+)."""
     raise NotImplementedError
 
 
 def judge(llm: LLM, question: EvalQuestion, answer: str) -> tuple[bool, str]:
-    """LLM-as-judge: is `answer` consistent with the reference? Returns (correct, rationale)."""
+    """LLM-as-judge (`llm` is built for `LLMRole.JUDGE`): is `answer`
+    consistent with the reference? Returns (correct, rationale)."""
     raise NotImplementedError
 
 
 def calibrate(judged: dict[str, bool], manual: dict[str, bool]) -> Calibration:
-    """Agreement and Cohen's kappa over the ids present in both. Raises `ValueError` if none."""
+    """Agreement and Cohen's kappa over the ids present in both. Raises `ValueError` if fewer
+    than `MIN_CALIBRATION` (30) ids are common: a smaller manual sample proves nothing."""
     raise NotImplementedError
 
 

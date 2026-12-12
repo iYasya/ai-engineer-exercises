@@ -5,7 +5,7 @@ description = "Ticket classification and summarisation with versioned prompts an
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "anthropic>=2.18",
+    "anthropic>=2.20.0",
     "pydantic>=2.14.4",
 ]
 

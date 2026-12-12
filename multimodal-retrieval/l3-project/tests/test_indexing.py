@@ -7,6 +7,13 @@ import pytest
 TODO = "not written yet"
 
 
+@pytest.mark.live
+def test_load_abo_listings_reads_main_image_and_title() -> None:
+    """Marked `live`: needs a local ABO download (CC BY 4.0); main image, English title and
+    `product_type` of each listing, deterministic order."""
+    pytest.skip(TODO)
+
+
 def test_load_image_applies_exif_orientation() -> None:
     pytest.skip(TODO)
 
@@ -48,6 +55,11 @@ def test_index_catalog_without_captioner_makes_no_caption_calls() -> None:
     pytest.skip(TODO)
 
 
+def test_index_catalog_captions_all_products_in_one_batch_run() -> None:
+    """`FakeCaptioner.batches == 1` and `calls == len(products)`."""
+    pytest.skip(TODO)
+
+
 def test_cluster_near_duplicates_is_transitive_and_order_independent() -> None:
     pytest.skip(TODO)
 
@@ -61,6 +73,12 @@ def test_tune_threshold_maximises_f1_on_labelled_pairs() -> None:
 
 
 def test_tune_threshold_requires_positive_and_negative_pairs() -> None:
+    pytest.skip(TODO)
+
+
+def test_make_duplicate_pairs_gives_balanced_labels() -> None:
+    """100 positive (re-encoded, resized, cropped copies) and 100 negative (different products of
+    the same type) pairs; seeded, so reruns are identical."""
     pytest.skip(TODO)
 
 

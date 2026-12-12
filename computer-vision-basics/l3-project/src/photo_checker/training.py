@@ -22,11 +22,12 @@ class ClassifierConfig:
     learning_rate: float = 1e-4
     seed: int = 0
     pretrained: bool = True  # False in tests: no weight download
+    device: str = "auto"  # "auto" picks cuda, then mps, then cpu
 
 
 @dataclass(frozen=True, slots=True)
 class ClassifierReport:
-    categories: list[str]
+    breeds: list[str]
     test_macro_f1: float
     checkpoint: Path
 
@@ -42,10 +43,10 @@ class PhotoDataset:
     """The training-side data path (a `torch.utils.data.Dataset` by duck typing).
 
     `__getitem__` reads `image_root / record.path`, calls `preprocessing.load_image` and
-    `preprocessing.preprocess(image, spec)` and returns `(tensor, category_index)`, where the
-    index is the position of `record.category` in `categories`. The tensor-equality test compares
+    `preprocessing.preprocess(image, spec)` and returns `(tensor, breed_index)`, where the
+    index is the position of `record.breed` in `breeds`. The tensor-equality test compares
     this tensor with the one `PhotoChecker.check` feeds the model for the same file bytes.
-    Raises `KeyError` for a category missing from `categories`.
+    Raises `KeyError` for a breed missing from `breeds`.
     """
 
     def __init__(
@@ -53,7 +54,7 @@ class PhotoDataset:
         records: Sequence[PhotoRecord],
         image_root: Path,
         spec: PreprocessSpec,
-        categories: Sequence[str],
+        breeds: Sequence[str],
     ) -> None:
         raise NotImplementedError
 
@@ -67,19 +68,11 @@ class PhotoDataset:
 def train_classifier(
     split: Split, image_root: Path, config: ClassifierConfig, out_dir: Path
 ) -> ClassifierReport:
-    """Fine-tune a timm model on `split.train`, select on `split.val`, report macro F1 on
-    `split.test` once. Feeds the model through `PhotoDataset(records, image_root, spec, ...)`, so
-    training and serving share one preprocessing code path. The checkpoint stores the timm model
-    name, `categories`, the `PreprocessSpec` and the weights (what `inference.load_classifier`
-    needs). Raises `ValueError` if the split leaks sellers (before importing torch)."""
-    raise NotImplementedError
-
-
-def train_detector(split: Split, image_root: Path, out_dir: Path) -> Path:
-    """Fine-tune a detector (for example a torchvision Faster R-CNN) for the labels in
-    `DetectionLabel` on `split.train`, using each record's `boxes` as ground truth and
-    `split.val` for model selection; `split.test` stays held out for `evaluate_detector`.
-    Returns the checkpoint path; the checkpoint also stores the label names, the
-    `PreprocessSpec` and the score threshold (what `inference.load_detector` needs). How you
-    store the box labels on disk is your choice; document it in the README."""
+    """Fine-tune a timm model (default `resnet50`, 37 breeds) on `split.train`, select on
+    `split.val`, report macro F1 on `split.test` once. Feeds the model through
+    `PhotoDataset(records, image_root, spec, ...)`, so training and serving share one
+    preprocessing code path. The checkpoint stores the timm model name, `breeds`, the
+    `PreprocessSpec` and the weights (what `inference.load_classifier` needs). Runs on a free
+    Colab/Kaggle T4 or `mps` (about 1 h for the real dataset); the linear-probe baseline from
+    task 2 is reported next to it in the README, not here."""
     raise NotImplementedError

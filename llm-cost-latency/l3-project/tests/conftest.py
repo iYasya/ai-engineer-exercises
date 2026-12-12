@@ -18,17 +18,19 @@ from cost_latency.pricing import ModelPrice, PriceTable
 
 PRICES = PriceTable(
     prices={
+        # Anthropic list prices (prompts up to 100K tokens for Haiku 5.5); 5-minute cache
+        # writes are 1.25x input; cache reads are 0.1x (Haiku 5.5) and $0.20 (Opus 5.5).
         "claude-haiku-5-5": ModelPrice(
-            input_per_mtok=1.0,
-            output_per_mtok=5.0,
-            cache_write_per_mtok=1.25,
-            cache_read_per_mtok=0.1,
+            input_per_mtok=0.1,
+            output_per_mtok=0.5,
+            cache_write_per_mtok=0.125,
+            cache_read_per_mtok=0.01,
         ),
         "claude-opus-5-5": ModelPrice(
-            input_per_mtok=5.0,
-            output_per_mtok=25.0,
-            cache_write_per_mtok=6.25,
-            cache_read_per_mtok=0.5,
+            input_per_mtok=4.0,
+            output_per_mtok=20.0,
+            cache_write_per_mtok=5.0,
+            cache_read_per_mtok=0.2,
         ),
     }
 )

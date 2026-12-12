@@ -31,6 +31,14 @@ def load_judgments(path: Path) -> list[Judgment]:
     raise NotImplementedError
 
 
+def grade_from_esci_label(label: str) -> int:
+    """Map an ESCI `esci_label` to a grade: E -> 3, S -> 2, C -> 1, I -> 0.
+
+    Raises `ValueError` for any other label.
+    """
+    raise NotImplementedError
+
+
 def ndcg_at_k(ranked_ids: Sequence[str], grades: dict[str, int], k: int = 10) -> float:
     """nDCG@k with gain `2**grade - 1` and discount `log2(rank + 1)`.
 

@@ -13,7 +13,8 @@ from doc_app.store import DocumentStore, Embedder
 
 async def process_job(job: IngestJob, store: DocumentStore, embedder: Embedder, llm: Llm) -> None:
     """Index one document: `store.load_document`, chunk it, embed the chunks, summarise via the
-    LLM, `store.replace_index`, all inside a span that continues the API trace.
+    LLM, `store.replace_index`, all inside `bind_request_id(job.request_id)`, so its logs carry
+    the upload's request id.
 
     Contract: idempotent (re-running the same job does not duplicate rows). Raises
     `LlmUnavailable` when the provider is down so the caller can retry later.
@@ -45,9 +46,9 @@ async def run_worker(
 
 
 def main() -> None:
-    """Entrypoint (`python -m doc_app.worker`): load settings, configure telemetry, wire the
-    `RedisQueue`, `PgDocumentStore`, an embedder and `LlmClient`, install SIGTERM/SIGINT
-    handlers that set `stop`."""
+    """Entrypoint (`python -m doc_app.worker`): load settings, configure logging, start the
+    metrics server, wire the `RedisQueue`, `PgDocumentStore`, `OllamaEmbedder` and `LlmClient`,
+    install SIGTERM/SIGINT handlers that set `stop`."""
     raise NotImplementedError
 
 

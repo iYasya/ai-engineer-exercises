@@ -1,6 +1,6 @@
 """Working fixtures, no network and no torch needed: `make_jpeg` builds a small JPEG (optionally
-with an EXIF orientation tag), `checker` wraps the fakes in a `PhotoChecker`, `seller_records`
-gives labelled photos from several sellers."""
+with an EXIF orientation tag), `checker` wraps the fakes in a `PhotoChecker`, `pet_records`
+gives labelled Pets-like photos of several breeds."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from PIL import Image
 
 from photo_checker.fakes import FakeClassifier, FakeDetector
 from photo_checker.inference import PhotoChecker
-from photo_checker.models import PhotoRecord
+from photo_checker.models import DetectionLabel, PhotoRecord
 
 ORIENTATION_TAG = 0x0112
 
@@ -37,13 +37,21 @@ def checker() -> PhotoChecker:
     return PhotoChecker(FakeClassifier(), FakeDetector())
 
 
+BREEDS = [
+    ("Abyssinian", DetectionLabel.CAT),
+    ("Bengal", DetectionLabel.CAT),
+    ("Birman", DetectionLabel.CAT),
+    ("Beagle", DetectionLabel.DOG),
+    ("Boxer", DetectionLabel.DOG),
+    ("Pug", DetectionLabel.DOG),
+]
+
+
 @pytest.fixture
-def seller_records() -> list[PhotoRecord]:
-    categories = ["shoes", "bags", "watches"]
+def pet_records() -> list[PhotoRecord]:
+    """60 photos: 6 breeds (3 cat, 3 dog) with 10 photos each."""
     return [
-        PhotoRecord(
-            path=f"s{seller}/{n}.jpg", seller_id=f"s{seller}", category=categories[seller % 3]
-        )
-        for seller in range(12)
-        for n in range(5)
+        PhotoRecord(path=f"{breed}_{n}.jpg", breed=breed, species=species)
+        for breed, species in BREEDS
+        for n in range(10)
     ]

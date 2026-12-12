@@ -18,7 +18,8 @@ class JudgePrompt:
 
     def render(self, example: LabeledExample) -> str:
         """The user message: few-shot examples (with `human_note` as critique) and then the
-        example to grade. Must not include the example's own `human_pass`. The message ends with
+        example to grade, each with its `context` (the source pages a faithful answer must be
+        supported by). Must not include the example's own `human_pass`. The message ends with
         the graded `output` (put instructions before it, or in `system`): the test fakes read
         the verdict's 'truth' from its last line."""
         raise NotImplementedError

@@ -1,4 +1,11 @@
-"""LLM client with a controlled-outage contract."""
+"""LLM client with a controlled-outage contract.
+
+Model: the worker summarises many documents, a bulk role, so the default is `claude-haiku-5-5`
+(`Settings.llm_model`); the id is configuration, never inline. Haiku 5.5 thinks adaptively by
+default and rejects non-default sampling parameters: send no `temperature`, send
+`output_config={"effort": effort}` (`Settings.llm_effort`, default `low`) and `max_tokens`
+(`Settings.llm_max_tokens`, 16000, room for thinking).
+"""
 
 from __future__ import annotations
 
@@ -6,7 +13,7 @@ import asyncio
 import time
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
-from typing import Protocol
+from typing import Literal, Protocol
 
 from anthropic import AsyncAnthropic
 
@@ -37,16 +44,16 @@ class LlmClient:
     """Thin wrapper around `AsyncAnthropic`.
 
     Contract:
-    - every call has a hard timeout (`llm_timeout_seconds`);
-    - transient errors (timeout, connection, 429, 5xx) are retried with backoff, bounded;
+    - every call has a hard timeout (`llm_timeout_seconds`, 10 s);
+    - transient errors (timeout, connection, 429, 5xx) are retried with backoff, 3 retries;
     - after the retries, raises `LlmUnavailable` (never a raw SDK error, never hangs);
-    - a circuit breaker: after N consecutive failures calls fail fast with `LlmUnavailable`
-      for a cool-down, then one probe call is let through;
-    - every call (success or failure) goes through `record_llm_call` and inside a span;
+    - every call (success or failure) goes through `record_llm_call` and is logged with the
+      current request id;
     - `cost_usd` is computed from the response usage and `prices`.
 
-    `clock` and `sleep` are injected so tests can drive the backoff and the cool-down without
-    real waiting.
+    `clock` and `sleep` are injected so tests can measure latency and drive the backoff without
+    real waiting. This class owns the retries: build `AsyncAnthropic(max_retries=0)`, or the
+    SDK's own 2 retries multiply the 3 here.
     """
 
     def __init__(
@@ -56,9 +63,9 @@ class LlmClient:
         timeout_seconds: float,
         *,
         prices: LlmPrices,
-        max_retries: int = 2,
-        failure_threshold: int = 5,
-        cooldown_seconds: float = 30.0,
+        max_tokens: int = 16000,
+        effort: Literal["low", "medium", "high", "xhigh", "max"] = "low",
+        max_retries: int = 3,
         clock: Callable[[], float] = time.monotonic,
         sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
     ) -> None:

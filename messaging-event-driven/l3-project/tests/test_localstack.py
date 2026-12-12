@@ -55,5 +55,10 @@ def test_fifo_order_per_document_and_content_based_dedup() -> None:
     pytest.skip(TODO)
 
 
-def test_queue_metrics_reflect_backlog_and_age() -> None:
+def test_queue_metrics_reflect_backlog_and_receive_age() -> None:
+    """Depth from `GetQueueAttributes`; age from the `SentTimestamp` of received messages."""
+    pytest.skip(TODO)
+
+
+def test_received_message_carries_the_sent_timestamp_system_attribute() -> None:
     pytest.skip(TODO)

@@ -1,9 +1,13 @@
 # Skeleton of the CI job. GitHub only runs workflows from the repository root, so to wire it up
 # copy this file to `.github/workflows/document-parsing-eval.yml` and uncomment `working-directory`.
 name: document-parsing-eval
+# The real eval calls a paid vision API (~$0.5 per run): run it on demand and on a schedule, not
+# on every push. A push gets only the unit checks (default pytest, no API). Alternative: cache the
+# vision answers by page hash and run the eval on every push.
 on:
-  pull_request:
-    paths: ["document-parsing/l3-project/**"]
+  workflow_dispatch:
+  schedule:
+    - cron: "0 5 * * 1"
 jobs:
   eval:
     runs-on: ubuntu-latest

@@ -8,6 +8,7 @@ from decimal import Decimal
 
 from anthropic import AsyncAnthropic
 
+from document_extractor.config import EFFORT, MAX_TOKENS, MODEL
 from document_extractor.schema import DocumentData
 
 
@@ -33,18 +34,24 @@ class Extractor:
     def __init__(
         self,
         client: AsyncAnthropic,
-        model: str = "claude-opus-5-5",
+        model: str = MODEL,
         *,
         max_chars: int = 50_000,
         max_repairs: int = 2,
+        max_tokens: int = MAX_TOKENS,
+        effort: str = EFFORT,
     ) -> None:
         self.client = client
         self.model = model
         self.max_chars = max_chars
         self.max_repairs = max_repairs
+        self.max_tokens = max_tokens
+        self.effort = effort
 
     async def extract(self, text: str) -> ExtractionResult:
-        """`client.messages.parse(..., output_format=DocumentDraft)`, read `parsed_output`, then
+        """`client.messages.parse(..., max_tokens=self.max_tokens,
+        output_config={"effort": self.effort}, output_format=DocumentDraft)`, no `temperature`;
+        read `parsed_output`, then
         `DocumentData.model_validate(draft.model_dump())` for the business rules.
 
         - `InvalidDocument` for empty or over-long text, before any model call;

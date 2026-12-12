@@ -1,7 +1,7 @@
 [project]
 name = "photo-checker"
 version = "0.1.0"
-description = "Marketplace product-photo checker: timm classifier, detector, EXIF-safe HTTP endpoint, error analysis"
+description = "Pet listing photo checker: timm breed classifier, pretrained cat-and-dog detector, EXIF-safe HTTP endpoint, error analysis"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
@@ -23,7 +23,7 @@ vision = [
 
 [dependency-groups]
 dev = [
-    "httpx>=0.29.0",
+    "httpx2>=2.18.1",
     "mypy>=2.4.1",
     "pytest>=9.2.0",
     "ruff>=0.17.7",

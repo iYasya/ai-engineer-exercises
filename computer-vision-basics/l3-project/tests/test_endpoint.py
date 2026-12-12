@@ -55,8 +55,10 @@ def test_check_rejects_undecodable_bytes() -> None:
     pytest.skip(TODO)
 
 
-def test_post_check_returns_200_with_category_and_boxes() -> None:
-    """Use fastapi.testclient.TestClient(create_app(checker))."""
+def test_post_check_returns_200_with_breed_and_boxes() -> None:
+    """Drive the app with `httpx2.AsyncClient(transport=httpx2.ASGITransport(app=create_app(
+    checker)), base_url="http://test")` in an `@pytest.mark.anyio` test (anyio ships with
+    Starlette). Not `fastapi.testclient.TestClient`: it needs `httpx`, which is not installed."""
     pytest.skip(TODO)
 
 
@@ -69,12 +71,22 @@ def test_post_check_returns_422_when_file_missing() -> None:
 
 
 def test_load_classifier_serves_the_trained_checkpoint_with_its_training_spec() -> None:
-    """Mark `heavy`: train a tiny model (pretrained=False), load it, check `spec` and categories."""
+    """Mark `heavy`: train a tiny model (pretrained=False), load it, check `spec` and breeds."""
+    pytest.skip(TODO)
+
+
+def test_post_check_returns_422_when_no_cat_or_dog_found() -> None:
+    """A `FakeDetector` with no detections: the detail says there is no cat or dog."""
     pytest.skip(TODO)
 
 
 def test_load_detector_returns_boxes_in_model_input_pixels() -> None:
-    """Mark `heavy`: a tiny detector checkpoint, no weight download."""
+    """Mark `live`: downloads the pretrained COCO weights."""
+    pytest.skip(TODO)
+
+
+def test_load_detector_keeps_only_cat_and_dog_above_threshold() -> None:
+    """Mark `live`: COCO labels 17 and 18 only."""
     pytest.skip(TODO)
 
 

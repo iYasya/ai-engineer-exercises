@@ -15,15 +15,25 @@ def test_is_refusal_is_false_for_a_normal_answer() -> None:
     pytest.skip(TODO)
 
 
-def test_is_format_valid_accepts_the_trained_format() -> None:
+def test_is_format_valid_accepts_a_json_object() -> None:
     pytest.skip(TODO)
 
 
-def test_is_format_valid_rejects_malformed_output() -> None:
+def test_is_format_valid_rejects_non_objects_and_malformed_json() -> None:
+    """An array, a bare string, an empty reply and text around the JSON."""
     pytest.skip(TODO)
 
 
 def test_refusal_rate_and_format_validity_rate_reject_empty_input() -> None:
+    pytest.skip(TODO)
+
+
+def test_regression_constants_match_the_project() -> None:
+    """50 + 50 prompts, refusal tolerance 0, format tolerance 0.02."""
+    pytest.skip(TODO)
+
+
+def test_check_regression_measures_refusals_on_harmless_and_format_on_json() -> None:
     pytest.skip(TODO)
 
 

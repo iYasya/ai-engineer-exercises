@@ -4,7 +4,10 @@ from __future__ import annotations
 
 from typing import Protocol
 
-from research_system.models import Source
+from anthropic import AsyncAnthropic
+
+from research_system.config import SEARCH_MODEL
+from research_system.models import Source, Usage
 
 
 class SearchTool(Protocol):
@@ -39,7 +42,25 @@ class FakeDocumentSearch:
 
 
 class WebSearch:
-    """Real web search adapter (any provider). Implement `search`; never used by default tests."""
+    """The web search tool of the researcher: the Anthropic `web_search` server tool
+    (`web_search_20260318`), run by one Messages call per query with `SEARCH_MODEL` (Haiku, a bulk
+    role). The call sets `max_uses` and reads the results from the `web_search_tool_result` blocks
+    of the reply (a failed search is an error object, not a list: a `ToolError`). Source ids are
+    `web:<sha1 of url>`.
+
+    Web search is billed per search ($10 per 1,000) on top of tokens: add each call's
+    `usage.input_tokens`, `usage.output_tokens` and `usage.server_tool_use.web_search_requests`
+    to `usage` (`Usage.web_searches`), and the researcher's runner adds `usage` to its step so
+    that `Budget` counts both. The inner call runs on `SEARCH_MODEL`, so price its tokens with
+    that model's `Pricing`, not the agents'. Never used by the default tests."""
+
+    def __init__(
+        self, client: AsyncAnthropic, model: str = SEARCH_MODEL, max_uses: int = 5
+    ) -> None:
+        self.client = client
+        self.model = model
+        self.max_uses = max_uses
+        self.usage = Usage()  # inner-call tokens and searches, summed over all queries
 
     async def search(self, query: str) -> list[Source]:
         raise NotImplementedError

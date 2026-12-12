@@ -16,7 +16,9 @@ def sample_and_score(
     n_replies: int = 4,
     seed: int = 0,
 ) -> list[PromptSamples]:
-    """Sample `n_replies` replies per `(prompt_id, prompt)` and score each.
+    """Sample `n_replies` replies per `(prompt_id, prompt)` and score each. The project samples
+    4 replies for each of 300+ held-out prompts of the fine-tuning-data dataset and scores them
+    with the judge from the llm-as-judge skill (wrapped as a `ReplyScorer`).
 
     The seed passed to the generator must differ per prompt but be reproducible (derive it from
     `seed` and the prompt id). Order follows the input. Raises `ValueError` if the generator

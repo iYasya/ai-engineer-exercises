@@ -5,7 +5,7 @@ description = "Inference optimization report: benchmark harness, goodput, cost p
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "httpx>=0.29.0",
+    "httpx2>=2.18.1",
     "pydantic>=2.14.4",
 ]
 

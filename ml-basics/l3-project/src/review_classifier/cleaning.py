@@ -6,7 +6,7 @@ import pandas as pd
 
 from review_classifier.models import CleaningReport
 
-MIN_TEXT_CHARS = 10
+MIN_TEXT_CHARS = 20
 
 
 def strip_html(text: str) -> str:
@@ -26,5 +26,14 @@ def clean_reviews(
     when duplicates carry different labels (keeping either would hide label noise).
     The input frame is never mutated and the result has a reset index.
     Raises `ValueError` if the `text` or `label` column is missing.
+    """
+    raise NotImplementedError
+
+
+def format_cleaning_report(report: CleaningReport) -> str:
+    """Render the rows removed per reason (empty, too short, duplicates) plus rows in and out.
+
+    The text is printed by the CLI and pasted into the README, so one reason per line with its
+    count; the counts in the text must equal the fields of `report`.
     """
     raise NotImplementedError

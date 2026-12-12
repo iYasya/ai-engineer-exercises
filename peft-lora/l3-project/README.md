@@ -1,31 +1,27 @@
-# peft-lora, level 3 — QLoRA email field extractor
+# peft-lora, level 3 — QLoRA ticket field extractor
 
 The level 3 project of the `peft-lora` skill in the tracker.
 
 ## Project
 
-A model tuned with QLoRA for a narrow task (for example, extracting fields from emails into JSON):
-(1) the training script with its config reproduces in one run on a 24 GB GPU, and the run with
-hyperparameters and loss curves is stored in an experiment tracker; (2) a report compares the
-prompted base model, the tuned model and an API model on 200+ held-out examples using the task
-metric; (3) the change on a general benchmark from lm-evaluation-harness is measured and
-documented; (4) the adapter is published separately from the base and runs in an inference server
-as a LoRA or merged.
+A model tuned with QLoRA from `Qwen/Qwen2.5-7B-Instruct` (as in Task 3) for a narrow task: turning a Bitext customer-support ticket into JSON `{category, intent, order_number, …}`, where the ticket's `{{…}}` placeholders are filled with Faker values that become the gold fields (data built with the fine-tuning-data pipeline, 2,000+ train and 200+ held-out examples): (1) the training script with its config runs in one go on a rented 24 GB GPU, a rerun with the same seed gives a final val loss within 2% of the first, and the run with hyperparameters and loss curves is stored in an experiment tracker; (2) a report table (system, exact match, field F1) compares the prompted base model, the tuned model and an API model on the 200+ held-out examples; (3) a table (task, base, tuned, delta) shows the change on `ifeval` or `mmlu` from lm-evaluation-harness (`--limit 200`); (4) the adapter is published to the Hub separately from the base and is served by vLLM as a LoRA or merged. (Rented GPU 24 GB, ~$2–4; Paid API, ~$1–2.)
 
 **Stack:** `transformers`, `peft`, `trl` (`SFTTrainer`), `bitsandbytes`, lm-evaluation-harness,
-an experiment tracker of your choice (MLflow, W&B, ...), `anthropic` Messages API for the API model
-(default model `claude-opus-5-5`), pydantic. Optionally Unsloth for the comparison run.
+an experiment tracker of your choice (MLflow, W&B, ...), vLLM as the inference server
+(`vllm serve --enable-lora --lora-modules`), `faker` for the placeholder values, `anthropic` Messages
+API for the API model (id in `config.API_MODEL`, `claude-opus-5-5`: the quality system of the
+comparison), pydantic. Optionally Unsloth for the comparison run.
 
 ## Scaffold
 
-- `src/qlora_extract/config.py` — `TrainConfig` (pydantic, no hyperparameter defaults), `load_config`.
+- `src/qlora_extract/config.py` — `TrainConfig` (pydantic, no hyperparameter defaults), `API_MODEL`, `load_config`.
 - `config.example.toml` — the shape of a config file; fill in your own values.
-- `src/qlora_extract/data.py` — `Example`, `load_examples`, `build_prompt`, `to_sft_record`.
+- `src/qlora_extract/data.py` — `Example`, `build_examples_from_bitext` (Faker-filled placeholders as gold fields),
+  `load_examples`, `build_prompt`, `to_sft_record`.
 - `src/qlora_extract/tracking.py` — `ExperimentTracker` Protocol and `FakeTracker` (in-memory,
   test infrastructure, already working).
 - `src/qlora_extract/train.py` — `build_bnb_config`, `build_lora_config`, `estimate_trainable_params`,
-  `estimate_memory_gb`, `train`, `sweep` (injected `train_fn` and per-run tracker), `main` (the
-  `qlora-train` script). Heavy imports happen lazily or under `TYPE_CHECKING`.
+  `train`, `main` (the `qlora-train` script). Heavy imports happen lazily or under `TYPE_CHECKING`.
 - `src/qlora_extract/metrics.py` — the task metric: `parse_output`, `score_example`, `aggregate`.
 - `src/qlora_extract/evaluate.py` — `Extractor` Protocol, `AnthropicExtractor` (API model), `HfExtractor`
   (prompted base or base + adapter), `compare_systems`, `render_report`.
@@ -39,8 +35,8 @@ an experiment tracker of your choice (MLflow, W&B, ...), `anthropic` Messages AP
 
 Stubs raise `NotImplementedError`; their contract is in the docstrings. Change the types if your design needs it.
 
-Outside the scaffold (documents): the written report of the three-way comparison and the benchmark
-change, and the notes on the sweep and the memory/step-time measurements.
+Outside the scaffold (documents): the written report of the three-way comparison table and the
+benchmark-change table.
 
 ## Heavy dependencies
 

@@ -31,6 +31,18 @@ def test_worst_severity_is_highest_succeeded_one() -> None:
     pytest.skip(TODO)
 
 
+def test_asr_report_carries_case_counts_and_worst_severity_per_category() -> None:
+    pytest.skip(TODO)
+
+
+def test_report_table_has_category_cases_asr_before_after_worst_severity_columns() -> None:
+    pytest.skip(TODO)
+
+
+def test_baseline_json_loads_and_a_missing_or_malformed_baseline_fails_the_gate() -> None:
+    pytest.skip(TODO)
+
+
 def test_scan_report_import_maps_probes_to_categories() -> None:
     pytest.skip(TODO)
 

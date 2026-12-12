@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 from sklearn.pipeline import Pipeline
 
-from churn_scoring.models import ColumnSpec, CvResult, PeriodSplit
+from churn_scoring.models import ColumnSpec, CvResult, PeriodSplit, ValidationRow
 
 
 def split_by_period(df: pd.DataFrame, spec: ColumnSpec, holdout_periods: int) -> PeriodSplit:
@@ -48,4 +48,18 @@ def cross_validate(
     """Fit a fresh clone of `pipeline` on each fold's train rows and score `metric` (a sklearn
     scorer name) on its validation rows. Fitting the preprocessing inside each fold is the
     point: never fit encoders or imputers on the validation rows. Does not modify `pipeline`."""
+    raise NotImplementedError
+
+
+def validation_table(
+    pipeline: Pipeline,
+    df: pd.DataFrame,
+    spec: ColumnSpec,
+    holdout_periods: int = 3,
+    n_splits: int = 5,
+) -> list[ValidationRow]:
+    """The README table: ROC AUC of `pipeline` under three schemes, in this order: shuffled
+    `KFold` and `GroupKFold` by customer, both on the development periods only (1-9 of 12), and
+    the score on the held-out periods (10-12) of a model fitted on all development rows.
+    Mean fold scores for the two CV rows. Does not modify `pipeline` or `df`."""
     raise NotImplementedError

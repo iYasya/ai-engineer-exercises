@@ -37,3 +37,12 @@ def test_default_configs_has_at_least_three_distinct_names() -> None:
 
 def test_render_report_lists_every_config_sorted_by_recall() -> None:
     pytest.skip(TODO)
+
+
+def test_report_has_config_recall_and_p95_columns() -> None:
+    """Header `config | recall@10 against exact search | p95 latency, ms`."""
+    pytest.skip(TODO)
+
+
+def test_assign_tenants_is_skewed_99_to_1_and_seeded() -> None:
+    pytest.skip(TODO)

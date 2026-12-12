@@ -1,9 +1,10 @@
 """Fake backends standing in for the knowledge base, the order API and the helpdesk. They are
 test infrastructure, not the exercise, and already work; extend the data to fit your scenarios.
 
-- `KnowledgeBase.search` is a naive keyword-overlap ranking (punctuation and a few stopwords
-  ignored). Replace it with real RAG (embeddings,
-  pgvector) behind the same `search` signature if you want; the tests only need the interface.
+- `KnowledgeBase.search` is keyword search over the 10 Markdown FAQ files from Task 7 (punctuation
+  and a few stopwords ignored); `from_directory` loads them from `data/faq/*.md`. Swap in vector
+  search behind the same `search` signature if you have done vector-search; the tests only need the
+  interface. `seeded()` is a three-article set for unit tests.
 - `FakeOrdersApi` records every critical write in `executed`, so a test can prove that nothing ran
   before approval. `fail_next(n)` makes the next `n` calls raise `ConnectionError`.
 - `FakeHelpdesk` creates tickets in memory.
@@ -14,6 +15,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 from decimal import Decimal
+from pathlib import Path
 
 _STOPWORDS = frozenset(
     ["a", "an", "and", "are", "be", "can", "do", "does", "i", "is", "it", "my", "of", "the", "to"]
@@ -44,6 +46,13 @@ class KnowledgeBase:
                 Article("kb3", "Changing an order", "Orders can be changed until they ship."),
             ]
         )
+
+    @classmethod
+    def from_directory(cls, directory: Path) -> KnowledgeBase:
+        """Load every `*.md` file in `directory` (sorted by name) as an `Article`: id is the file
+        stem, title is the first `# ` heading (the stem if there is none), body is the rest.
+        Raises `FileNotFoundError` when the directory does not exist."""
+        raise NotImplementedError
 
     def search(self, query: str, k: int = 3) -> list[Article]:
         words = _words(query)

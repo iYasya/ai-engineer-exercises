@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -21,12 +23,16 @@ class Settings(BaseSettings):
     database_url: str
     redis_url: str
     anthropic_api_key: SecretStr
-    llm_model: str = "claude-opus-5-5"
+    llm_model: str = "claude-haiku-5-5"
     llm_input_usd_per_mtok: float
     llm_output_usd_per_mtok: float
-    llm_timeout_seconds: float = 30.0
+    llm_max_tokens: int = 16000  # room for adaptive thinking (it counts toward max_tokens)
+    llm_effort: Literal["low", "medium", "high", "xhigh", "max"] = "low"
+    llm_timeout_seconds: float = 10.0
     queue_name: str = "ingest"
-    otel_exporter_otlp_endpoint: str | None = None
+    ollama_url: str = "http://ollama:11434"
+    embedding_model: str = "nomic-embed-text"
+    metrics_port: int = 9100
     log_level: str = "INFO"
 
 

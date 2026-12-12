@@ -40,4 +40,6 @@ def test_challenger_is_better_only_when_difference_interval_is_above_zero() -> N
 
 
 def test_boosted_model_vs_logistic_regression_on_holdout_period() -> None:
+    """1,000 resamples at 95% on the held-out period: ROC AUC with an interval for each model and
+    an interval for their difference."""
     pytest.skip(TODO)

@@ -31,5 +31,14 @@ def test_calibration_meets_checks_both_thresholds() -> None:
     pytest.skip(TODO)
 
 
+def test_calibration_threshold_defaults_are_0_8() -> None:
+    """`meets()` with no arguments uses 0.8 / 0.8."""
+    pytest.skip(TODO)
+
+
+def test_calibrate_rejects_fewer_than_50_labels() -> None:
+    pytest.skip(TODO)
+
+
 def test_critique_comes_before_the_verdict_in_the_prompt() -> None:
     pytest.skip(TODO)

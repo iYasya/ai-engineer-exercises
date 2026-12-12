@@ -4,21 +4,18 @@ The level 3 project of the `hf-transformers` skill in the tracker.
 
 ## Project
 
-A ticket classifier built on a fine-tuned encoder model: (1) a `Trainer` training script with a YAML
-config reproduces macro F1 within 1 percentage point when re-run with the same seed; (2) the dataset
-and the model are versioned on the Hub, and inference loads the model at a pinned `revision`; (3) a
-FastAPI endpoint does batch inference with padding and returns the label with its probability; (4)
-the model card holds test-split metrics, a description of the data and known limitations.
+A ticket classifier built on a fine-tuned encoder model (DistilBERT or ModernBERT) for the `category` label (11 classes) of the Bitext customer-support dataset, trained on MPS or a free Colab T4: (1) a `Trainer` training script with a YAML config reproduces test macro F1 within 1 percentage point when re-run with the same seed; (2) the dataset split and the model are versioned in private Hub repositories (a free HF account), and inference loads the model at a pinned commit `revision`; (3) a FastAPI endpoint does batch inference with padding and returns the label with its probability; (4) the model card holds test-split metrics, a description of the data and known limitations.
 
 **Stack:** `transformers` (`Trainer`, `AutoModelForSequenceClassification`), `datasets`, a small
-encoder such as DistilBERT or ModernBERT, FastAPI, pydantic, PyYAML, matplotlib (the length
-histogram). The dataset is yours (any labelled ticket text on the Hub).
+encoder such as DistilBERT or ModernBERT, FastAPI, pydantic, PyYAML. The data is Bitext customer-support (CDLA-Sharing-1.0, so
+re-publishing a split is allowed): text column `instruction`, label column `category`. Training runs on
+MPS or a free Colab T4.
 
 ## Scaffold
 
 - `src/ticket_classifier/config.py` — `TrainConfig` (pinned revisions, seed, hyperparameters), `load_config` (YAML).
 - `src/ticket_classifier/models.py` — `Ticket`, `SplitMetrics`, `TrainResult`, `Prediction`, `ModelCardData`.
-- `src/ticket_classifier/data.py` — `load_tickets`, `tokenize_batch`, `keep_short_enough`, `token_length_histogram`.
+- `src/ticket_classifier/data.py` — `load_tickets`, `tokenize_batch`, `keep_short_enough`.
 - `src/ticket_classifier/metrics.py` — `macro_f1`, `compute_metrics` for `Trainer`.
 - `src/ticket_classifier/train.py` — `build_training_arguments`, `train`, `main`, seeding, `reproducibility_gap`; `main` is the
   `train-ticket-classifier` script (`uv run --extra ml train-ticket-classifier --config run.yaml`).
@@ -28,7 +25,8 @@ histogram). The dataset is yours (any labelled ticket text on the Hub).
 - `src/ticket_classifier/publish.py` — `render_model_card`, `publish_run`.
 - `src/ticket_classifier/inference.py` — `SequenceClassifier` Protocol, the `HfSequenceClassifier` stub (real
   model + tokenizer), `TicketClassifier` (`from_hub`, `predict`).
-- `src/ticket_classifier/api.py` — request/response models and `create_app`.
+- `src/ticket_classifier/api.py` — request/response models and `create_app`; `tests/test_api.py` drives it with
+  `httpx2.AsyncClient` + `httpx2.ASGITransport` (dev group; Starlette's `TestClient` would need `httpx`).
 - `tests/conftest.py` — working fixtures: `KeywordBackend` (a deterministic fake classifier), `backend`,
   `hub`, `config`, `model_dir`.
 - `tests/test_*.py` — a test plan: every test is skipped until you write it.

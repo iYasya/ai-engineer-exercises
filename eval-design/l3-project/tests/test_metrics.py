@@ -39,7 +39,7 @@ def test_forbidden_phrase_is_case_insensitive() -> None:
     pytest.skip(TODO)
 
 
-def test_category_and_priority_metrics_are_independent() -> None:
+def test_category_and_intent_metrics_are_independent() -> None:
     pytest.skip(TODO)
 
 

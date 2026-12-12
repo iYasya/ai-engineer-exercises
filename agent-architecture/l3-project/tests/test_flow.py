@@ -15,6 +15,11 @@ def test_unknown_category_from_the_model_becomes_other() -> None:
     pytest.skip(TODO)
 
 
+def test_knowledge_base_loads_the_faq_markdown_files() -> None:
+    """`KnowledgeBase.from_directory` on a tmp dir of `*.md` files."""
+    pytest.skip(TODO)
+
+
 def test_retrieve_puts_relevant_passages_in_state() -> None:
     pytest.skip(TODO)
 

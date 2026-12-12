@@ -1,5 +1,4 @@
-# `docker compose up --build` starts the API and PostgreSQL. Write the Dockerfile for `api`
-# (uv sync, `alembic upgrade head` on start, then uvicorn).
+# `docker compose up -d db` starts PostgreSQL; the API runs on the host (`uv run uvicorn ...`).
 services:
   db:
     image: postgres:17
@@ -16,17 +15,5 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
 
-  api:
-    build: .
-    env_file: .env
-    ports:
-      - "8000:8000"
-    depends_on:
-      db:
-        condition: service_healthy
-    volumes:
-      - files:/data/files
-
 volumes:
   pgdata:
-  files:

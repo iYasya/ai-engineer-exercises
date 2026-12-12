@@ -6,9 +6,8 @@ from __future__ import annotations
 from collections.abc import Sequence
 from typing import Protocol
 
+from ticket_evals.config import classifier_model
 from ticket_evals.models import GoldenCase, Label, Run, TicketInput
-
-DEFAULT_MODEL = "claude-opus-5-5"
 
 
 class Classifier(Protocol):
@@ -20,12 +19,17 @@ class Classifier(Protocol):
 
 
 class AnthropicClassifier:
-    """Calls the Anthropic Messages API with a system prompt file. `live` tests only."""
+    """Calls the Anthropic Messages API with a system prompt file. `live` tests only.
 
-    def __init__(self, name: str, system_prompt: str, model: str = DEFAULT_MODEL) -> None:
+    The model id comes from `config.classifier_model()` (Haiku 5.5 by default: a bulk
+    classification role); pass `model` to evaluate another one. Call settings (`max_tokens`,
+    `output_config.effort`) come from `config`, with no `temperature`.
+    """
+
+    def __init__(self, name: str, system_prompt: str, model: str | None = None) -> None:
         self.name = name
         self.system_prompt = system_prompt
-        self.model = model
+        self.model = model or classifier_model()
 
     def classify(self, ticket: TicketInput) -> str:
         """Return the model's text. Raises on API errors; never retries silently."""

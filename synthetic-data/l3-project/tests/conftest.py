@@ -71,7 +71,7 @@ def config() -> GenerationConfig:
     return GenerationConfig(
         version="test",
         personas=("new customer", "angry customer"),
-        intents=("refund", "password reset", "shipping delay"),
+        categories=("REFUND", "ACCOUNT", "SHIPPING"),
         prompts=PromptVersions(generator="gen-v1", judge="judge-v1"),
         target_size=12,
         seed=7,
@@ -85,13 +85,14 @@ def make_example(
     return Example(
         id=f"ex{i}",
         question=q,
+        category="REFUND",
         answer=f"Answer {i}",
         provenance=Provenance(
             config_hash=config_hash,
             generator_model=model,
             prompt_version="gen-v1",
             seed=i,
-            dimensions=Dimensions(persona="new customer", intent="refund", complexity="simple"),
+            dimensions=Dimensions(persona="new customer", category="REFUND", complexity="simple"),
             created_at=datetime(2026, 1, 1, tzinfo=UTC),
         ),
     )

@@ -64,3 +64,8 @@ async def test_undo_with_nothing_to_undo_raises_and_keeps_state() -> None:
 async def test_sent_draft_rejects_ai_change_and_undo() -> None:
     """`apply_ai_change` and `undo` on a SENT draft raise `ValueError`; text stays as sent."""
     pytest.skip(TODO)
+
+
+def test_seeded_helpdesk_has_20_tickets_and_kb_has_5_to_10_sources() -> None:
+    """`load_tickets()` and `load_kb()` read `data/*.json`."""
+    pytest.skip(TODO)

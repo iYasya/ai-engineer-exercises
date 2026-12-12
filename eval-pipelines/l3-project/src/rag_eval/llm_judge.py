@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from rag_eval.config import judge_model
 from rag_eval.models import EvalCase, RagAnswer
 from rag_eval.ports import ModelClient
 
@@ -9,11 +10,12 @@ from rag_eval.ports import ModelClient
 class LlmJudge:
     """Prompts a `ModelClient` (wrap it in `CachedModelClient`) and parses a 0..1 score.
 
-    `version` must change when the judge model or its prompt changes."""
+    The default model is `config.judge_model()` (`claude-haiku-5-5`: scoring every case on every
+    run is a bulk role). `version` must change when the judge model or its prompt changes."""
 
-    def __init__(self, client: ModelClient, model: str = "claude-opus-5-5") -> None:
+    def __init__(self, client: ModelClient, model: str | None = None) -> None:
         self.client = client
-        self.model = model
+        self.model = model or judge_model()
 
     @property
     def version(self) -> str:

@@ -9,7 +9,7 @@ from enum import StrEnum
 from typing import Protocol
 
 RawRow = Mapping[str, object]
-"""One raw record: must contain `entity_id`, `event_time`, `segment`, `label` (training only)."""
+"""One raw record: must contain `entity_id`, `ingested_at`, `segment`, `label` (training only)."""
 
 FeatureVector = tuple[float, ...]
 """Ordered numeric features; the order is defined by `features.FEATURE_NAMES`."""
@@ -17,7 +17,7 @@ FeatureVector = tuple[float, ...]
 
 @dataclass(frozen=True)
 class DateRange:
-    """Half-open range of event dates: `start <= d < end`. `start < end` is required."""
+    """Half-open range of ingestion dates: `start <= d < end`. `start < end` is required."""
 
     start: date
     end: date

@@ -47,7 +47,7 @@ def test_forward_rejects_token_id_outside_vocabulary() -> None:
 @pytest.mark.reference
 def test_logits_match_transformers_gpt2() -> None:
     """Load GPT-2 via `load_gpt2_weights` and via `transformers` (import it with importlib so
-    mypy stays clean without the extra), run the same prompt, and `np.testing.assert_allclose`
-    the logits with an explicit float tolerance (try atol around 1e-4 on float32 reference).
+    mypy stays clean without the extra), run the same 20-token prompt (`PROMPT_TOKENS`), and
+    `np.testing.assert_allclose` the logits with `atol=LOGITS_ATOL` (1e-3, see `config.py`).
     Downloads weights; run `uv sync --extra reference && uv run pytest -m reference`."""
     pytest.skip("TODO")

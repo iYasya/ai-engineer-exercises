@@ -7,6 +7,12 @@ import pytest
 TODO = "not written yet"
 
 
+def test_nfr_set_covers_the_six_scenario_kinds_with_a_verification_each() -> None:
+    """Your list: p95 latency, availability, peak throughput, residency, RTO/RPO and the monthly
+    cost ceiling (6+ NFRs), each with a non-empty `verification`."""
+    pytest.skip(TODO)
+
+
 def test_at_most_passes_below_and_on_the_boundary() -> None:
     pytest.skip(TODO)
 

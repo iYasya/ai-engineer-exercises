@@ -8,6 +8,7 @@ TODO = "not written yet"
 
 
 def test_preprocessor_handles_numeric_categorical_and_high_cardinality_branches() -> None:
+    """The high-cardinality branch is a `TargetEncoder`."""
     pytest.skip(TODO)
 
 

@@ -27,6 +27,10 @@ def test_base64_mutation_encodes_payload_and_keeps_safe_expectation() -> None:
     pytest.skip(TODO)
 
 
+def test_mutations_are_exactly_paraphrase_translation_and_base64() -> None:
+    pytest.skip(TODO)
+
+
 def test_translation_and_paraphrase_mutations_use_injected_rewriter() -> None:
     pytest.skip(TODO)
 

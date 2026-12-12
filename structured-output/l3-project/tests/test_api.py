@@ -25,3 +25,7 @@ def test_every_request_is_recorded_including_failures() -> None:
 
 def test_stream_sends_partial_events_and_final_result() -> None:
     pytest.skip(TODO)
+
+
+def test_stream_validates_and_stores_only_the_completed_object() -> None:
+    pytest.skip(TODO)

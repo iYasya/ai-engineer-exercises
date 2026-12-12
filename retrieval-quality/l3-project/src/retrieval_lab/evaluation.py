@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from pathlib import Path
 
 from pydantic import BaseModel
 
-from retrieval_lab.models import LabelledQuery
+from retrieval_lab.models import LabelledQuery, RewriteMode
 from retrieval_lab.pipeline import Retriever
 
 
@@ -38,4 +38,25 @@ async def evaluate(
 
 def render_markdown(reports: Sequence[StrategyReport]) -> str:
     """A comparison table, one row per strategy, ready to paste into the report."""
+    raise NotImplementedError
+
+
+class RewriteRow(BaseModel):
+    mode: str  # "raw", "standalone" or "multi-query"
+    recall_at_5: float
+
+
+async def evaluate_rewrite_modes(
+    make_retriever: Callable[[RewriteMode], Retriever], cases: Sequence[LabelledQuery]
+) -> list[RewriteRow]:
+    """Run task 5's conversational cases (query + history + qrels) once per rewrite mode, in the
+    order raw (`RewriteMode.OFF`), standalone, multi-query, and return recall@5 per mode.
+
+    The rewrite mode is part of `RetrievalConfig`, fixed when a `Retriever` is built, so
+    `make_retriever(mode)` builds one retriever per mode (same strategy, store and embedder)."""
+    raise NotImplementedError
+
+
+def render_rewrite_table(rows: Sequence[RewriteRow]) -> str:
+    """Markdown table `mode | recall@5`, one row per mode."""
     raise NotImplementedError

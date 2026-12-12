@@ -20,8 +20,9 @@ class LLMClient(Protocol):
     def complete(self, *, system: str, user: str, model: str) -> Completion:
         """One call. Raises on transport errors; never returns partial text.
 
-        No `temperature`: `claude-opus-5-5` rejects sampling parameters with a 400, so diversity
-        comes from the grid, personas, seeds and prompt variation, not from sampling.
+        No `temperature`: `claude-haiku-5-5` and `claude-opus-5-5` reject non-default sampling
+        parameters with a 400, so diversity comes from the grid, personas, seeds and prompt
+        variation, not from sampling. `model` comes from the generation config.
         """
         ...
 
@@ -30,12 +31,14 @@ class AnthropicClient:
     """Real client over `anthropic.Anthropic().messages.create`. Used only by `live` tests and the
     CLI; construct the SDK lazily so importing the package needs no API key.
 
-    Opus 5.5 always thinks (adaptive) and thinking counts toward `max_tokens`, so keep it large
-    and control depth with `output_config={"effort": ...}` (its default is `medium`). Check
+    The bulk roles (generator, judge) use `claude-haiku-5-5` from the config ($0.10/$0.50 per MTok);
+    the same code runs `claude-opus-5-5`. Both think adaptively, and thinking counts toward
+    `max_tokens`, so keep it large and control depth with `output_config={"effort": ...}` (the
+    default of both is `medium`; `low` is enough for generating and judging short texts). Check
     `stop_reason` (`max_tokens`, `refusal`) and raise instead of returning partial text.
     """
 
-    def __init__(self, max_tokens: int = 16000, effort: Effort = "medium") -> None:
+    def __init__(self, max_tokens: int = 16000, effort: Effort = "low") -> None:
         self.max_tokens = max_tokens
         self.effort = effort
 

@@ -26,7 +26,7 @@ def main(argv: Sequence[str] | None = None, diarizer: Diarizer | None = None) ->
     with the same diarizer, print `format_table`.
 
     `argv` defaults to `sys.argv[1:]`. Returns 0 on success, 2 on a usage error, a missing file
-    or a manifest with fewer than 20 clips (message on stderr). `diarizer` defaults to
-    `PyannoteDiarizer`; tests inject `ScriptedDiarizer` and monkeypatch `build_engine` and
-    `probe_duration`, so they need no audio, ffmpeg or models."""
+    or a manifest with fewer than 20 WER clips or 5 DER segments (message on stderr).
+    `diarizer` defaults to `PyannoteDiarizer`; tests inject `ScriptedDiarizer` and monkeypatch
+    `build_engine` and `probe_duration`, so they need no audio, ffmpeg or models."""
     raise NotImplementedError

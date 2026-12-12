@@ -4,25 +4,36 @@ The level 3 project of the `ai-product-discovery` skill in the tracker.
 
 ## Project
 
-A discovery dossier for a real AI feature (for example, auto-categorising expenses or drafting support
-replies): (1) a comparison with a non-AI baseline (rules or search) on the same 100+ labelled examples;
-(2) spike results on two or more models with a failure taxonomy; (3) success and kill criteria with
-numbers for quality, latency and cost per task, fixed before building; (4) a go/no-go decision with an
-interaction pattern (augmentation or automation) justified by the error-cost analysis.
+A discovery dossier for one AI feature, for example routing support tickets by category on the
+Bitext customer-support dataset (or your own feature with its own data): (1) a table comparing a
+non-AI baseline (rules or search) and the model on the same 100+ labelled examples: pass rate, per-label
+precision and recall; (2) spike results on two or more models (one cheap, one strong): pass
+rate, p95 latency, cost per task and a failure taxonomy table with counts; (3) success and kill
+criteria with numbers for quality, latency and cost per task, fixed with a date before building; (4)
+a go/no-go decision with an interaction pattern (augmentation or automation) justified by the FP/FN
+error-cost table. (Paid API, < $1.)
 
-**Stack:** `anthropic` Messages API (default model `claude-opus-5-5`), pydantic. The scaffold uses
-expense categorisation as the example domain; replace it with your own feature.
+**Stack:** `anthropic` Messages API (model ids in `config.py`: the classifier role defaults to `claude-haiku-5-5`, the strong system of the
+spike is `claude-opus-5-5`), pydantic. The scaffold uses Bitext ticket categories as the example
+domain; replace it with your own feature.
 
 ## Scaffold
 
-The dossier itself (the write-up, the go/no-go decision, the real labelled set) is a document and is
-outside the scaffold. Only the measuring code is here.
+Deliverables outside the scaffold: the dossier itself (the write-up, the go/no-go decision), the
+FP/FN error-cost table, the success and kill criteria record with its date, and the real labelled
+set. Only the measuring code is here.
 
+Getting 100+ Bitext rows into JSONL (not run by the tests; needs the Hugging Face `datasets`
+package, which is not a dependency): load `bitext/Bitext-customer-support-llm-chatbot-training-dataset`,
+sample 100+ rows covering every `category`, and write one line per row as
+`{"id": ..., "text": <instruction>, "expected": <category>}`, then read it with `load_examples`.
+
+- `src/discovery_dossier/config.py` — `CHEAP_MODEL`, `STRONG_MODEL` (model ids, env-overridable).
 - `src/discovery_dossier/models.py` — `LabelledExample`, `Prediction`, `Pricing` (no defaults: fill in
   your model's prices), `RunResult`.
 - `src/discovery_dossier/dataset.py` — `load_examples`, `validate_dataset` (stubs); `seed_examples`
-  (six examples, working, for tests).
-- `src/discovery_dossier/systems.py` — `Categoriser` protocol, `RulesBaseline`, `ModelCategoriser`,
+  (six Bitext-style tickets, working, for tests).
+- `src/discovery_dossier/systems.py` — `Categoriser` protocol, `RulesBaseline` (with a `SEED_RULES` keyword map), `ModelCategoriser`,
   `run_system` (stubs); `ScriptedCategoriser` (working fake, test infrastructure).
 - `src/discovery_dossier/metrics.py` — pass rate, per-label precision/recall, p95 latency, cost per
   task, paired baseline-vs-model differences (stubs).

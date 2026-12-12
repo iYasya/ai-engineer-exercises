@@ -7,7 +7,7 @@ against real cloud services when deployed. Pick the real stack from your ADRs.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Literal, Protocol
+from typing import Protocol
 
 from anthropic import (
     AsyncAnthropic,
@@ -15,6 +15,8 @@ from anthropic import (
     AsyncAnthropicFoundry,
     AsyncAnthropicVertex,
 )
+
+from solution_design.config import ANSWER_MODEL, DEFAULT_EFFORT, DEFAULT_MAX_TOKENS, Effort
 
 ModelClient = (
     AsyncAnthropic | AsyncAnthropicBedrockMantle | AsyncAnthropicFoundry | AsyncAnthropicVertex
@@ -65,14 +67,16 @@ class AnthropicLlm:
 
     Sends `max_tokens` and `output_config={"effort": effort}`; no `temperature` (rejected on
     Claude Opus 5.5) and no attempt to disable thinking (always on for this model; thinking
-    tokens count toward `max_tokens`). Pick `effort` against the latency NFR."""
+    tokens count toward `max_tokens`). Pick `effort` against the latency NFR. The default model
+    is Opus 5.5 (`config.ANSWER_MODEL`); the load test and the synthetic-data generators pass
+    `config.LOAD_TEST_MODEL` / `config.SYNTHETIC_MODEL` (Haiku 5.5, bulk roles)."""
 
     def __init__(
         self,
         client: ModelClient,
-        model: str = "claude-opus-5-5",
-        max_tokens: int = 16000,
-        effort: Literal["low", "medium", "high", "xhigh", "max"] = "low",
+        model: str = ANSWER_MODEL,
+        max_tokens: int = DEFAULT_MAX_TOKENS,
+        effort: Effort = DEFAULT_EFFORT,
     ) -> None:
         self.client = client
         self.model = model

@@ -103,9 +103,10 @@ class OpenAIEmbedder:
 
 
 class SentenceTransformerEmbedder:
-    """Local model. Use `encode_query` / `encode_document` (or E5 prefixes) according to `kind`."""
+    """Local model, for example `intfloat/multilingual-e5-base`. E5 models need the `query: ` and
+    `passage: ` prefixes according to `kind`."""
 
-    def __init__(self, model: str = "BAAI/bge-small-en-v1.5") -> None:
+    def __init__(self, model: str = "intfloat/multilingual-e5-base") -> None:
         raise NotImplementedError
 
     @property

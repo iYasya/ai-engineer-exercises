@@ -4,15 +4,9 @@ The level 3 project of the `data-pipelines` skill in the tracker.
 
 ## Project
 
-A pipeline that fills the knowledge base of an LLM assistant from three sources (an articles table in
-PostgreSQL, a ticket system's REST API, files in S3 or MinIO): (1) incremental loading: a rerun with no
-source changes loads 0 rows, proven by a test; (2) data is partitioned by day, and a backfill of any
-date range gives the same result (row counts and content hashes match); (3) orchestration in Dagster
-or Airflow with retries, where a failure of one source does not block downstream processing of the
-others; (4) everything runs locally with docker compose (orchestrator, PostgreSQL, MinIO), and CI runs
-the pipeline on a fixture dataset.
+A pipeline that fills the knowledge base of an LLM assistant from three sources: the sql-postgres `documents` table in PostgreSQL, the issues of `fastapi/fastapi` from the GitHub REST API (as in Task 1; CI uses recorded fixtures) and the FastAPI docs Markdown pages in a MinIO bucket: (1) incremental loading: a rerun with no source changes loads 0 rows for each source, proven by a test; (2) data is partitioned by day, and a backfill of any date range gives the same row counts and content hashes as the incremental load and as a repeat of the same backfill; (3) orchestration in Dagster or Airflow with retries and a MinIO sensor with a cursor (after a restart no file is skipped or processed twice), where a failure of one source does not block downstream processing of the others; (4) everything runs locally with docker compose (orchestrator, PostgreSQL, MinIO), and CI runs the pipeline twice on a fixture dataset.
 
-**Stack:** Python with `pydantic`; real backends via `psycopg`, `httpx`, `boto3` (extra `backends`);
+**Stack:** Python with `pydantic`; real backends via `psycopg`, `httpx2`, `boto3` (extra `backends`);
 Dagster or Airflow 3 (extra `orchestrator`, Dagster by default); PostgreSQL and MinIO in docker compose.
 dlt and DuckDB/Parquet from the skill's tasks are optional here. No LLM is called.
 
@@ -23,8 +17,8 @@ dlt and DuckDB/Parquet from the skill's tasks are optional here. No LLM is calle
 - `src/kb_pipeline/hashing.py` — `content_hash`, `partition_fingerprint`, `snapshot`.
 - `src/kb_pipeline/sources.py` — `Source` protocol, `SourceError`; `FakeSource` is working test
   infrastructure (mutable records, `delete`, `fail_next(n)`, call counter; `upsert` needs your
-  `content_hash`); `PostgresArticleSource`,
-  `TicketApiSource`, `S3FileSource` are stubs.
+  `content_hash`); `DocumentsTableSource` (source
+  `documents`), `GithubIssuesSource` (`issues`), `DocsFilesSource` (`docs_files`, the MinIO bucket) are stubs.
 - `src/kb_pipeline/warehouse.py` — `Warehouse` and `WatermarkStore` protocols, `InMemoryWarehouse` and
   `InMemoryWatermarks` (implement these first), `PostgresWarehouse`.
 - `src/kb_pipeline/incremental.py` — `load_incremental`.
@@ -36,10 +30,13 @@ dlt and DuckDB/Parquet from the skill's tasks are optional here. No LLM is calle
 - `docker-compose.yml`, `Dockerfile`, `db/schema.sql` — TODO skeletons of the local stack.
 - `ci/pipeline.yml` — a TODO CI skeleton. GitHub only runs workflows from the repo root
   `.github/workflows`, so copy it there and set `working-directory: data-pipelines/l3-project`.
-- `tests/conftest.py` — `at`, `articles`, `tickets`, `files`, `warehouse`, `watermarks`.
+- `tests/conftest.py` — `at`, `documents`, `issues`, `docs_files` (fake sources), `warehouse`, `watermarks`.
+- `tests/fixtures/` — to be created by you for the integration tests and CI: a few `documents` rows,
+  recorded GitHub issues pages (with the `Link` pagination header) and 3–5 FastAPI docs Markdown pages.
+  The default unit run does not need it and never calls the GitHub API.
 - `tests/test_*.py` — a test plan: every test is skipped until you write it. `test_integration.py`
-  is marked `integration` and deselected by default (needs `docker compose up -d --wait`); run it with
-  `uv run pytest -m integration`.
+  is marked `integration` (it holds the MinIO sensor test too) and is deselected by default (needs
+  `docker compose up -d --wait`); run it with `uv run pytest -m integration`.
 
 Stubs raise `NotImplementedError`; their contract is in the docstrings. Change the types if your design needs it.
 

@@ -3,8 +3,8 @@
 import pytest
 
 
-def test_needs_at_least_eight_entries() -> None:
-    """Fewer than eight entries yields an error finding."""
+def test_needs_at_least_eleven_entries() -> None:
+    """Fewer than eleven entries (8 from Task 1 plus 3 solutions) yields an error finding."""
     pytest.skip("TODO")
 
 

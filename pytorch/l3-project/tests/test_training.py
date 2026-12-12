@@ -35,7 +35,8 @@ def test_a_checkpoint_is_written_after_every_epoch_plus_best() -> None:
 
 
 def test_resumed_run_matches_uninterrupted_loss_curve_within_tolerance() -> None:
-    """Train 4 epochs; separately train 2, resume to 4; compare `history` with `pytest.approx`."""
+    """Train 4 epochs; separately train 2 (interrupt after epoch 2), resume to 4; compare the
+    per-epoch validation loss in `history` with `pytest.approx(..., abs=1e-6)` on CPU."""
     pytest.skip(TODO)
 
 

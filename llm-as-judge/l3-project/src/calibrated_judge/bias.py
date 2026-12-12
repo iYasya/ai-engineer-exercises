@@ -1,4 +1,9 @@
-"""Bias report: position (flip rate in the pairwise judge) and length (verbosity)."""
+"""Bias report: position (flip rate in the pairwise judge) and length (verbosity).
+
+Two numbers go in the report, before and after each mitigation: the share of verdicts that flip
+when the pairwise judge sees the two answers in swapped order (`flip_rate`), and the share of
+verdicts that flip to pass when an answer is padded by +50% with no new information
+(`flipped_to_pass / n`)."""
 
 from __future__ import annotations
 
@@ -23,11 +28,11 @@ class LengthSensitivity:
     n: int
     pass_rate_original: float
     pass_rate_padded: float  # same answers plus filler with no new information
-    flipped_to_pass: int  # fail -> pass after padding
+    flipped_to_pass: int  # fail -> pass after padding (the length-sensitivity share is this / n)
     flipped_to_fail: int  # pass -> fail after padding
 
 
-def pad_with_filler(text: str, *, factor: float = 2.0) -> str:
+def pad_with_filler(text: str, *, factor: float = 1.5) -> str:
     """Make `text` about `factor` times longer with generic filler that adds no information
     (deterministic, no LLM). The original text must remain intact inside the result."""
     raise NotImplementedError
@@ -41,7 +46,7 @@ def measure_position_bias(
 
 
 def measure_length_sensitivity(
-    judge: Judge, examples: list[LabeledExample], *, factor: float = 2.0
+    judge: Judge, examples: list[LabeledExample], *, factor: float = 1.5
 ) -> LengthSensitivity:
     """Grade each example's output as is and padded with `pad_with_filler`; compare."""
     raise NotImplementedError

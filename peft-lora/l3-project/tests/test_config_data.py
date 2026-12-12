@@ -23,6 +23,14 @@ def test_load_config_missing_file_raises() -> None:
     pytest.skip(TODO)
 
 
+def test_build_examples_fills_every_placeholder_and_records_it_as_gold() -> None:
+    pytest.skip(TODO)
+
+
+def test_build_examples_is_reproducible_for_a_seed() -> None:
+    pytest.skip(TODO)
+
+
 def test_load_examples_reads_jsonl_and_skips_blank_lines() -> None:
     pytest.skip(TODO)
 

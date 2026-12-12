@@ -40,6 +40,16 @@ def test_unsupported_language_raises_value_error() -> None:
     pytest.skip(TODO)
 
 
+def test_dictionary_has_at_least_10_terms() -> None:
+    """The pronunciation dictionary you ship covers 10+ domain terms."""
+    pytest.skip(TODO)
+
+
+def test_replies_file_has_20_replies_and_every_term_is_in_the_dictionary() -> None:
+    """Reads tests/data/replies.jsonl."""
+    pytest.skip(TODO)
+
+
 def test_dictionary_replaces_whole_words_only() -> None:
     pytest.skip(TODO)
 

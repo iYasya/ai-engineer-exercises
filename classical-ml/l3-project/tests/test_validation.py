@@ -51,6 +51,12 @@ def test_cross_validate_returns_one_score_per_fold() -> None:
     pytest.skip(TODO)
 
 
+def test_cv_table_has_kfold_groupkfold_and_holdout_rows() -> None:
+    """Three rows (KFold, GroupKFold, held-out periods) with a ROC AUC each; the KFold row is
+    above the GroupKFold row on the synthetic data (the sentence for the README)."""
+    pytest.skip(TODO)
+
+
 def test_cv_score_and_holdout_score_are_both_reported() -> None:
     pytest.skip(TODO)
 

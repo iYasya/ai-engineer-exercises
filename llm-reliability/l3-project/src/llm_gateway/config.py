@@ -4,6 +4,10 @@ from __future__ import annotations
 
 from pydantic import BaseModel, Field
 
+# Model ids live here, not inline in provider calls. The gateway is a pass-through, so the live
+# smoke run uses the cheap bulk model; routes in `GatewayConfig` override it per deployment.
+DEFAULT_ANTHROPIC_MODEL = "claude-haiku-5-5"
+
 
 class Timeouts(BaseModel):
     connect: float = 5.0  # seconds

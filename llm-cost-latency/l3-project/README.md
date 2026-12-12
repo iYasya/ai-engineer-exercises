@@ -4,10 +4,15 @@ The level 3 project of the `llm-cost-latency` skill in the tracker.
 
 ## Project
 
-Cost and latency optimisation for an existing LLM feature (for example, the Document Extractor):
-(1) a dashboard or report with cost per feature and p50/p95 latency; (2) routing: a small model by
-default, a large one on validation failure, with quality measured on evals; (3) prompt caching and
-response caching give documented savings; (4) a hard token budget per request and per user.
+Cost and latency optimisation for the Document Extractor (the scaffold's adapter, or your
+structured-output L3) on its 50 test documents: (1) a report with a table `feature | calls |
+cost_usd | p50_ms | p95_ms | cached_share`; (2) routing: `claude-haiku-5-5` by default and
+`claude-opus-5-5` on a validation failure, with a table `strategy | accuracy | cost_usd |
+escalation_rate` for small-only, large-only and routed on an eval set of the 50 documents with
+expected fields, where routed accuracy is at most 2 points below large-only; (3) prompt caching of
+the static instructions and a response cache, with a table `mechanism | requests |
+cost_without_cache | cost_with_cache | saving_%`; (4) a hard token budget per request and per user
+per day that refuses a request before any model call. (Paid API, ~$1–3.)
 
 This project is standalone: it wraps "an extraction feature" behind the `ExtractionFeature` protocol
 (see the `structured-output` level 3 Document Extractor for a real one; do not copy its code).
@@ -21,12 +26,17 @@ This project is standalone: it wraps "an extraction feature" behind the `Extract
   `ExtractionFeature` protocol, `ModelConfig`.
 - `src/cost_latency/feature.py` — `AnthropicExtractionFeature`, a thin adapter (stand-in for the real feature).
 - `src/cost_latency/pricing.py` — `PriceTable`, `cost`, `cost_without_cache`.
-- `src/cost_latency/usage.py` — `UsageRecorder`, `UsageRecord`, `percentile`, `build_report`, `format_report`.
+- `src/cost_latency/usage.py` — `UsageRecorder`, `UsageRecord`, `percentile`, `build_report`, `format_report`
+  (the `feature | calls | cost_usd | p50_ms | p95_ms | cached_share` table).
 - `src/cost_latency/router.py` — `ModelRouter`, small first, large on `ValidationFailed`.
-- `src/cost_latency/caching.py` — `build_system_blocks`, response cache, `SavingsLedger`, `CachedExtractor`.
+- `src/cost_latency/caching.py` — `build_system_blocks`, response cache, `SavingsLedger`, `CachedExtractor`,
+  `format_savings` (the `mechanism | requests | cost_without_cache | cost_with_cache | saving_%` table).
 - `src/cost_latency/budget.py` — `TokenBudget`, `count_input_tokens`, `BudgetedExtractor`.
-- `src/cost_latency/evals.py` — eval set loader, `run_routing_eval`, the `routing-eval` command.
-- `eval/` — put `routing.jsonl` here.
+- `src/cost_latency/evals.py` — eval set loader, `run_routing_eval`, `format_routing_report` (the
+  `strategy | accuracy | cost_usd | escalation_rate` table), `ROUTING_ACCURACY_TOLERANCE = 0.02`, the
+  `routing-eval` command.
+- `eval/` — put `routing.jsonl` here: the 50 documents of the `structured-output` Task 8 (L2) with their
+  expected fields, one JSON object per line (`id`, `instructions`, `document`, `expected`).
 - `tests/conftest.py` — `scripted_client` (autospecced `AsyncAnthropic`, scripted replies or errors),
   `reply`, `FakeClock`, a test `PRICES` table (working test infrastructure).
 - `tests/test_*.py` — a test plan: every test is skipped until you write it.

@@ -21,9 +21,10 @@ def load_dataset(path: Path) -> Dataset:
 
 
 def validate_dataset(
-    dataset: Dataset, *, min_cases: int = 100, min_negative_share: float = 0.1
+    dataset: Dataset, *, min_cases: int = 100, min_negatives: int = 15
 ) -> list[str]:
     """Return human-readable problems (empty list = valid): duplicate ids, fewer than `min_cases`,
     an answerable case without `expected_answer` or `relevant_sources`, a negative case with
-    `relevant_sources`, too few negative cases."""
+    `relevant_sources`, fewer than `min_negatives` (15)
+    negative cases."""
     raise NotImplementedError

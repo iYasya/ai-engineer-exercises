@@ -44,7 +44,9 @@ class StudyPlan(BaseModel):
     task: str
     variants: tuple[Variant, ...]
     vllm: VllmConfig
-    quality_threshold: float  # max allowed relative quality drop vs the baseline, e.g. 0.02
+    quality_threshold: (
+        float  # max allowed absolute accuracy drop vs the baseline per segment (class); 0.02 = 2 pp
+    )
     load_concurrency: int  # requests in flight during every variant's load test
     ppl_context_len: int  # perplexity window, same for every variant
     ppl_stride: int  # perplexity window step, 0 < stride <= context_len
@@ -81,7 +83,7 @@ class PerformanceRow:
 
 @dataclass(frozen=True)
 class EvalExample:
-    """One domain eval example. `segment` is e.g. a language or request type."""
+    """One domain eval example. `segment` is the ag_news class."""
 
     id: str
     segment: str

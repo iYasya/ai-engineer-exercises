@@ -4,11 +4,7 @@ The level 3 project of the `ai-sdk-ui` skill in the tracker.
 
 ## Project
 
-An internal operations AI assistant on Next.js with the AI SDK: (1) a streaming chat with history
-that is saved and restored, with stop and regenerate; (2) 3+ tools with Zod schemas whose results
-render as components; (3) actions that change data run only after user confirmation and a
-server-side permission check; (4) usage and cost per message, the provider chosen by config, and an
-eval on 30+ cases that checks the model picks the right tool.
+An internal operations AI assistant on Next.js with the AI SDK over the orders from the tool-calling skill's CRM Assistant database (or a JSON fixture with the columns id, customer, amount, status) and the 20 FastAPI docs pages from Task 2: (1) a streaming chat with history saved to PostgreSQL and restored by chat id, with stop and regenerate; (2) at least 4 tools with Zod schemas, read-only `searchDocs` and `showOrders` plus data-changing `sendEmail` and `cancelOrder`, whose results render as components (a skeleton while the input streams, an orders table); (3) data-changing tools run only after the user approves them in the UI and a server-side permission check (roles viewer and operator; only operator may change data); (4) input/output tokens and cost per message in a `message_usage` table, the provider (Anthropic or OpenAI) chosen by an environment variable, and an eval on 30+ cases (every tool and no-tool answers) where the model picks the expected tool in at least 90% of cases. (Paid API keys for Anthropic and OpenAI, ~$1.)
 
 **Stack:** Next.js 16, AI SDK v7 (`ai`, `@ai-sdk/react`, `@ai-sdk/anthropic`), Zod, PostgreSQL (`pg`),
 TypeScript (strict), vitest. Default model for Anthropic: `claude-opus-5-5`. The scaffold does not
@@ -20,7 +16,8 @@ install an OpenAI provider package: add `@ai-sdk/openai` yourself when you imple
 - `src/ops-data.ts` — `OpsData` and `FakeOpsData`, a seeded in-memory backend that records every
   side effect (test infrastructure, already working).
 - `src/permissions.ts` — `can`, `assertCan`, `PermissionError`.
-- `src/tools.ts` — `createTools` and `MUTATING_TOOLS`.
+- `src/tools.ts` — `createTools` and `MUTATING_TOOLS`; the required set is `searchDocs`, `showOrders`
+  (read-only), `sendEmail` and `cancelOrder` (change data, in `MUTATING_TOOLS`).
 - `src/approval.ts` — `approvalConfig` (for `toolApproval`) and `approvalSecret`.
 - `src/chat-store.ts` — `ChatStore`, a working `InMemoryChatStore`, and `PostgresChatStore` (stub).
 - `src/providers.ts` — `ProviderConfig`, `loadProviderConfig`, `resolveModel`, `toMessageUsage`.

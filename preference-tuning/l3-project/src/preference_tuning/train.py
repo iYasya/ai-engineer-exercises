@@ -19,7 +19,7 @@ StepLogger = Callable[[dict[str, float], int], None]  # (logged metrics, global 
 
 @dataclass(frozen=True, slots=True)
 class DPORunConfig:
-    sft_model: str  # id or path of the (merged or adapter-on-base) SFT model
+    sft_model: str  # `settings.SFT_MODEL` plus the peft-lora adapter (merged or adapter-on-base)
     dataset: DatasetVersion
     beta: float = 0.1
     learning_rate: float = 5e-6

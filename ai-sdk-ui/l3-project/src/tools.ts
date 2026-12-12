@@ -11,9 +11,8 @@ export interface ToolDeps {
 /**
  * Builds the assistant's tools for one request, closed over `deps`.
  *
- * Required: at least three tools with Zod `inputSchema`s whose results the UI renders as
- * components, for example `searchDocs`, `showOrders` (read-only) and `sendEmail` or
- * `cancelOrder` (change data).
+ * Required: at least four tools with Zod `inputSchema`s whose results the UI renders as
+ * components: `searchDocs`, `showOrders` (read-only) and `sendEmail`, `cancelOrder` (change data).
  *
  * - Read tools check `assertCan` and return plain serializable data.
  * - Mutating tools must not run on the model's say-so alone: they need approval (see

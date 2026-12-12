@@ -35,7 +35,8 @@ def index_catalog(
 
     Images go through `preprocess.prepare_image` (the same function queries use), are embedded
     in batches of `batch_size` and stored under modality "image". When `captioner` and
-    `caption_embedder` are both given, each caption is embedded and stored under "caption".
+    `caption_embedder` are both given, all captions come from one `captioner.caption_many` run
+    (the Message Batches path), and each is embedded and stored under "caption".
     When `dup_threshold` is given, `dedup.cluster_near_duplicates` runs over the image vectors of
     this run and its result goes to `IndexReport.clusters` (representative = smallest id in the
     cluster). Re-running on the

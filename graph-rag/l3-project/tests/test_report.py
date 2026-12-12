@@ -20,4 +20,5 @@ def test_latency_summary_per_mode() -> None:
 
 
 def test_report_contains_accuracy_latency_and_costs() -> None:
+    """Both tables, plus index and one-document update cost in $ and tokens."""
     pytest.skip(TODO)

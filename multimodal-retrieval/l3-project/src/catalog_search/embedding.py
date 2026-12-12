@@ -31,9 +31,9 @@ class TextEmbedder(Protocol):
     """A text model for VLM captions; its space is separate from the image index.
 
     Real adapter: a second `OpenClipEmbedder` satisfies this protocol through its text tower.
-    Pick a multilingual one (for example `xlm-roberta-base-ViT-B-32` / `laion5b_s13b_b90k`) so
-    Ukrainian queries match English captions, and mind its context limit (77 tokens for most
-    CLIP models): keep captions short or split them, and document the choice."""
+    It must be multilingual (the SigLIP 2 model, or a multilingual text model) so Ukrainian
+    queries match English captions, and mind its context limit (short for SigLIP 2, about 64
+    tokens): keep captions short or split them, and document the choice."""
 
     @property
     def dim(self) -> int: ...
@@ -117,7 +117,9 @@ def make_test_image(shade: int, size: tuple[int, int] = (64, 48), orientation: i
 
 
 class OpenClipEmbedder:
-    """`MultimodalEmbedder` over open_clip (for example `ViT-B-32` / `laion2b_s34b_b79k`).
+    """`MultimodalEmbedder` over open_clip with a multilingual SigLIP 2 model (the names come from
+    `config.Settings`, for example `ViT-B-16-SigLIP2`). English-only models such as `ViT-B-32` /
+    `laion2b_s34b_b79k` cannot serve the Ukrainian queries.
 
     Needs the `ml` extra. Import `open_clip` and `torch` inside `__init__` (never at module
     level). It exposes the model's OWN eval transform through `transform`, and `embed_images`

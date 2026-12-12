@@ -8,5 +8,5 @@ TODO = "not written yet"
 
 
 @pytest.mark.live
-def test_anthropic_classifier_returns_json_label_for_a_clear_billing_ticket() -> None:
+def test_anthropic_classifier_returns_json_label_for_a_clear_payment_ticket() -> None:
     pytest.skip(TODO)

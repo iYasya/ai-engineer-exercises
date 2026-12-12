@@ -14,7 +14,10 @@ class Plan:
     tokens_per_day: int
     requests_per_minute: int
     allowed_models: frozenset[str]
-    max_output_tokens: int = 1024
+    # The `max_tokens` cap of one call. Thinking counts toward it and cannot be turned off on
+    # Opus 5.5, so a plan that allows the large model needs ~16000; lower `effort`, not this cap,
+    # to save tokens.
+    max_output_tokens: int = 16_000
 
 
 @dataclass(frozen=True, slots=True)

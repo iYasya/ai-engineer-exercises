@@ -18,7 +18,7 @@ class EventType(enum.StrEnum):
 @dataclass(frozen=True)
 class DatasetRef:
     namespace: str
-    name: str  # e.g. "kb.documents_raw", "kb.chunks", "vector_index.kb"
+    name: str  # e.g. "kb.documents_raw", "kb.chunks", "kb.embeddings" (the index table)
 
 
 @dataclass(frozen=True)

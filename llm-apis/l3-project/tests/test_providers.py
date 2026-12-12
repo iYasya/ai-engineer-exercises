@@ -38,3 +38,8 @@ def test_build_provider_picks_by_config() -> None:
 
 def test_build_provider_without_key_or_model_raises() -> None:
     pytest.skip(TODO)
+
+
+def test_openai_base_url_setting_reaches_the_client() -> None:
+    """With CHAT_OPENAI_BASE_URL set (Ollama), build_provider's client uses that base URL."""
+    pytest.skip(TODO)

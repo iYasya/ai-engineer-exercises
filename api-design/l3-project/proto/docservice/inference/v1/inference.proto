@@ -9,6 +9,9 @@ service DocumentService {
 
   // Server streaming: one message per token. Honors the client deadline and cancellation.
   rpc Summarize(SummarizeRequest) returns (stream SummarizeResponse);
+
+  // Unary classification, the gRPC side of the style comparison in benchmarks/compare_styles.py.
+  rpc Classify(ClassifyRequest) returns (ClassifyResponse);
 }
 
 message GetDocumentRequest {
@@ -28,4 +31,13 @@ message SummarizeRequest {
 
 message SummarizeResponse {
   string token = 1;
+}
+
+message ClassifyRequest {
+  string document_id = 1;
+}
+
+message ClassifyResponse {
+  string document_id = 1;
+  string label = 2;
 }

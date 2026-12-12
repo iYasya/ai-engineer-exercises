@@ -35,7 +35,9 @@ class CrmDb:
 
     @classmethod
     def seeded(cls, path: str = ":memory:") -> CrmDb:
-        """Create the schema and a few rows (c1 Acme, c2 Globex, three orders). Works already."""
+        """Create the schema (the same tables as the CRM Assistant database: customers, orders,
+        tickets) and a few rows (c1 Acme, c2 Globex, three orders). Works already. To use the real
+        CRM Assistant data instead, call `open` on its SQLite file."""
         conn = sqlite3.connect(path, check_same_thread=False)
         conn.row_factory = sqlite3.Row
         conn.executescript(SCHEMA)
@@ -52,6 +54,14 @@ class CrmDb:
             ],
         )
         conn.commit()
+        return cls(conn)
+
+    @classmethod
+    def open(cls, path: str) -> CrmDb:
+        """Open an existing SQLite file with the same tables (for example the CRM Assistant
+        database from the tool-calling project) without creating or seeding anything. Works."""
+        conn = sqlite3.connect(path, check_same_thread=False)
+        conn.row_factory = sqlite3.Row
         return cls(conn)
 
     def search_customers(self, query: str, limit: int) -> tuple[list[Customer], bool]:

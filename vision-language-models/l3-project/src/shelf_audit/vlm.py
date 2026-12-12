@@ -11,6 +11,7 @@ from openai import AsyncOpenAI
 from PIL import Image
 
 from shelf_audit.models import BoxFormat
+from shelf_audit.settings import ANTHROPIC_MODEL
 
 
 @dataclass(frozen=True)
@@ -41,7 +42,8 @@ class AnthropicVlm:
     """Claude through the Messages API (images as base64 content blocks before the text).
 
     Prefer `messages.parse(output_format=RawReport)` for the JSON. Default model
-    `claude-opus-5-5`: thinking cannot be disabled on it and counts toward `max_tokens`, so keep
+    `settings.ANTHROPIC_MODEL` (`claude-opus-5-5`, the main answer role where quality matters).
+    Thinking cannot be disabled on it and counts toward `max_tokens`, so keep
     `max_tokens` around 16000 and tune cost with `effort`; do not send `temperature` (rejected).
     Ask for absolute pixel coordinates in the prompt (Claude does poorly with 0-1000 ones).
 
@@ -56,7 +58,7 @@ class AnthropicVlm:
     def __init__(
         self,
         client: AsyncAnthropic,
-        model: str = "claude-opus-5-5",
+        model: str = ANTHROPIC_MODEL,
         *,
         max_tokens: int = 16000,
         effort: Literal["low", "medium", "high", "xhigh", "max"] = "medium",
@@ -75,8 +77,9 @@ class AnthropicVlm:
 class OpenAiCompatVlm:
     """An open VLM behind an OpenAI-compatible server (vLLM), images as `image_url` data URLs.
 
-    `base_url` points at the vLLM server (for example Qwen2.5-VL-3B). The box format depends on
-    the model family: set it per model.
+    `base_url` (`settings.VLLM_BASE_URL`) points at the vLLM server running Qwen2.5-VL-3B
+    (`settings.VLLM_MODEL`), which needs a GPU: start it yourself on a free Colab T4, as in task 2,
+    and expose it to your machine. The box format depends on the model family: set it per model.
     """
 
     def __init__(self, client: AsyncOpenAI, model: str, box_format: BoxFormat) -> None:

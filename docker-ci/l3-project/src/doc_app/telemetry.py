@@ -1,47 +1,53 @@
-"""OpenTelemetry tracing, metrics and structured logging hooks."""
+"""Request-id propagation, JSON logging and Prometheus metrics hooks.
+
+One request id travels from the API through the queued job into the worker: the API takes it from
+`X-Request-ID` (or makes one), puts it on the `IngestJob`, and the worker binds it again, so every
+JSON log line of one upload carries the same `request_id`.
+"""
 
 from __future__ import annotations
 
 from collections.abc import Iterator
-from contextlib import AbstractContextManager, contextmanager
-
-from opentelemetry.trace import Span
+from contextlib import contextmanager
+from contextvars import ContextVar
 
 from doc_app.models import LlmUsage
+
+request_id_var: ContextVar[str | None] = ContextVar("request_id", default=None)
 
 
 def configure_logging(level: str) -> None:
     """Switch the root logger to one JSON object per line (timestamp, level, message, and
-    `trace_id` when a span is active). Idempotent."""
+    `request_id` from `request_id_var` when one is bound). Idempotent."""
     raise NotImplementedError
 
 
-def configure_telemetry(service_name: str, otlp_endpoint: str | None) -> None:
-    """Install `opentelemetry.sdk` tracer and meter providers. With `otlp_endpoint=None` spans
-    and metrics stay in-process (no exporter, no network), so tests and a bare laptop work."""
-    raise NotImplementedError
-
-
-def span(name: str, **attributes: str | int | float) -> AbstractContextManager[Span]:
-    """Start a span named `name` as a child of the current one."""
-    raise NotImplementedError
-
-
-def inject_trace_context() -> dict[str, str]:
-    """W3C trace headers for the current span, to put on an `IngestJob`."""
+def new_request_id() -> str:
+    """A fresh random request id (used when the caller sent no `X-Request-ID`)."""
     raise NotImplementedError
 
 
 @contextmanager
-def extract_trace_context(carrier: dict[str, str]) -> Iterator[None]:
-    """`with extract_trace_context(job.trace_context):` makes the carried W3C context current
-    (attach on enter, detach on exit), so a worker span opened inside is a child of the API
-    request span. An empty or invalid carrier starts a new trace instead of failing."""
+def bind_request_id(request_id: str) -> Iterator[None]:
+    """`with bind_request_id(job.request_id):` makes the id current for logs and for
+    `current_request_id()` (set on enter, reset on exit, also on an exception)."""
     raise NotImplementedError
     yield  # pragma: no cover - makes this a generator for `contextmanager`
 
 
+def current_request_id() -> str | None:
+    """The bound request id, or `None` outside a request or job."""
+    raise NotImplementedError
+
+
 def record_llm_call(model: str, usage: LlmUsage, *, ok: bool) -> None:
-    """Record latency histogram, input/output token counters and cost counter, labelled by
-    `model` and `ok`. Must not include prompt text or secrets in any attribute."""
+    """Record a latency histogram, input/output token counters and a cost counter on the
+    `prometheus_client` registry, labelled by `model` and `ok`. Must not include prompt text or
+    secrets in any label."""
+    raise NotImplementedError
+
+
+def start_metrics_server(port: int) -> None:
+    """Serve the registry on `port` from the worker process (`prometheus_client.start_http_server`),
+    because the LLM calls happen in the worker; the API serves the same registry at `/metrics`."""
     raise NotImplementedError

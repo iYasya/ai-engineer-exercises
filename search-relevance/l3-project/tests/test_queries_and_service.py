@@ -62,6 +62,6 @@ def test_explain_shows_filter_clauses_contribute_nothing() -> None:
 
 
 @pytest.mark.integration
-def test_hybrid_beats_bm25_on_semantic_query() -> None:
-    """integration; weights are tuned on the judgment list"""
+def test_tuned_hybrid_weights_are_applied_by_the_pipeline() -> None:
+    """integration; the tuned weights are the ones set in the pipeline"""
     pytest.skip(TODO)

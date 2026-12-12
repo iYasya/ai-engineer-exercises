@@ -13,4 +13,4 @@ jobs:
       - uses: astral-sh/setup-uv@v5
       - run: uv sync
       # TODO: run the offline evaluation on fakes and fail on an nDCG@10 drop vs data/baseline.json
-      - run: uv run python -m retrieval_lab.ci_gate --baseline data/baseline.json --max-drop 0.02
+      - run: uv run python -m retrieval_lab.ci_gate --baseline data/baseline.json

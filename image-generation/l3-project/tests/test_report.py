@@ -35,12 +35,22 @@ def test_render_markdown_has_one_row_per_config() -> None:
     pytest.skip(TODO)
 
 
+def test_render_markdown_columns_are_config_p50_p95_cost_clip() -> None:
+    pytest.skip(TODO)
+
+
 def test_measure_config_skips_warmup_and_times_each_call_with_the_timer() -> None:
     """Use the `service` fixture, `FakeClipScorer` and a scripted timer."""
     pytest.skip(TODO)
 
 
+def test_measure_config_counts_ten_photos_times_two_scenes() -> None:
+    """20 cases minus the warm-up: `n_images` of the row."""
+    pytest.skip(TODO)
+
+
 @pytest.mark.heavy
 def test_full_steps_vs_distilled_few_step_on_real_pipeline() -> None:
-    """Produces the numbers for the written report."""
+    """Runs 10 photos x 2 scenes through 30-step SDXL inpainting and through a distilled few-step
+    setup (SDXL-Lightning or LCM-LoRA, 4-8 steps) on the same GPU; produces the README table."""
     pytest.skip(TODO)

@@ -1,1 +1,1 @@
-"""Online evaluation loop for a deployed LLM feature (a support-ticket classifier)."""
+"""Online evaluation loop for a deployed LLM feature (the Bitext ticket classifier)."""

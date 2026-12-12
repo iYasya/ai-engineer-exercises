@@ -25,6 +25,12 @@ def test_seed_everything_makes_random_numpy_and_torch_repeat() -> None:
     pytest.skip(TODO)
 
 
+@pytest.mark.live
+def test_prepare_adult_writes_numeric_csv_with_binary_target() -> None:
+    """Downloads adult (network): all columns numeric, `class` only 0/1, no NaN."""
+    pytest.skip(TODO)
+
+
 def test_dataset_returns_float32_features_and_int64_label_per_index() -> None:
     pytest.skip(TODO)
 

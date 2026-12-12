@@ -1,13 +1,12 @@
 # testing, level 3 — Test suite for the Document Management API
 
 The level 3 project of the `testing` skill in the tracker. The code under test is
-[`backend-api/l3-project`](../../backend-api/l3-project), installed here as an editable path dependency.
+[`backend-api/l3-project`](../../backend-api/l3-project), installed here as an editable path dependency. The tests need a finished implementation: in the
+backend-api scaffold the stubs raise `NotImplementedError`, so finish that project first.
 
 ## Project
 
-A test suite for your API or async client: at least 25 tests, unit tests with external services mocked
-and integration tests on a real PostgreSQL in a container, the suite passes without internet access,
-and branch coverage is at least 80%.
+A test suite for the Document Management API from the backend-api level 3 project (the scaffold installs it as a path dependency): (1) at least 25 tests; (2) unit tests for services and security with autospecced repositories and storage (`create_autospec`, `AsyncMock`); (3) integration tests on a real PostgreSQL in a Testcontainers container with a rollback after each test; (4) the suite passes with networking disabled (`pytest-socket`, localhost only for the integration tests); (5) branch coverage of `document_api` is at least 80% (`fail_under = 80`).
 
 **Stack:** pytest, pytest-asyncio, `unittest.mock` (`create_autospec`, `AsyncMock`), testcontainers,
 pytest-socket, pytest-cov.

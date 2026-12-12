@@ -23,7 +23,7 @@ def test_isolation_holds_with_doc_type_filter_and_iterative_scan_off_and_on(dsn:
 
 
 def test_selective_tenant_returns_exactly_k_with_hnsw_index(dsn: str) -> None:
-    """Small tenant among many, HNSW present: still k rows when k exist."""
+    """The 1% tenant among the 99% one on the dbpedia rows, HNSW present: still k rows."""
     pytest.skip(TODO)
 
 

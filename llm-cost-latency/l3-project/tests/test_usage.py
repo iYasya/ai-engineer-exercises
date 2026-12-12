@@ -44,4 +44,5 @@ def test_cost_by_user_sums_per_user() -> None:
 
 
 def test_format_report_renders_a_table() -> None:
+    """Columns `feature | calls | cost_usd | p50_ms | p95_ms | cached_share`."""
     pytest.skip(TODO)

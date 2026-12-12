@@ -7,6 +7,15 @@ import pytest
 TODO = "not written yet"
 
 
+def test_requests_are_started_at_the_configured_rate() -> None:
+    """`rate_rps=2` with a fake `sleep` that advances the fake clock: starts are 0.5 s apart."""
+    pytest.skip(TODO)
+
+
+def test_non_positive_rate_raises() -> None:
+    pytest.skip(TODO)
+
+
 def test_percentile_nearest_rank_known_values() -> None:
     pytest.skip(TODO)
 

@@ -19,7 +19,7 @@ def test_sink_error_does_not_break_the_step() -> None:
     pytest.skip(TODO)
 
 
-def test_downstream_of_source_table_includes_chunks_and_vector_index() -> None:
+def test_downstream_of_source_table_includes_chunks_and_index() -> None:
     pytest.skip(TODO)
 
 
@@ -37,7 +37,7 @@ def test_to_openlineage_builds_a_valid_run_event() -> None:
 
 
 @pytest.mark.integration
-def test_marquez_shows_lineage_from_source_table_to_vector_index() -> None:
+def test_marquez_shows_lineage_from_source_table_to_index() -> None:
     """`MarquezLineage` against a running Marquez (`docker compose up`, you write the file);
     deselected by default."""
     pytest.skip(TODO)

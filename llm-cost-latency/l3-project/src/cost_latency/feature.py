@@ -20,6 +20,10 @@ class AnthropicExtractionFeature:
     message or None) reports a problem; the exception carries the call's model, usage and
     latency. Measures `latency_s` with an injectable clock and maps `response.usage` to
     `TokenUsage` (including the cache fields).
+
+    Both default models (Haiku 5.5, Opus 5.5) think adaptively and thinking counts toward
+    `max_tokens`, so the default is 16000; `effort` goes into `output_config={"effort": ...}`
+    and no `temperature` is sent (both models reject non-default values).
     """
 
     def __init__(
@@ -28,7 +32,8 @@ class AnthropicExtractionFeature:
         *,
         parse: Callable[[str], dict[str, Any]],
         validate: Callable[[dict[str, Any]], str | None],
-        max_tokens: int = 1024,
+        max_tokens: int = 16000,
+        effort: str = "low",
         clock: Callable[[], float] | None = None,
     ) -> None:
         raise NotImplementedError

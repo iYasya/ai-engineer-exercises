@@ -5,6 +5,11 @@ from __future__ import annotations
 import pytest
 
 
+def test_raid_log_has_at_least_8_entries_with_owners() -> None:
+    """`load_raid_log("data/raid_log.json")`: 8+ items, every one with a non-empty owner."""
+    pytest.skip("TODO")
+
+
 def test_duplicate_id_raises() -> None:
     pytest.skip("TODO")
 

@@ -4,17 +4,11 @@ The level 3 project of the `api-design` skill in the tracker.
 
 ## Project
 
-An AI Document Service with three contracts. A public REST API v1 designed from an OpenAPI schema:
-cursor pagination, `Idempotency-Key` for expensive LLM operations, 202 Accepted with a job resource
-and signed webhooks, RFC 9457 errors, ETags with optimistic concurrency and a deprecation policy. An
-internal gRPC inference service with streaming responses, deadlines and cancellation, and `buf
-breaking` in CI blocks incompatible `.proto` changes. A GraphQL BFF for the frontend with
-DataLoader, complexity limits and a subscription for the answer stream. Contract tests check the
-REST API against its OpenAPI schema (Schemathesis), and the README explains why each contract got
-its style.
+An AI Document Service with three contracts over one in-memory store and an LLM port (the `anthropic` SDK; a fake LLM in tests): (1) a public REST API v1 written first as `openapi.yaml`: cursor pagination, `Idempotency-Key` on `POST /generations` (a retry makes no new LLM call), 202 Accepted with a `/jobs/{id}` resource, RFC 9457 errors and ETags with `If-Match` (412 on a stale version); (2) Schemathesis contract tests against the app pass with no failures; (3) an internal gRPC inference service with a unary `GetDocument` and a server-streaming `Summarize`, deadlines and cancellation that stop the LLM stream, domain errors mapped to status codes, and `buf breaking` in CI that fails on an incompatible `.proto` change; (4) a GraphQL BFF (Strawberry) for the frontend with a DataLoader (one store call per nesting level for 30 documents), depth and complexity limits, and a subscription that streams the answer; (5) a README table `style | p50_ms | p95_ms | request_bytes | response_bytes` for 1000 classification requests through each contract (as in Task 17) and 3–5 lines on why each contract got its style. (Paid API, ~$1; tests use the fake LLM.)
 
-**Stack:** FastAPI, grpcio (`grpc.aio`) + buf, Strawberry GraphQL, Schemathesis, anthropic SDK
-(`claude-opus-5-5`, behind a port; tests use a fake).
+**Stack:** FastAPI, grpcio (`grpc.aio`) + buf, Strawberry GraphQL, Schemathesis, anthropic SDK behind a
+port (`claude-opus-5-5` for answers, `claude-haiku-5-5` for the 1000 classification calls; ids in
+`llm.py`; tests use a fake), `httpx2` for the test client.
 
 ## Scaffold
 
@@ -29,11 +23,13 @@ its style.
 - `src/doc_service/llm.py` — `LlmClient` protocol, a working `FakeLlm` (call counter, records
   cancellation) and an `AnthropicLlm` stub.
 - `src/doc_service/rest/` — `app.py` (routes and schemas), `pagination.py`, `idempotency.py`,
-  `problems.py`, `webhooks.py` (signing, delivery, `WebhookTarget` passed to `create_app`).
+  `problems.py`. The classification route is the REST side of criterion (5).
 - `src/doc_service/grpc_api/` — `service.py` (handler, status mapping, interceptor, `serve`) and
   `client.py`. The handler works on plain Python types so it is testable without generated code.
-- `src/doc_service/graphql_bff/schema.py` — Strawberry types, `Context` with a DataLoader, union
-  mutation result, subscription, query limits and `build_schema(production=...)`.
+- `src/doc_service/graphql_bff/schema.py` — Strawberry types, `Context` with a DataLoader, a classify
+  mutation, a subscription, query limits and `build_schema()`.
+- `benchmarks/compare_styles.py` — stub that runs the classification through each contract and
+  prints the README table (criterion 5); `tests/test_benchmark.py` plans its checks.
 - `tests/conftest.py` — seeded `InMemoryStore` (30 documents), `FakeLlm`, ASGI `client`.
 - `tests/test_*.py` — a test plan: every test is skipped until you write it.
 
@@ -57,15 +53,16 @@ mkdir -p gen && uv run python -m grpc_tools.protoc -I proto --python_out=gen --g
 
 ## Deliverables outside the scaffold
 
-The README section explaining why each contract got its style (REST public, gRPC internal
-streaming, GraphQL for the frontend) and the compatible / breaking change rules.
+The README table `style | p50_ms | p95_ms | request_bytes | response_bytes` (printed by
+`benchmarks/compare_styles.py`) and the 3–5 lines on why each contract got its style (REST public,
+gRPC internal streaming, GraphQL for the frontend).
 
 Done when no test is skipped and all checks below pass.
 
 ```bash
-uv sync
-uv run pytest
-uv run ruff format . && uv run ruff check .
+uv lock --check
+uv run ruff format --check . && uv run ruff check .
 uv run mypy
+uv run pytest
 (cd proto && buf lint && buf breaking --against '../../../.git#branch=main,subdir=api-design/l3-project/proto')
 ```

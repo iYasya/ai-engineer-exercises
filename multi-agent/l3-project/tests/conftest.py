@@ -5,14 +5,16 @@ builds an `AgentResult`; `question_set` gives 15 questions for the evaluation te
 
 from __future__ import annotations
 
+import json
 from collections.abc import Callable, Mapping
+from pathlib import Path
 
 import pytest
 
 from research_system.agents import ScriptedRunner
 from research_system.approval import Decision, RecordingSender, ScriptedApproval
 from research_system.budget import Budget, Pricing
-from research_system.evaluation import Question
+from research_system.evaluation import Question, load_questions
 from research_system.models import AgentName, AgentResult, Source, Usage
 from research_system.resilience import RetryPolicy
 from research_system.store import InMemoryRunStore
@@ -87,8 +89,16 @@ def deps(
 
 
 @pytest.fixture
-def question_set() -> list[Question]:
-    return [
-        Question(id=f"q{i}", text=f"Question {i}?", reference_facts=[f"fact {i}"])
-        for i in range(15)
-    ]
+def question_set(tmp_path: Path) -> list[Question]:
+    """15 questions loaded through `load_questions` from a file in the Task 5 format. The real
+    file (your Task 5 questions) is only used by the `live` test."""
+    path = tmp_path / "questions.json"
+    path.write_text(
+        json.dumps(
+            [
+                {"id": f"q{i}", "text": f"Question {i}?", "checklist": [f"fact {i}"]}
+                for i in range(15)
+            ]
+        )
+    )
+    return load_questions(path)

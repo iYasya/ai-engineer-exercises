@@ -2,7 +2,7 @@
 services:
   api:
     # TODO: build from ./Dockerfile, env_file .env, ports 8000:8000
-    # TODO: healthcheck on /ready, depends_on postgres and redis with condition: service_healthy
+    # TODO: healthcheck on /health/ready (curl or python urllib in the image), depends_on postgres and redis with condition: service_healthy
     build: .
   worker:
     # TODO: same image, command `python -m doc_app.worker`, env_file .env
@@ -15,4 +15,11 @@ services:
   redis:
     # TODO: pinned redis image, healthcheck with `redis-cli ping`
     image: redis:7
+  ollama:
+    # TODO: pinned ollama/ollama tag, named volume for models, healthcheck (`ollama list`)
+    image: ollama/ollama
+  ollama-pull:
+    # TODO: init step: depends_on ollama service_healthy, runs `ollama pull nomic-embed-text` and
+    # exits; make the worker depend on it with condition: service_completed_successfully
+    image: ollama/ollama
 # TODO: top-level `volumes:` for the postgres data

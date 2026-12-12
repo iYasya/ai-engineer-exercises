@@ -1,1 +1,1 @@
-"""Marketplace product-photo checker (scaffold)."""
+"""Pet listing photo checker (scaffold)."""

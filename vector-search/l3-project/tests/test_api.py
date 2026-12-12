@@ -1,4 +1,9 @@
-"""Endpoint behaviour with `InMemoryVectorStore` and `fastapi.testclient.TestClient`."""
+"""Endpoint behaviour with `InMemoryVectorStore`.
+
+Drive the app with `httpx2.AsyncClient(transport=httpx2.ASGITransport(app=create_app(store)),
+base_url="http://test")` in `@pytest.mark.anyio` tests (anyio ships with Starlette). FastAPI's
+`TestClient` needs `httpx`, which is not installed.
+"""
 
 from __future__ import annotations
 
@@ -8,6 +13,11 @@ TODO = "not written yet"
 
 
 def test_search_returns_exactly_k_hits_when_enough_data() -> None:
+    pytest.skip(TODO)
+
+
+def test_small_tenant_still_gets_exactly_k_hits() -> None:
+    """The `tiny` tenant (12 chunks next to 65 others) returns 10 for k=10, like the 1% tenant."""
     pytest.skip(TODO)
 
 

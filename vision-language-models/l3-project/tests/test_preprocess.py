@@ -23,6 +23,15 @@ def test_tile_results_are_mapped_back_to_original_pixels() -> None:
     pytest.skip(TODO)
 
 
+def test_crop_regions_cut_from_the_original_with_margin_and_record_offsets() -> None:
+    pytest.skip(TODO)
+
+
+def test_ground_then_crop_policy_makes_two_calls_and_sums_usage() -> None:
+    """Scripted `FakeVlm`: one locate reply, then one reply per crop."""
+    pytest.skip(TODO)
+
+
 def test_overlap_duplicates_are_counted_once_and_disjoint_counts_add_up() -> None:
     pytest.skip(TODO)
 

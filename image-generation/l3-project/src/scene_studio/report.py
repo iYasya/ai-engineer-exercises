@@ -31,7 +31,8 @@ def build_report(
 
 
 def render_markdown(rows: Sequence[ConfigReport]) -> str:
-    """A markdown table, one row per configuration, with a header line."""
+    """A markdown table, one row per configuration, with the header line
+    `config | p50 latency | p95 latency | cost per image | mean CLIPScore`."""
     raise NotImplementedError
 
 
@@ -50,6 +51,8 @@ def measure_config(
     Latency of each call is measured with `timer` (seconds, monotonic; `time.perf_counter` in
     real runs, a scripted fake in tests); the first `warmup` cases are run but not counted
     (model loading, CUDA warm-up). CLIPScore is `scorer.score(image, request.scene_prompt)` on
-    the generated image. A blocked case raises `ContentBlockedError`: benchmark prompts must be
-    clean. Raises `ValueError` when no case is left after the warm-up."""
+    the generated image. The project's run is 10 photos x 2 scenes = 20 cases per configuration
+    (30-step SDXL inpainting vs a distilled few-step setup), on the same GPU.
+    A blocked case raises `ContentBlockedError`: benchmark prompts must be clean.
+    Raises `ValueError` when no case is left after the warm-up."""
     raise NotImplementedError

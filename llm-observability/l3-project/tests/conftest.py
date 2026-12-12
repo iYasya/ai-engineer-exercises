@@ -65,7 +65,7 @@ def meter_provider(metric_reader: InMemoryMetricReader) -> MeterProvider:
 @pytest.fixture
 def prices() -> PriceConfig:
     return PriceConfig(
-        models={"claude-opus-5-5": ModelPrice(input_per_mtok=5.0, output_per_mtok=25.0)}
+        models={"claude-opus-5-5": ModelPrice(input_per_mtok=4.0, output_per_mtok=20.0)}
     )
 
 

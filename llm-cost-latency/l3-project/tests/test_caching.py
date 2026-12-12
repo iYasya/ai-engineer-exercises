@@ -53,3 +53,8 @@ def test_savings_ledger_counts_original_cost_per_response_hit() -> None:
 
 def test_second_identical_request_costs_less_than_first_end_to_end() -> None:
     pytest.skip(TODO)
+
+
+def test_format_savings_renders_a_row_per_mechanism_with_saving_percent() -> None:
+    """`mechanism | requests | cost_without_cache | cost_with_cache | saving_%`."""
+    pytest.skip(TODO)

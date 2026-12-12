@@ -1,4 +1,4 @@
-"""Live: real LLM rewriting and a real reranker; deselected by default."""
+"""Live: real LLM rewriting and the local cross-encoder reranker; deselected by default."""
 
 from __future__ import annotations
 
@@ -14,6 +14,8 @@ def test_live_standalone_rewrite_with_claude() -> None:
 
 
 @pytest.mark.live
-def test_live_rerank_improves_ndcg_over_hybrid() -> None:
-    """`LlmReranker` (or your hosted rerank adapter) on the labelled set."""
+def test_live_cross_encoder_rerank_reports_ndcg_and_latency() -> None:
+    """`CrossEncoderReranker` (needs the `rerank` extra and a model download) on the labelled set:
+    report nDCG@10 and p95 latency for hybrid vs hybrid + rerank. Record the numbers; no
+    improvement is asserted."""
     pytest.skip(TODO)

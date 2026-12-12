@@ -10,6 +10,8 @@ pytestmark = pytest.mark.integration
 
 
 def test_full_eval_set_has_at_least_50_cases_in_all_four_categories() -> None:
+    """`eval/` on Pagila: 50+ cases (the 20 from L2 Task 3 included), every difficulty category
+    present, and at least 5 ambiguous cases."""
     pytest.skip(TODO)
 
 

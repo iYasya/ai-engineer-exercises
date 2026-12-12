@@ -37,6 +37,13 @@ def test_rendered_chart_contains_no_secret_object_or_key_value() -> None:
 
 
 @pytest.mark.helm
+def test_rendered_external_secret_points_at_vault_store() -> None:
+    """The ExternalSecret references the Vault `ClusterSecretStore` and a remote key path, and
+    carries no value."""
+    pytest.skip(TODO)
+
+
+@pytest.mark.helm
 def test_rendered_deployment_has_three_probes_on_separate_paths() -> None:
     pytest.skip(TODO)
 

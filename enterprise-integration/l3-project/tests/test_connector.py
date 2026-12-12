@@ -40,6 +40,7 @@ def test_acl_change_replaces_chunk_principals() -> None:
 
 
 @pytest.mark.live
-def test_graph_source_delta_against_a_real_tenant() -> None:
-    """`GraphSourceClient` against a SharePoint test site (needs a tenant and a token)."""
+def test_source_delta_against_a_real_drive_or_confluence_space() -> None:
+    """`DriveSourceClient` (Changes API, `startPageToken`) against a test Google Drive folder, or
+    your Confluence Cloud Free adapter against a test space (needs an account and a token)."""
     pytest.skip(TODO)

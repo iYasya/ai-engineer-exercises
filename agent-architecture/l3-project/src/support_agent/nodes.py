@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from anthropic import AsyncAnthropic
 
 from support_agent.backends import FakeHelpdesk, FakeOrdersApi, KnowledgeBase
+from support_agent.config import AGENT_MODEL, CLASSIFIER_MODEL
 from support_agent.models import AgentState
 
 
@@ -18,14 +19,15 @@ class Deps:
     kb: KnowledgeBase
     orders: FakeOrdersApi
     helpdesk: FakeHelpdesk
-    model: str = "claude-opus-5-5"
+    model: str = AGENT_MODEL  # drafts the reply: quality matters, so Opus (see `config.py`)
+    classifier_model: str = CLASSIFIER_MODEL  # bulk, short classification: Haiku
 
 
 async def classify(state: AgentState, deps: Deps) -> AgentState:
-    """Ask the model for the `Category` of `state.request` and the order id it names, if any
-    (structured output, validated), set `state.category` / `state.order_id` and add the tokens
-    used to `state.tokens_used` (and to `input_tokens` / `output_tokens`, as every model call
-    does). An unparsable or unknown category becomes "other"."""
+    """Ask `deps.classifier_model` for the `Category` of `state.request` and the order id it names,
+    if any (structured output, validated), set `state.category` / `state.order_id` and add the
+    tokens used to `state.tokens_used` (and to `input_tokens` / `output_tokens`, as every model
+    call does). An unparsable or unknown category becomes "other"."""
     raise NotImplementedError
 
 
@@ -43,7 +45,7 @@ async def check_order(state: AgentState, deps: Deps) -> AgentState:
 
 
 async def draft_reply(state: AgentState, deps: Deps) -> AgentState:
-    """Ask the model for a reply grounded in `kb_passages` and `order`; set `state.reply`.
+    """Ask `deps.model` for a reply grounded in `kb_passages` and `order`; set `state.reply`.
     Must say it cannot answer (and leave the issue unresolved) when there is no grounding."""
     raise NotImplementedError
 

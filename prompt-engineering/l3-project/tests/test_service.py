@@ -7,7 +7,15 @@ import pytest
 TODO = "not written yet"
 
 
-def test_parse_triage_reads_tags() -> None:
+def test_parse_triage_reads_category_tag() -> None:
+    pytest.skip(TODO)
+
+
+def test_parse_summary_requires_one_sentence() -> None:
+    pytest.skip(TODO)
+
+
+def test_max_tokens_stop_is_a_format_error() -> None:
     pytest.skip(TODO)
 
 

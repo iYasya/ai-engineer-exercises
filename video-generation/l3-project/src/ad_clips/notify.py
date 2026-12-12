@@ -29,8 +29,8 @@ class RecordingNotifier:
 
 
 class HttpWebhookNotifier:
-    """The real notifier over `httpx.Client` with a short timeout. Raises `httpx.HTTPError`
-    on network errors and non-2xx responses."""
+    """The real notifier over `httpx2.Client` (pydantic's fork of httpx; `import httpx2`) with a
+    short timeout. Raises `httpx2.HTTPError` on network errors and non-2xx responses."""
 
     def __init__(self, timeout_s: float = 5.0) -> None:
         raise NotImplementedError

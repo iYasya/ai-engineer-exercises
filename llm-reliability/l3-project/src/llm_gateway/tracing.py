@@ -28,6 +28,9 @@ class CallTrace:
     usage: TokenUsage | None
     fallback: bool
     attempts: list[AttemptTrace] = field(default_factory=list)
+    provider: str | None = None  # the route that served the call
+    model: str | None = None
+    request_id: str | None = None  # the provider's request id of the serving attempt
 
 
 class Tracer(Protocol):

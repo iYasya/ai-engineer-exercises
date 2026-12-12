@@ -27,5 +27,5 @@ def test_aggregate_rejects_empty_list_and_negative_z() -> None:
 
 
 def test_poc_and_production_ranges_are_both_reported() -> None:
-    """Estimate both phases; production range is wider."""
+    """Estimate both phases with `z=2` (E ± 2σ); production range is wider."""
     pytest.skip("TODO")

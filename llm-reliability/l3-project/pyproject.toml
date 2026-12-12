@@ -5,7 +5,7 @@ description = "LLM gateway: one interface over two providers with timeouts, retr
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "anthropic>=2.18",
+    "anthropic>=2.20.0",
     "openai>=3.66",
     "pydantic>=2.14.4",
 ]
@@ -41,3 +41,5 @@ plugins = ["pydantic.mypy"]
 testpaths = ["tests"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
+addopts = "-m 'not live'"
+markers = ["live: calls the real Anthropic and OpenAI APIs (needs API keys); deselected by default"]

@@ -35,8 +35,12 @@ def latency_summary(
 def render_report(
     accuracy: dict[tuple[RetrievalMode, QuestionKind], float],
     latency: dict[RetrievalMode, tuple[float, float]],
+    index_usage: Usage,
     index_cost: float,
+    update_usage: Usage,
     update_cost: float,
 ) -> str:
-    """Markdown: accuracy per mode and question kind, latency, indexing and update cost."""
+    """Markdown: the table mode | question type | share correct, the table mode | p50 latency |
+    p95 latency, and the cost of indexing the whole corpus and of updating one document, each in
+    $ and tokens (input and output from the `Usage`)."""
     raise NotImplementedError

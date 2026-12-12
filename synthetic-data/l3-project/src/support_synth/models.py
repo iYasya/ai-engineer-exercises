@@ -16,7 +16,7 @@ class Dimensions(BaseModel):
     model_config = ConfigDict(frozen=True)
 
     persona: str
-    intent: str
+    category: str  # a Bitext `category`, e.g. "REFUND"
     complexity: Complexity
 
 
@@ -37,6 +37,7 @@ class Provenance(BaseModel):
 class Example(BaseModel):
     id: str  # stable: a hash of the question and the answer, so re-runs do not renumber
     question: str
+    category: str  # the Bitext `category` label; the target of the downstream classifier
     answer: str
     provenance: Provenance
 

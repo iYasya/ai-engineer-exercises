@@ -19,8 +19,8 @@ def make_examples(n: int, prefix: str = "ex") -> list[Example]:
     return [
         Example(
             id=f"{prefix}-{i}",
-            email=f"Hi, order {i} for Customer {i} ships on 2026-01-{i % 28 + 1:02d}.",
-            fields={"customer": f"Customer {i}", "order_id": str(i), "ship_date": None},
+            ticket=f"Hi, order {i} for Customer {i} is late since 2026-01-{i % 28 + 1:02d}.",
+            fields={"category": "ORDER", "order_number": str(i), "intent": "track_order"},
         )
         for i in range(n)
     ]
@@ -50,9 +50,11 @@ class ScriptedBenchmarkRunner:
 
     scores: dict[tuple[str, str], float]
     calls: list[tuple[str, str]] = field(default_factory=list)
+    limits: list[int] = field(default_factory=list)
 
-    def run(self, model_args: str, task: str) -> float:
+    def run(self, model_args: str, task: str, limit: int) -> float:
         self.calls.append((model_args, task))
+        self.limits.append(limit)
         return self.scores[(model_args, task)]
 
 

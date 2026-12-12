@@ -1,4 +1,4 @@
-# TODO: error ratio per provider above a threshold, and hourly cost above a threshold.
+# TODO: error ratio per provider above 0.05 over [5m], and hourly cost above your limit (e.g. $1).
 groups:
   - name: llm
     rules: []

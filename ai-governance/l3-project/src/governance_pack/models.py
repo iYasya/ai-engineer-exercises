@@ -4,7 +4,7 @@ your work; these models say what a complete one contains."""
 from __future__ import annotations
 
 from datetime import date
-from enum import StrEnum
+from enum import IntEnum, StrEnum
 
 from pydantic import BaseModel, Field
 
@@ -30,10 +30,14 @@ class NistFunction(StrEnum):
     MANAGE = "manage"
 
 
-class Level(StrEnum):
-    LOW = "low"
-    MEDIUM = "medium"
-    HIGH = "high"
+class Level(IntEnum):
+    """Likelihood or impact on the project's 1-5 scale (stored as the integer in the pack JSON)."""
+
+    VERY_LOW = 1
+    LOW = 2
+    MEDIUM = 3
+    HIGH = 4
+    VERY_HIGH = 5
 
 
 class Severity(StrEnum):
@@ -76,9 +80,13 @@ class Evidence(BaseModel):
 
 
 class Control(BaseModel):
+    """A control. A technical control either links `evidence` (a file in your repos) or is
+    explicitly marked `no_evidence=True` (shown as "no evidence" in the register)."""
+
     description: str
     technical: bool
     evidence: list[Evidence] = Field(default_factory=list)
+    no_evidence: bool = False
 
 
 class Risk(BaseModel):
@@ -103,10 +111,13 @@ class NistAction(BaseModel):
 
 
 class IsoGap(BaseModel):
+    """One row of the ISO/IEC 42001 gap table: clause | requirement | status | gap | action."""
+
     clause: str
     requirement: str
     status: str
     gap: str | None = None
+    action: str | None = None
 
 
 class Solution(BaseModel):

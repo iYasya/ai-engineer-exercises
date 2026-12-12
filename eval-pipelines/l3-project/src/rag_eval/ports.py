@@ -7,6 +7,7 @@ from typing import Protocol
 
 from pydantic import BaseModel
 
+from rag_eval.config import JUDGE_EFFORT, JUDGE_MAX_TOKENS
 from rag_eval.models import EvalCase, RagAnswer
 
 
@@ -18,15 +19,16 @@ class RagPipeline(Protocol):
 
 
 class ModelRequest(BaseModel):
-    """No sampling parameters: `claude-opus-5-5` rejects `temperature`/`top_p`/`top_k` with a
-    400, so determinism comes from the cache, not from temperature 0. Thinking is always on for
-    that model and counts toward `max_tokens`, so keep it generous; `effort` sets the depth."""
+    """No sampling parameters: Haiku 5.5 and Opus 5.5 reject non-default `temperature`/`top_p`/
+    `top_k` with a 400, so determinism comes from the cache, not from temperature 0. Thinking is
+    adaptive (always on for Opus 5.5) and counts toward `max_tokens`, so keep it generous;
+    `effort` sets the depth. Defaults come from `config.py`."""
 
     model: str
     system: str = ""
     prompt: str
-    max_tokens: int = 16_000
-    effort: str = "medium"  # output_config.effort: low | medium | high | xhigh | max
+    max_tokens: int = JUDGE_MAX_TOKENS
+    effort: str = JUDGE_EFFORT  # output_config.effort: low | medium | high | xhigh | max
 
 
 class ModelResponse(BaseModel):

@@ -5,6 +5,9 @@ from __future__ import annotations
 from ad_clips.generator import VideoGenerator
 from ad_clips.models import ClipMetadata, EnvironmentInfo, Frame
 
+# The project asks for mean per-frame SSIM >= 0.99 to the original.
+DEFAULT_SSIM_THRESHOLD = 0.99
+
 
 def capture_environment(dtype: str) -> EnvironmentInfo:
     """Collect Python, library versions (torch, diffusers, transformers if installed, imported
@@ -18,13 +21,13 @@ def environments_match(stored: EnvironmentInfo, current: EnvironmentInfo) -> boo
 
 
 def frame_similarity(a: Frame, b: Frame) -> float:
-    """Similarity of two frames of equal shape in [0, 1] (1 = identical); for example SSIM or
-    1 - normalised MSE. Raises `ValueError` on a shape mismatch."""
+    """SSIM of two frames of equal shape (1 = identical). Raises `ValueError` on a shape
+    mismatch."""
     raise NotImplementedError
 
 
 def clip_similarity(original: list[Frame], reproduced: list[Frame]) -> float:
-    """Mean per-frame similarity. Raises `ValueError` if the frame counts differ."""
+    """Mean per-frame SSIM. Raises `ValueError` if the frame counts differ."""
     raise NotImplementedError
 
 
@@ -34,7 +37,7 @@ def reproduce_and_check(
     metadata: ClipMetadata,
     original: list[Frame],
     current_env: EnvironmentInfo,
-    threshold: float,
+    threshold: float = DEFAULT_SSIM_THRESHOLD,
 ) -> bool:
     """Regenerate with the stored model, seed and params and compare with `original`.
 

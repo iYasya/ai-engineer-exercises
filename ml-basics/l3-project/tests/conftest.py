@@ -43,7 +43,7 @@ def _numbered(texts: list[str], label: str, copies: int) -> list[dict[str, str]]
 @pytest.fixture
 def clean_reviews_df() -> pd.DataFrame:
     """Imbalanced (about 70% positive), 100 unique rows, no markup."""
-    rows = _numbered(POSITIVE, "pos", 9)[:70] + _numbered(NEGATIVE, "neg", 6)[:30]
+    rows = _numbered(POSITIVE, "positive", 9)[:70] + _numbered(NEGATIVE, "negative", 6)[:30]
     return pd.DataFrame(rows)
 
 
@@ -53,14 +53,14 @@ def raw_reviews(clean_reviews_df: pd.DataFrame) -> pd.DataFrame:
     1 case/space near-duplicate and 3 rows wrapped in HTML."""
     first = clean_reviews_df.iloc[0][TEXT_COLUMN]
     dirt = [
-        {TEXT_COLUMN: "", LABEL_COLUMN: "neg"},
-        {TEXT_COLUMN: None, LABEL_COLUMN: "pos"},
-        {TEXT_COLUMN: "ok", LABEL_COLUMN: "pos"},
-        {TEXT_COLUMN: first, LABEL_COLUMN: "pos"},
-        {TEXT_COLUMN: first, LABEL_COLUMN: "pos"},
-        {TEXT_COLUMN: f"  {first.upper()}  ", LABEL_COLUMN: "pos"},
-        {TEXT_COLUMN: "<p>so <b>bad</b> &amp; slow, never again</p>", LABEL_COLUMN: "neg"},
-        {TEXT_COLUMN: "<br/>loved it, <i>truly</i> great quality<br />", LABEL_COLUMN: "pos"},
-        {TEXT_COLUMN: "<div>broke on day one, very poor</div>", LABEL_COLUMN: "neg"},
+        {TEXT_COLUMN: "", LABEL_COLUMN: "negative"},
+        {TEXT_COLUMN: None, LABEL_COLUMN: "positive"},
+        {TEXT_COLUMN: "ok", LABEL_COLUMN: "positive"},
+        {TEXT_COLUMN: first, LABEL_COLUMN: "positive"},
+        {TEXT_COLUMN: first, LABEL_COLUMN: "positive"},
+        {TEXT_COLUMN: f"  {first.upper()}  ", LABEL_COLUMN: "positive"},
+        {TEXT_COLUMN: "<p>so <b>bad</b> &amp; slow, never again</p>", LABEL_COLUMN: "negative"},
+        {TEXT_COLUMN: "<br/>loved it, <i>truly</i> great quality<br />", LABEL_COLUMN: "positive"},
+        {TEXT_COLUMN: "<div>broke on day one, very poor</div>", LABEL_COLUMN: "negative"},
     ]
     return pd.concat([clean_reviews_df, pd.DataFrame(dirt)], ignore_index=True)

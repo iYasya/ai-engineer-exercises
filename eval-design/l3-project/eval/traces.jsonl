@@ -1,3 +1,3 @@
-{"id": "tr001", "input": {"subject": "Cannot log in after the update", "body": "Password reset email never arrives."}, "raw": "{\"category\": \"technical\", \"priority\": \"medium\"}", "output": {"category": "technical", "priority": "medium"}, "prompt_version": "v1"}
-{"id": "tr002", "input": {"subject": "Invoice question", "body": "Please send the March invoice as PDF."}, "raw": "{\"category\": \"billing\", \"priority\": \"urgent\"}", "output": {"category": "billing", "priority": "urgent"}, "prompt_version": "v1"}
-{"id": "tr003", "input": {"subject": "URGENT!!! site down", "body": "Nothing loads since 9am."}, "raw": "Category: technical, priority: urgent", "output": null, "prompt_version": "v1"}
+{"id": "tr001", "input": {"text": "I forgot my password and the reset email never arrives"}, "raw": "{\"category\": \"ACCOUNT\", \"intent\": \"recover_password\"}", "output": {"category": "ACCOUNT", "intent": "recover_password"}, "prompt_version": "v1"}
+{"id": "tr002", "input": {"text": "where can I see the invoice for my last purchase?"}, "raw": "{\"category\": \"INVOICE\", \"intent\": \"check_invoice\"}", "output": {"category": "INVOICE", "intent": "check_invoice"}, "prompt_version": "v1"}
+{"id": "tr003", "input": {"text": "I want to talk to a real person NOW"}, "raw": "Category: CONTACT, intent: contact_human_agent", "output": null, "prompt_version": "v1"}

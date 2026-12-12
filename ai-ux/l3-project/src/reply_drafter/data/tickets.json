@@ -1,0 +1,122 @@
+[
+  {
+    "id": "t1",
+    "subject": "Refund for a duplicate charge",
+    "body": "I was charged twice for my subscription. How do I get a refund?",
+    "customer_name": "Dana"
+  },
+  {
+    "id": "t2",
+    "subject": "Cancel my order",
+    "body": "I want to cancel my order, I ordered it by mistake.",
+    "customer_name": "Sam"
+  },
+  {
+    "id": "t3",
+    "subject": "Invoice copy",
+    "body": "Can you send me a copy of my invoice for last month?",
+    "customer_name": "Lee"
+  },
+  {
+    "id": "t4",
+    "subject": "Cannot log in",
+    "body": "I can't log in to my account, I forgot the password.",
+    "customer_name": "Ira"
+  },
+  {
+    "id": "t5",
+    "subject": "Card charged twice",
+    "body": "My card was charged twice for the same purchase.",
+    "customer_name": "Max"
+  },
+  {
+    "id": "t6",
+    "subject": "Change shipping address",
+    "body": "I need to change the shipping address on my order.",
+    "customer_name": "Eva"
+  },
+  {
+    "id": "t7",
+    "subject": "Where is my refund",
+    "body": "I cancelled an order a week ago and still have no refund.",
+    "customer_name": "Tom"
+  },
+  {
+    "id": "t8",
+    "subject": "Payment declined",
+    "body": "My payment was declined at checkout but my card is fine.",
+    "customer_name": "Zoe"
+  },
+  {
+    "id": "t9",
+    "subject": "Need a receipt",
+    "body": "I need a receipt for my last payment for my records.",
+    "customer_name": "Ben"
+  },
+  {
+    "id": "t10",
+    "subject": "Order cancelled by mistake",
+    "body": "I pressed cancel by mistake, can I undo it?",
+    "customer_name": "Amy"
+  },
+  {
+    "id": "t11",
+    "subject": "Password reset email",
+    "body": "The password reset email never arrives.",
+    "customer_name": "Joe"
+  },
+  {
+    "id": "t12",
+    "subject": "Wrong address",
+    "body": "I entered the wrong address, the parcel is not shipped yet.",
+    "customer_name": "Kim"
+  },
+  {
+    "id": "t13",
+    "subject": "Refund amount",
+    "body": "How much will I get back if I return the item?",
+    "customer_name": "Ned"
+  },
+  {
+    "id": "t14",
+    "subject": "Update card",
+    "body": "How do I replace the card on my account?",
+    "customer_name": "Uma"
+  },
+  {
+    "id": "t15",
+    "subject": "Invoice has wrong name",
+    "body": "The name on my invoice is wrong, how do I change it?",
+    "customer_name": "Roy"
+  },
+  {
+    "id": "t16",
+    "subject": "Cancel before shipping",
+    "body": "Can I cancel the order if it has not shipped yet?",
+    "customer_name": "Liv"
+  },
+  {
+    "id": "t17",
+    "subject": "Locked out",
+    "body": "My account is locked after too many login attempts.",
+    "customer_name": "Cal"
+  },
+  {
+    "id": "t18",
+    "subject": "Double payment",
+    "body": "I paid twice for one order, please return one payment.",
+    "customer_name": "Mia"
+  },
+  {
+    "id": "t19",
+    "subject": "Change delivery address",
+    "body": "Please ship my order to my office instead.",
+    "customer_name": "Dan"
+  },
+  {
+    "id": "t20",
+    "subject": "Missing invoice",
+    "body": "I cannot find the invoices page in my account.",
+    "customer_name": "Pia"
+  }
+]

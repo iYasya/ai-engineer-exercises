@@ -7,7 +7,8 @@ from retrain_pipeline.models import DateRange
 
 @dataclass(frozen=True)
 class GateConfig:
-    """No default for `max_segment_drop`: the learner chooses and justifies it."""
+    """No default for `max_segment_drop`; the project value is 0.02 (2 percentage points), e.g.
+    `GateConfig(max_segment_drop=0.02)`. The learner writes why that suits the segment sizes."""
 
     max_segment_drop: float
     """A candidate fails when any segment metric is lower than the champion's by more than this."""

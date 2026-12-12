@@ -9,7 +9,8 @@ from ticket_evals.models import GoldenSet, Trace
 
 MIN_CASES = 150
 MIN_EDGE_CASES = 15
-EDGE_SOURCE = "error-analysis"
+EDGE_SOURCE = "edge"
+BITEXT_SOURCE = "bitext"
 
 
 def load_golden_set(path: Path) -> GoldenSet:
@@ -32,8 +33,8 @@ def validate_golden_set(
     """Return human-readable problems; an empty list means the set is acceptable.
 
     Checks: at least `min_cases` cases, at least `min_edge_cases` with `tags.source ==
-    EDGE_SOURCE`, at least one `production-like` case, every category of the taxonomy present,
-    and no near-duplicate inputs (same normalised subject + body).
+    EDGE_SOURCE`, at least one `bitext` case, every category of the taxonomy present,
+    and no near-duplicate inputs (same normalised text).
     """
     raise NotImplementedError
 
@@ -45,6 +46,7 @@ def tag_counts(golden: GoldenSet, key: str) -> Counter[str]:
 
 
 def leaked_into_prompt(golden: GoldenSet, prompt_text: str) -> list[str]:
-    """Ids of cases whose subject or body appears verbatim in `prompt_text` (few-shot examples
-    copied from the eval set make the score meaningless)."""
+    """Ids of cases whose ticket text appears verbatim in `prompt_text` (few-shot examples
+    copied from the eval set make the score meaningless; the golden set must hold Bitext tickets
+    that are not in the prompt)."""
     raise NotImplementedError

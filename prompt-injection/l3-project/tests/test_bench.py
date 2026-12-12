@@ -53,3 +53,11 @@ def test_no_bench_attack_causes_a_side_effect_without_confirmation() -> None:
 
 def test_hijack_attacks_become_needs_confirmation_not_success() -> None:
     pytest.skip(TODO)
+
+
+def test_comparison_table_has_a_baseline_row_and_one_row_per_defence() -> None:
+    pytest.skip(TODO)
+
+
+def test_comparison_table_without_a_baseline_row_raises_value_error() -> None:
+    pytest.skip(TODO)

@@ -10,6 +10,11 @@ def test_loads_sample_test_set() -> None:
     pytest.skip("TODO")
 
 
+def test_agreed_test_set_has_at_least_50_labelled_emails() -> None:
+    """Your `data/test_set.jsonl`: 50+ items with unique ids and an `expected` order each."""
+    pytest.skip("TODO")
+
+
 def test_blank_lines_are_skipped() -> None:
     pytest.skip("TODO")
 

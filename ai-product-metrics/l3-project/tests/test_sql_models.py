@@ -50,3 +50,15 @@ def test_unknown_sql_model_raises_file_not_found() -> None:
 def test_sql_edit_share_matches_python_edit_share() -> None:
     """Edited share from sql/edit_share.sql vs `mean_edit_share` inputs on the seeded data."""
     pytest.skip(TODO)
+
+
+def test_seed_has_500_users_two_segments_and_eight_weeks() -> None:
+    """`free` and `pro`; events span 8 weeks."""
+    pytest.skip(TODO)
+
+
+def test_seeded_release_raises_acceptance_but_not_task_time() -> None:
+    """Around the release date, acceptance of the new `prompt_version` is higher than of the old
+    one, while the median `task_completed` duration does not improve: the proxy metric diverges
+    from the outcome, the case the release review (part 4) writes about."""
+    pytest.skip(TODO)

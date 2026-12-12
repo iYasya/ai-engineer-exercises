@@ -23,18 +23,18 @@ def at() -> Callable[[date, int], datetime]:
 
 
 @pytest.fixture
-def articles() -> FakeSource:
-    return FakeSource("articles")
+def documents() -> FakeSource:
+    return FakeSource("documents")
 
 
 @pytest.fixture
-def tickets() -> FakeSource:
-    return FakeSource("tickets")
+def issues() -> FakeSource:
+    return FakeSource("issues")
 
 
 @pytest.fixture
-def files() -> FakeSource:
-    return FakeSource("files")
+def docs_files() -> FakeSource:
+    return FakeSource("docs_files")
 
 
 @pytest.fixture

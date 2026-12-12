@@ -16,6 +16,13 @@ def test_revoked_access_gone_after_sync_within_documented_window() -> None:
 
 
 def test_measure_stale_window_reports_seconds_and_syncs() -> None:
+    """Also `revoked_at` and `gone_at`, the columns of the README table."""
+    pytest.skip(TODO)
+
+
+def test_measured_window_is_not_longer_than_the_target_window_in_the_readme() -> None:
+    """One sync interval (or whatever target you state): record each measurement in the README
+    table `change | revoked at | gone at | window s`."""
     pytest.skip(TODO)
 
 

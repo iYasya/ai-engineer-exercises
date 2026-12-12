@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Protocol
 
-import httpx
+import httpx2
 
 
 class DownstreamForbiddenError(Exception):
@@ -34,7 +34,7 @@ class HttpTokenExchanger:
     read from the environment/secret store by the caller, never hard-coded."""
 
     def __init__(
-        self, http: httpx.AsyncClient, token_endpoint: str, client_id: str, client_secret: str
+        self, http: httpx2.AsyncClient, token_endpoint: str, client_id: str, client_secret: str
     ) -> None:
         self.http = http
         self.token_endpoint = token_endpoint

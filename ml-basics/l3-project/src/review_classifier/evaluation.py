@@ -34,3 +34,13 @@ def compare_with_baseline(
 def format_report(report: EvaluationReport) -> str:
     """Render per-class metrics and the confusion matrix as printable text (README-ready)."""
     raise NotImplementedError
+
+
+def format_comparison_table(comparison: BaselineComparison) -> str:
+    """Render the README table as Markdown, one row per model (tuned pipeline, then baseline).
+
+    Columns exactly: `model | accuracy | precision_negative | recall_negative | macro_f1`
+    (the negative class is `NEGATIVE_LABEL`). The model column names the baseline by its
+    strategy, e.g. `DummyClassifier(most_frequent)`. Numbers rounded to 3 decimals.
+    """
+    raise NotImplementedError

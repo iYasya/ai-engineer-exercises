@@ -10,7 +10,8 @@ from booking_voice.models import AudioChunk, AudioFormat
 
 class SpeechToText(Protocol):
     async def transcribe(self, audio: AudioChunk) -> str:
-        """Final transcript of one utterance."""
+        """Final transcript of one utterance. Real adapter: OpenAI `gpt-transcribe`
+        (`settings.STT_MODEL`); word timestamps exist only on the deprecated `whisper-1`."""
         ...
 
 

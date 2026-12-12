@@ -1,8 +1,10 @@
 """Production adapters behind the protocols, exercised only by the `integration` tests
-(Redis and PostgreSQL with pgvector in Docker). Unit tests use the fakes in `tests/fakes.py`."""
+(Redis and PostgreSQL with pgvector in Docker, Ollama on the host). Unit tests use the fakes in
+`tests/fakes.py`."""
 
 from __future__ import annotations
 
+import httpx2
 from psycopg import AsyncConnection
 from redis.asyncio import Redis
 
@@ -31,6 +33,28 @@ class RedisJobQueue:
         raise NotImplementedError
 
     async def dead_letters(self, tenant_id: str) -> list[Job]:
+        raise NotImplementedError
+
+
+class OllamaEmbedder:
+    """`Embedder` over a local Ollama server (`POST {base_url}/api/embed`, model
+    `nomic-embed-text`, 768 dimensions), the real embedder for `PgVectorStore` runs, next to the
+    offline `HashEmbedder` in `tests/fakes.py`. Free, but needs `ollama pull nomic-embed-text`
+    first. One call embeds a whole batch; the result order matches `texts`. Raises
+    `RuntimeError` (naming the URL) when the server is unreachable or returns a different number
+    of vectors than texts. Exercised only by `integration` tests."""
+
+    def __init__(
+        self,
+        client: httpx2.AsyncClient,
+        base_url: str = "http://localhost:11434",
+        model: str = "nomic-embed-text",
+    ) -> None:
+        self._client = client
+        self._base_url = base_url
+        self._model = model
+
+    async def embed(self, texts: list[str]) -> list[list[float]]:
         raise NotImplementedError
 
 

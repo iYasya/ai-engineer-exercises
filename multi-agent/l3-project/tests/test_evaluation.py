@@ -1,10 +1,16 @@
-"""Test plan: baseline comparison (criterion 1). The 15-question run itself is a deliverable."""
+"""Test plan: baseline comparison on the Task 5 questions (criterion 1). The 15-question run itself
+is a deliverable."""
 
 from __future__ import annotations
 
 import pytest
 
 TODO = "not written yet"
+
+
+def test_load_questions_reads_the_task_5_file_format() -> None:
+    """id, text and checklist become `Question`; wrong shape raises `ValueError`."""
+    pytest.skip(TODO)
 
 
 def test_quality_score_is_share_of_cited_reference_facts() -> None:
@@ -47,5 +53,6 @@ def test_supervisor_system_sums_usage_and_cost_over_steps() -> None:
 
 @pytest.mark.live
 def test_live_multi_agent_vs_baseline_on_15_questions() -> None:
-    """Needs ANTHROPIC_API_KEY. Produces the numbers for the README table."""
+    """Needs ANTHROPIC_API_KEY; ~$2-5 including web search. Loads the Task 5 questions file and
+    produces the numbers for the README table (quality, tokens, p50 latency, cost)."""
     pytest.skip(TODO)

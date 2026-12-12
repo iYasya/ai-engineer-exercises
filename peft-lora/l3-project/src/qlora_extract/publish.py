@@ -46,8 +46,9 @@ def max_logit_diff(merged: list[list[float]], unmerged: list[list[float]]) -> fl
 def build_serve_command(
     base_model: str, adapter_dir: Path | None, merged_dir: Path | None
 ) -> list[str]:
-    """Argv for an OpenAI-compatible inference server (for example `vllm serve`).
+    """Argv for an OpenAI-compatible inference server (`vllm serve`).
 
-    Exactly one of `adapter_dir` (serve base + LoRA adapter) and `merged_dir` (serve merged
-    weights) must be given, otherwise `ValueError`. Only builds the argv; never starts a process."""
+    Exactly one of `adapter_dir` (serve the base with `--enable-lora --lora-modules
+    <name>=<adapter_dir>`) and `merged_dir` (serve the merged weights as the model) must be
+    given, otherwise `ValueError`. Only builds the argv; never starts a process."""
     raise NotImplementedError

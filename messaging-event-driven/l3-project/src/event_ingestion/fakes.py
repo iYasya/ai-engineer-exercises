@@ -138,7 +138,13 @@ class FakeBroker:
             m.visible_at = now + q.spec.visibility_timeout
             taken.append(
                 Message(
-                    m.message_id, m.receipt, m.body, dict(m.attributes), m.receive_count, m.group_id
+                    m.message_id,
+                    m.receipt,
+                    m.body,
+                    dict(m.attributes),
+                    m.receive_count,
+                    m.group_id,
+                    m.sent_at,
                 )
             )
         return taken
@@ -157,10 +163,8 @@ class FakeBroker:
 
     async def queue_stats(self, queue: str) -> QueueStats:
         q = self._queue(queue)
-        now = self.clock.now()
         in_flight = sum(1 for m in q.messages if self._is_in_flight(m))
-        oldest = min((m.sent_at for m in q.messages), default=now)
-        return QueueStats(len(q.messages) - in_flight, in_flight, now - oldest)
+        return QueueStats(len(q.messages) - in_flight, in_flight)
 
     async def redrive(self, dlq: str) -> int:
         source = self._queue(dlq.removesuffix("-dlq"))

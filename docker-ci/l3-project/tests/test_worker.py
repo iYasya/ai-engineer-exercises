@@ -27,5 +27,5 @@ def test_worker_finishes_current_job_on_stop_signal() -> None:
     pytest.skip(TODO)
 
 
-def test_worker_span_is_child_of_the_api_request_span() -> None:
+def test_worker_logs_carry_the_request_id_of_the_upload() -> None:
     pytest.skip(TODO)

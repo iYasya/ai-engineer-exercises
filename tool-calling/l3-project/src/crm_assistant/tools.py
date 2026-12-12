@@ -41,7 +41,7 @@ class ToolSpec:
     args_model: type[BaseModel]
     kind: Literal["read", "write"]  # reads retry freely; writes only with an idempotency key
     timeout: float = 2.0  # seconds per attempt
-    max_retries: int = 2
+    max_retries: int = 2  # 3 attempts = 1 + 2 retries
 
 
 TOOLS: dict[str, ToolSpec] = {

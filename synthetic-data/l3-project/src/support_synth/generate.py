@@ -11,7 +11,7 @@ from support_synth.models import Dimensions, Example
 
 
 def grid_cells(config: GenerationConfig) -> list[Dimensions]:
-    """The full cartesian product persona x intent x complexity, in a deterministic order."""
+    """The full cartesian product category x persona x complexity, in a deterministic order."""
     raise NotImplementedError
 
 

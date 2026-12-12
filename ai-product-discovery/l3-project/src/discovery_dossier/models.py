@@ -1,4 +1,4 @@
-"""Shared data types. Domain: auto-categorising expenses (swap it for your own feature)."""
+"""Shared data types. Domain: routing support tickets by Bitext category (swap in your feature)."""
 
 from __future__ import annotations
 

@@ -16,6 +16,8 @@ def test_best_config_rejects_empty_input() -> None:
 
 
 def test_table_shows_change_against_baseline() -> None:
+    """Check the columns `config, throughput, goodput, p95 TTFT, p95 ITL, $ per 1M output
+    tokens`."""
     pytest.skip(TODO)
 
 

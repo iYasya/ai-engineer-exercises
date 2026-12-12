@@ -9,7 +9,9 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="RAG_", env_file=".env", extra="ignore")
 
     database_url: str = "postgresql://rag:rag@localhost:5432/rag"
-    model: str = "claude-opus-5-5"
+    model: str = "claude-opus-5-5"  # answer role: quality matters, so Opus 5.5
+    # LLM-as-judge runs once per eval question (a bulk role), so it defaults to Haiku 5.5.
+    judge_model: str = "claude-haiku-5-5"
     embedding_dim: int = 384
     chunk_max_tokens: int = 300
     chunk_overlap_tokens: int = 40

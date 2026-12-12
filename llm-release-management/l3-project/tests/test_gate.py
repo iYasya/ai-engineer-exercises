@@ -50,5 +50,5 @@ def test_llm_eval_runner_passes_cases_whose_reply_includes_every_required_string
     pytest.skip(TODO)
 
 
-def test_load_cases_rejects_bad_lines_and_duplicate_ids() -> None:
+def test_load_cases_rejects_bad_lines_duplicate_ids_and_fewer_than_50_cases() -> None:
     pytest.skip(TODO)

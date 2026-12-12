@@ -12,6 +12,7 @@ dependencies = [
 [project.optional-dependencies]
 # Real backends for the integration/live tests; the default install and tests do not need them.
 pg = ["psycopg[binary]>=3.3.10"]
+rerank = ["sentence-transformers>=6.3.0"]
 
 [dependency-groups]
 dev = [
@@ -41,7 +42,7 @@ files = ["src", "tests"]
 plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
-module = ["psycopg", "psycopg.*"]
+module = ["psycopg", "psycopg.*", "sentence_transformers", "sentence_transformers.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
@@ -51,5 +52,5 @@ asyncio_default_fixture_loop_scope = "function"
 addopts = "-m 'not integration and not live'"
 markers = [
     "integration: needs PostgreSQL with pgvector (docker compose up); deselected by default",
-    "live: calls a real LLM or rerank API; deselected by default",
+    "live: calls the Anthropic API or loads the cross-encoder model; deselected by default",
 ]

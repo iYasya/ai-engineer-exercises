@@ -13,6 +13,7 @@ class InMemoryVectorStore:
     """Brute-force cosine search over a list. Use it as the reference store in unit tests."""
 
     def __init__(self, dim: int = EMBEDDING_DIM) -> None:
+        """`dim` defaults to the production 1536; unit tests pass a small one (see `conftest`)."""
         self.dim = dim
         self.chunks: list[Chunk] = []
 

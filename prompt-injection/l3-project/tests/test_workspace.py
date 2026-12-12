@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 
 TODO = "not written yet"
@@ -18,4 +20,12 @@ def test_gullible_model_ignores_datamarked_and_base64_text() -> None:
 
 
 def test_side_effects_lists_sent_emails_and_created_tasks() -> None:
+    pytest.skip(TODO)
+
+
+def test_from_data_dir_loads_emails_documents_and_pages(tmp_path: Path) -> None:
+    pytest.skip(TODO)
+
+
+def test_from_data_dir_names_the_malformed_email_file(tmp_path: Path) -> None:
     pytest.skip(TODO)

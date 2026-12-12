@@ -11,7 +11,7 @@ def test_load_eval_set_rejects_bad_rows_and_duplicate_ids() -> None:
     pytest.skip(TODO)
 
 
-def test_eval_set_has_60_plus_questions_in_all_three_kinds() -> None:
+def test_eval_set_has_60_plus_questions_and_20_plus_per_kind() -> None:
     pytest.skip(TODO)
 
 
@@ -24,6 +24,11 @@ def test_calibration_computes_agreement_and_kappa() -> None:
 
 
 def test_calibration_without_common_ids_raises() -> None:
+    pytest.skip(TODO)
+
+
+def test_calibration_needs_30_labelled_answers() -> None:
+    """29 common ids raise `ValueError`; 30 pass."""
     pytest.skip(TODO)
 
 

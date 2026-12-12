@@ -22,7 +22,8 @@ class SafetyVerdict:
 
 
 class ImageAnalyzer(Protocol):
-    """Looks at an image (face detector, moderation model or a vision LLM)."""
+    """Looks at an image (face detector, moderation model or a vision LLM). A detected face
+    counts as a real person."""
 
     def contains_real_person(self, image: bytes) -> bool: ...
 
@@ -120,8 +121,8 @@ class SafetyChecker:
     def check(self, job_id: str, request: ClipRequest) -> SafetyVerdict:
         """Check the prompt and the image.
 
-        A real person with `request.consent_confirmed` False is blocked with
-        `REAL_PERSON_NO_CONSENT`; with consent confirmed the person alone does not block. All
+        A detected face (`contains_real_person`) with `request.consent_confirmed` False is blocked
+        with `REAL_PERSON_NO_CONSENT`; with consent confirmed the face alone does not block. All
         applicable reasons are collected, not just the first. Every blocked request is written to
         the log (job id, reasons, image hash) and never contains the image bytes or the prompt
         text.

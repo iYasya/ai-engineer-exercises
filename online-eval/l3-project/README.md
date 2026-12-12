@@ -4,20 +4,19 @@ The level 3 project of the `online-eval` skill in the tracker.
 
 ## Project
 
-An online evaluation loop for a deployed LLM feature: (1) every answer is logged in PostgreSQL
-with a trace id, versions and variant, and explicit and implicit feedback are linked to it;
-(2) a daily job samples traces (random and with negative feedback) into a review queue and runs
-the calibrated judge on them, and a dashboard shows the pass rate per version; (3) an A/B test of
-two prompts is run with pre-registered metrics, an SRM check and a written conclusion with
-confidence intervals; (4) reviewed production failures are exported into the offline golden set
-with a new dataset version.
+An online evaluation loop for the eval-design ticket classifier behind a FastAPI endpoint (as in Task 2), on simulated traffic: a script replays Bitext tickets as requests from synthetic users over 14+ days and generates explicit and implicit feedback (thumbs down, regeneration, escalation) more often when the answer does not match the Bitext label: (1) every answer is logged in PostgreSQL with a trace id, versions and variant, and the feedback is linked to it; (2) a daily job samples traces (random, with negative feedback and with a triggered guardrail) into a review queue and runs an LLM judge calibrated on 50+ of your labels, as in llm-as-judge, and a dashboard (a SQL view or a notebook chart) shows the daily pass rate per prompt version; (3) an A/B test of two prompts is run with a pre-registered plan (primary and guardrail metrics, randomisation unit, sample size from a power analysis), an SRM check and a written conclusion with the difference in negative-feedback rate and its 95% confidence interval; (4) reviewed failures are exported into the eval-design offline golden set with a new dataset version. (Paid API, ~$1–3 with a cheap model such as Haiku 5.5 for the classifier and the judge.)
 
-**Stack:** PostgreSQL (`psycopg` 3), `anthropic` async SDK (default model `claude-opus-5-5`),
-pydantic, `scipy` (chi-square), `asyncio`. The feature under evaluation is a support-ticket
-classifier, the same domain as `eval-design`; swap it if you evaluate another feature.
+**Stack:** PostgreSQL (`psycopg` 3), `anthropic` async SDK (`claude-haiku-5-5` for the classifier and the judge, both bulk
+roles; set in `config.py`, override with `CLASSIFIER_MODEL` / `JUDGE_MODEL`), pydantic, `scipy` (chi-square), `asyncio`. The feature under evaluation is the `eval-design` Bitext
+ticket classifier behind a FastAPI endpoint, on simulated traffic; swap it if you evaluate another
+feature.
 
 ## Scaffold
 
+- `src/online_eval/config.py` — classifier and judge model ids (`claude-haiku-5-5`, env overrides),
+  `effort`, `max_tokens`.
+- `src/online_eval/simulate.py` — `simulate_traffic`: Bitext tickets replayed as synthetic users over
+  14+ days, feedback that depends on whether the answer matches the label.
 - `src/online_eval/models.py` — `TraceRecord`, `FeedbackEvent` / `FeedbackKind` (explicit and
   implicit), `Variant`, `ReviewItem`, `JudgeVerdict`, `DailyPassRate`.
 - `src/online_eval/store.py` — the `TraceStore` protocol and a working `InMemoryTraceStore` fake.
@@ -30,7 +29,6 @@ classifier, the same domain as `eval-design`; swap it if you evaluate another fe
 - `src/online_eval/experiment.py` — `assign_variant`, `check_srm`, `required_sample_size`,
   `compare_proportions`.
 - `src/online_eval/golden.py` — `ReviewedFailure`, `next_version`, `export_failures`.
-- `src/online_eval/trajectories.py` — agent trajectory checks on production runs.
 - `tests/conftest.py` — working test infrastructure: `make_trace` factory, `seeded_store`
   (in-memory, 20 traces), scripted `FakeJudge` (failing and broken trace ids).
 - `tests/test_*.py` — a test plan: every test is skipped until you write it.
@@ -44,14 +42,14 @@ Deselected by default (see `addopts`):
 - `live` — calls the real Anthropic API: `ANTHROPIC_API_KEY=... uv run pytest -m live`.
 
 Deliverables outside the scaffold (documents): the pre-registered A/B test plan (primary metric,
-guardrails, randomisation unit, power analysis, duration), the written A/B conclusion with
-confidence intervals, and the dashboard (a notebook or a plain SQL view over the same tables).
+guardrails, randomisation unit, power analysis of about 3,200 users per arm for 8% -> 10%, duration), the written A/B conclusion (difference in negative-feedback rate with its 95% confidence
+interval), and the dashboard (a notebook or a plain SQL view over the same tables).
 
 Done when no test is skipped and all checks below pass.
 
 ```bash
-uv sync
-uv run pytest
-uv run ruff format . && uv run ruff check .
+uv lock --check
+uv run ruff format --check . && uv run ruff check .
 uv run mypy
+uv run pytest
 ```

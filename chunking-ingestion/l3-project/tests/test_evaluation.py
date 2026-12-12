@@ -35,5 +35,9 @@ def test_compare_strategies_renders_table_and_winner() -> None:
     pytest.skip(TODO)
 
 
+def test_compare_strategies_table_has_strategy_size_overlap_chunks_hit_columns() -> None:
+    pytest.skip(TODO)
+
+
 def test_compare_strategies_needs_two_results() -> None:
     pytest.skip(TODO)

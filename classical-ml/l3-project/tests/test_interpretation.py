@@ -27,9 +27,6 @@ def test_id_like_column_has_near_zero_permutation_importance() -> None:
     pytest.skip(TODO)
 
 
-def test_builtin_importance_ranks_the_id_like_column_higher_than_permutation_does() -> None:
-    pytest.skip(TODO)
-
-
-def test_compare_with_builtin_importance_uses_only_shared_features() -> None:
+def test_top_ten_table_lists_ten_features_ranked_by_permutation_importance() -> None:
+    """`report.top(10)` on held-out rows: at most 10 rows, most important first."""
     pytest.skip(TODO)

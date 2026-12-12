@@ -16,6 +16,7 @@ def best_config(reports: Sequence[ConfigReport]) -> ConfigReport:
 
 
 def render_table(reports: Sequence[ConfigReport], baseline: str) -> str:
-    """Markdown table, one row per config, with each metric's change against `baseline` (a config
-    name). Raises KeyError if the baseline is absent."""
+    """Markdown table, one row per config, with the columns `config, throughput, goodput, p95 TTFT,
+    p95 ITL, $ per 1M output tokens` and each metric's change against `baseline` (a config name).
+    Raises KeyError if the baseline is absent."""
     raise NotImplementedError

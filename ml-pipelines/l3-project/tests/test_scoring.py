@@ -1,4 +1,8 @@
-"""Test plan: batch scoring and serving. Replace each `pytest.skip`."""
+"""Test plan: batch scoring and serving. Replace each `pytest.skip`.
+
+Endpoint tests drive `create_app` with `httpx2.AsyncClient(transport=httpx2.ASGITransport(app=app),
+base_url="http://test")` in an `@pytest.mark.anyio` test (the anyio plugin ships with httpx2's
+dependencies). Starlette's `TestClient` needs the `httpx` package, which is not installed here."""
 
 from __future__ import annotations
 

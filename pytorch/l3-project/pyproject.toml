@@ -44,7 +44,8 @@ ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-m 'not gpu'"
+addopts = "-m 'not gpu and not live'"
 markers = [
     "gpu: needs a CUDA GPU (deselected by default)",
+    "live: downloads a dataset over the network (deselected by default)",
 ]

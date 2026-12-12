@@ -1,4 +1,9 @@
-"""Test plan: the HTTP API (FastAPI `TestClient`, `InMemoryJobStore`)."""
+"""Test plan: the HTTP API with `InMemoryJobStore`.
+
+Drive the app with `httpx2.AsyncClient(transport=httpx2.ASGITransport(app=app),
+base_url="http://test")` in `@pytest.mark.anyio` tests (anyio ships with Starlette). FastAPI's
+`TestClient` needs `httpx`, which is not installed.
+"""
 
 from __future__ import annotations
 

@@ -35,6 +35,8 @@ def required_sample_size(
     baseline_rate: float, min_detectable_effect: float, alpha: float = 0.05, power: float = 0.8
 ) -> int:
     """Users needed per group for a two-sided two-proportion test (absolute effect on a rate).
+    Reference value: baseline 0.08 -> 0.10 (effect 0.02), alpha 0.05, power 0.8 gives about 3,200
+    users per group (statsmodels `NormalIndPower` with `proportion_effectsize`).
     Raises `ValueError` for rates outside (0, 1) or a non-positive effect."""
     raise NotImplementedError
 
@@ -57,5 +59,6 @@ def compare_proportions(
     confidence: float = 0.95,
 ) -> ProportionComparison:
     """Difference in rates (treatment - control) with a confidence interval and a two-sided
-    p-value. Raises `ValueError` for an empty group or successes > n."""
+    p-value; the A/B conclusion uses it for the negative-feedback rate.
+    Raises `ValueError` for an empty group or successes > n."""
     raise NotImplementedError

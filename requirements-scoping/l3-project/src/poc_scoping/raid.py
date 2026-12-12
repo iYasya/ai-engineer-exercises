@@ -3,8 +3,16 @@
 from __future__ import annotations
 
 from datetime import date
+from pathlib import Path
 
 from poc_scoping.models import RaidItem, RaidKind, RaidStatus
+
+
+def load_raid_log(path: Path) -> RaidLog:
+    """Load your RAID log (e.g. `data/raid_log.json`, a list of `RaidItem` objects) into a
+    `RaidLog`. `ValueError` on a schema mismatch or duplicate id, `FileNotFoundError` if the file
+    is missing."""
+    raise NotImplementedError
 
 
 class RaidLog:

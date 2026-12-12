@@ -1,11 +1,11 @@
-"""The enterprise source (SharePoint/Confluence-like): protocol, errors and a working fake."""
+"""The enterprise source (Google Drive or Confluence-like): protocol, errors and a working fake."""
 
 from __future__ import annotations
 
 from collections.abc import Awaitable, Callable
 from typing import Protocol
 
-import httpx
+import httpx2
 
 from .models import DeltaPage, Document
 
@@ -33,31 +33,36 @@ class SourceClient(Protocol):
         ...
 
 
-class GraphSourceClient:
-    """Real `SourceClient` for SharePoint through Microsoft Graph (or swap in Confluence).
+class DriveSourceClient:
+    """Real `SourceClient` for Google Drive (Changes API); Confluence Cloud Free is the
+    alternative (no change token there: poll CQL `lastmodified` and keep your own watermark).
 
-    Every call runs with a delegated (OBO) or app token from `token_provider`; the scopes and why
+    Every call runs with a delegated or service token from `token_provider`; the scopes and why
     they are needed go in the security checklist. Used only by `live` tests."""
 
     def __init__(
-        self, http: httpx.AsyncClient, drive_id: str, token_provider: Callable[[], Awaitable[str]]
+        self, http: httpx2.AsyncClient, token_provider: Callable[[], Awaitable[str]]
     ) -> None:
         self.http = http
-        self.drive_id = drive_id
         self.token_provider = token_provider
 
     async def delta(self, page_or_token: str | None) -> DeltaPage:
-        """`/drives/{id}/root/delta`: map items to `Document` (permissions resolved to user and
-        group ids), `@odata.nextLink` to `next_page`, `@odata.deltaLink` to `delta_token`, and
-        deleted items to `deleted_ids`. HTTP 429/503 raises `RateLimitedError(Retry-After)`."""
+        """`None` = full initial sync: take `changes.getStartPageToken` first, then list the files
+        (`files.list`, all pages) and return `next_page` until done, with that start token as
+        `delta_token`. A saved `delta_token` (`startPageToken`) calls `changes.list`: map changed
+        files to `Document` (`permissions.list` resolved to user and group ids), `nextPageToken`
+        to `next_page`, `newStartPageToken` to `delta_token`, and removed or trashed files to
+        `deleted_ids`. HTTP 429 (or 403 `rateLimitExceeded`) raises
+        `RateLimitedError(Retry-After)`."""
         raise NotImplementedError
 
     async def group_members(self, group_id: str) -> tuple[frozenset[str], frozenset[str]]:
-        """`/groups/{id}/members` (all pages): split users and nested groups."""
+        """Members of a group (Cloud Identity Groups API, all pages): split users and nested
+        groups."""
         raise NotImplementedError
 
     async def can_open(self, user_id: str, doc_id: str) -> bool:
-        """Live check of the item's permissions for `user_id` (403/404 means False)."""
+        """Live check of the file's permissions for `user_id` (403/404 means False)."""
         raise NotImplementedError
 
 
@@ -65,7 +70,7 @@ class FakeSource:
     """In-memory source with delta tokens, paging, nested groups and `throttle_next(n)`.
     Working test infrastructure; documents/groups are mutated directly by tests.
     Token `t:<N>` means "state after document revision N"; `put` and `delete` bump the revision,
-    `set_group` does not (a membership change is not a document change, as in Graph)."""
+    `set_group` does not (a membership change is not a document change)."""
 
     def __init__(self, page_size: int = 2) -> None:
         self.page_size = page_size

@@ -40,6 +40,12 @@ def test_ingest_does_not_retry_non_transient_errors() -> None:
 
 
 def test_ingest_takes_date_range_parameter() -> None:
+    """The range filters on `ingested_at` (half-open: start <= date < end)."""
+    pytest.skip(TODO)
+
+
+@pytest.mark.integration
+def test_postgres_data_source_fetches_rows_by_ingested_at_range() -> None:
     pytest.skip(TODO)
 
 

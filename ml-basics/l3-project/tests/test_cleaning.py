@@ -32,6 +32,11 @@ def test_clean_reviews_handles_duplicates_with_conflicting_labels_as_documented(
     pytest.skip(TODO)
 
 
+def test_format_cleaning_report_prints_rows_removed_per_reason() -> None:
+    """The text names empty, too short and duplicates with the same counts as the report."""
+    pytest.skip(TODO)
+
+
 def test_clean_reviews_report_counts_add_up_to_rows_in_minus_rows_out() -> None:
     pytest.skip(TODO)
 

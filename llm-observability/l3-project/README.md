@@ -4,12 +4,7 @@ The level 3 project of the `llm-observability` skill in the tracker.
 
 ## Project
 
-An observability stack for an LLM service: (1) docker compose with the app, an OTel Collector, a trace
-backend (Jaeger, Tempo or Langfuse), Prometheus and Grafana starts with one command; (2) every LLM call
-is a span following the GenAI semantic conventions, linked to the HTTP request and background jobs in
-one trace; (3) a Grafana dashboard with p50/p95 latency, TTFT, tokens and cost per feature and model,
-and error rate per provider; (4) tail sampling keeps every error and slow trace, prompt content is
-masked, and an alert fires when the error rate or the hourly cost crosses a threshold.
+An observability stack for the FastAPI LLM service from Tasks 1–3 with `/chat`, `/chat/stream` and background jobs through `/jobs`: (1) docker compose with the app, an OTel Collector, a trace backend (Jaeger, Tempo or Langfuse), Prometheus and Grafana starts with one command; (2) every LLM call is a span following the GenAI semantic conventions, linked to the HTTP request and the background job in one trace; (3) a Grafana dashboard with p50/p95 latency, TTFT, input and output tokens and cost per feature and model, and error rate per provider, with no `user_id` label; (4) tail sampling keeps every error trace and every trace longer than 10 s plus 5% of the rest, emails and phone numbers in prompt content are masked before they reach the backend, and Prometheus alerts fire when the error rate exceeds 5% over 5 minutes or the hourly cost exceeds a set limit (for example, $1). (Paid API, < $0.1.)
 
 **Stack:** OpenTelemetry Python SDK, FastAPI, OTel Collector (contrib), Jaeger, Prometheus, Grafana,
 docker compose, pydantic. LLM calls go through `anthropic` (default model `claude-opus-5-5`) behind an
@@ -38,8 +33,11 @@ docker compose, pydantic. LLM calls go through `anthropic` (default model `claud
 
 Stubs raise `NotImplementedError`; their contract is in the docstrings. Change the types if your design needs it.
 
-Not scaffolded: the alert thresholds, the dashboard queries, and a short note on why `user_id` is a
-span attribute and not a metric label are yours to decide and write.
+Not scaffolded: the thresholds are fixed by the project (error rate above 5% over 5 minutes, traces
+longer than 10 s, 5% of the rest); only the hourly cost limit is yours to choose (the project suggests
+$1). The dashboard queries, and a short note on why `user_id` is a span attribute and not a metric
+label, are yours to write. `check_collector_config` checks the 10 s latency policy and the 5%
+probabilistic policy; the alert test checks the 0.05 error ratio.
 
 Tests marked `integration` need Docker (`docker compose up`) and are deselected by default
 (`addopts = -m 'not integration'`); run them with `uv run pytest -m integration`. Nothing in the
@@ -49,8 +47,9 @@ Done when no test is skipped and all checks below pass.
 
 ```bash
 uv sync
+uv lock --check
 uv run pytest
-uv run ruff format . && uv run ruff check .
+uv run ruff format --check . && uv run ruff check .
 uv run mypy
 docker compose -f infra/docker-compose.yml up -d   # the one-command start, by hand
 ```

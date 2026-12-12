@@ -5,7 +5,7 @@ description = "HTTP service that extracts document data with Structured Outputs 
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "anthropic>=2.18",
+    "anthropic>=2.20.0",
     "fastapi>=0.166",
     "pydantic>=2.14.4",
     "uvicorn>=0.56",

@@ -1,4 +1,9 @@
-"""Test plan: replace each `pytest.skip` with a real test."""
+"""Test plan: replace each `pytest.skip` with a real test.
+
+The energy-VAD tests use the synthetic tone-burst `speech_clip` fixture on purpose: tone bursts over
+noise have exact ground truth and need no data download. Silero is a speech model and may not mark
+pure tones as speech, so the Silero test uses real speech (LibriSpeech phrases) instead.
+"""
 
 from __future__ import annotations
 
@@ -36,6 +41,10 @@ def test_count_false_triggers() -> None:
 
 
 @pytest.mark.heavy
-def test_silero_vad_beats_energy_threshold_on_noisy_clip() -> None:
-    """Needs the `silero` extra; compare `count_false_triggers` for both detectors."""
+def test_silero_vad_finds_phrases_in_librispeech_mix() -> None:
+    """Needs the `silero` extra and LibriSpeech `test-clean` (manual download).
+
+    Build the task 5 recording: 5 phrases with known boundaries, 2 s pauses, white noise at 10 dB
+    SNR. Every phrase must overlap at least one Silero segment.
+    """
     pytest.skip(TODO)

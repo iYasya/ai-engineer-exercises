@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
@@ -27,6 +28,8 @@ class LabelledQuery:
 
     query: str
     relevant_ids: frozenset[str]
+    kind: Literal["paraphrase", "exact_name"] = "paraphrase"
+    """The report query set is half paraphrases, half exact names such as `Depends`."""
 
 
 @dataclass(frozen=True)

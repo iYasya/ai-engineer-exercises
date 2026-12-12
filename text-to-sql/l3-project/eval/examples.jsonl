@@ -1,3 +1,3 @@
-{"id": "q001", "question": "How many customers do we have?", "reference_sql": "SELECT count(*) FROM customers", "difficulty": "single_table"}
-{"id": "q002", "question": "Total revenue per product category", "reference_sql": "SELECT p.category, sum(oi.quantity * oi.unit_price) FROM order_items oi JOIN products p ON p.id = oi.product_id GROUP BY p.category", "difficulty": "aggregation"}
+{"id": "q001", "question": "How many customers do we have?", "reference_sql": "SELECT count(*) FROM customer", "difficulty": "single_table"}
+{"id": "q002", "question": "Total payment amount per film category", "reference_sql": "SELECT c.name, sum(p.amount) FROM payment p JOIN rental r ON r.rental_id = p.rental_id JOIN inventory i ON i.inventory_id = r.inventory_id JOIN film_category fc ON fc.film_id = i.film_id JOIN category c ON c.category_id = fc.category_id GROUP BY c.name", "difficulty": "aggregation"}
 {"id": "q003", "question": "Show me the best customers", "reference_sql": "", "difficulty": "aggregation", "ambiguous": true}

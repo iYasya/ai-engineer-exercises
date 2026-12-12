@@ -1,4 +1,7 @@
-"""Test plan: the 4 failure modes end to end (criterion 4)."""
+"""Test plan: the 4 failure modes, backend side (criterion 4).
+
+The Playwright e2e test of each mode is outside the scaffold (see the README).
+"""
 
 from __future__ import annotations
 

@@ -7,6 +7,8 @@ from dataclasses import dataclass
 
 from anthropic import AsyncAnthropicBedrockMantle
 
+from .config import BEDROCK_MODEL_ID
+
 Resolver = Callable[[str], list[str]]
 """hostname -> IP addresses. Inject a fake in tests; the real one wraps DNS."""
 
@@ -21,7 +23,7 @@ class PrivateEndpointConfig:
 
     endpoint_url: str
     region: str
-    model_id: str = "anthropic.claude-opus-5-5"
+    model_id: str = BEDROCK_MODEL_ID
     """Bedrock model ids carry the `anthropic.` prefix."""
     uses_managed_identity: bool = True
 

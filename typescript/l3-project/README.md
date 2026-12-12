@@ -4,12 +4,7 @@ The level 3 project of the `typescript` skill in the tracker.
 
 ## Project
 
-A typed TypeScript client for your own LLM backend (for example, the Enterprise Knowledge Assistant
-API): (1) types are generated from the FastAPI OpenAPI schema, and responses are also validated with
-Zod at runtime; (2) streaming answers over SSE are exposed as an async iterator with cancellation
-through an `AbortSignal`; (3) timeouts and retry with backoff, with errors modelled as a
-discriminated union; (4) a package with a strict `tsconfig`, ESLint and Vitest in CI, and CI fails
-when the generated types drift from the backend schema.
+A typed TypeScript client for an LLM Q&A backend with `POST /v1/ask` (a JSON answer with citations) and `POST /v1/ask/stream` (SSE events `text-delta`, `citation`, `error`, `finish`), described by the FastAPI OpenAPI schema `openapi/openapi.json` (the Task 5 FastAPI app extended with these two endpoints, or the sample schema in the scaffold): (1) types are generated from the schema with `openapi-typescript`, and responses are also validated with Zod at runtime; (2) streaming answers over SSE are exposed as an async iterator with cancellation through an `AbortSignal`; (3) a per-request timeout and retry with exponential backoff on 429 and 5xx that honours `Retry-After`, with errors modelled as a discriminated union; (4) a package with a strict `tsconfig`, ESLint and Vitest in CI, and CI fails when the generated types drift from the schema.
 
 **Stack:** TypeScript 5 (strict, `noUncheckedIndexedAccess`), Zod 4, `openapi-typescript`, Vitest, ESLint.
 npm is used because pnpm is not installed here; the scripts work the same under pnpm.
@@ -17,7 +12,8 @@ npm is used because pnpm is not installed here; the scripts work the same under 
 ## Scaffold
 
 - `openapi/openapi.json` — a small sample of the backend schema (`/v1/ask`, `/v1/ask/stream`). Replace it
-  with the real export of your FastAPI app (`app.openapi()`).
+  with the real export of your FastAPI app (`app.openapi()`); a real backend is the Task 5 FastAPI app
+  with these two endpoints added.
 - `src/generated/schema.d.ts` — output of `npm run gen:types` (already generated, committed).
 - `src/errors.ts` — `ClientError` discriminated union, `Result`, `ClientException`, `describeError`,
   `isRetryable`.

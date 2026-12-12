@@ -23,6 +23,6 @@ def perfect_model(examples: list[LabelledExample]) -> ScriptedCategoriser:
 def flawed_model(examples: list[LabelledExample]) -> ScriptedCategoriser:
     """Wrong on id 2, abstains on id 5, otherwise right."""
     answers: dict[str, str | None] = {e.id: e.expected for e in examples}
-    answers["2"] = "transport"
+    answers["2"] = "ORDER"
     answers["5"] = None
     return ScriptedCategoriser("flawed", answers)

@@ -1,4 +1,5 @@
-"""Test plan, criterion (3): retries and failure isolation. No orchestrator needed."""
+"""Test plan, criterion (3): retries, failure isolation and the sensor wiring. No orchestrator
+needed except for the last test."""
 
 from __future__ import annotations
 
@@ -25,7 +26,7 @@ def test_backoff_grows_exponentially_using_injected_sleep() -> None:
 
 
 def test_failing_source_does_not_block_other_sources() -> None:
-    """Tickets fail permanently; articles and files are loaded and processed downstream."""
+    """`issues` fails permanently; `documents` and `docs_files` still load and go downstream."""
     pytest.skip(TODO)
 
 

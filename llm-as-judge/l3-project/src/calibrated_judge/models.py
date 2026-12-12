@@ -21,8 +21,11 @@ class LabeledExample(BaseModel):
     """One output with its human verdict. The criterion is defined by the labelling guideline."""
 
     id: str
-    input: str  # what the system was asked (e.g. the customer message)
-    output: str  # what is being judged (e.g. the support reply)
+    input: str  # what the system was asked (e.g. the FastAPI docs question)
+    output: str  # what is being judged (e.g. the answer generated from the source pages)
+    # The evidence the criterion is judged against: for faithfulness, the text of the question's
+    # source pages. Empty only for a criterion that needs no evidence.
+    context: str = ""
     human_pass: bool
     human_note: str = ""  # the labeller's one-line reason; useful as few-shot critique
     split: Split | None = None  # filled by `split_labels`

@@ -1,4 +1,7 @@
-"""AI-flavoured problems: cosine top-k, tokenizer, LRU cache, rate limiter, streaming chunker."""
+"""AI-flavoured problems: cosine top-k, longest-match tokenizer, LRU cache, rate limiter, chunker.
+
+Cosine top-k, the LRU cache, the rate limiter and the chunker are the ones you already built in
+L2 Tasks 5-8: reuse that code here. The longest-match tokenizer is new."""
 
 from __future__ import annotations
 

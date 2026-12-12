@@ -4,16 +4,13 @@ The level 3 project of the `pytorch` skill in the tracker.
 
 ## Project
 
-A classifier (tabular or text) in PyTorch with reproducible training: (1) the training script runs
-from a config on CPU and GPU without code changes; (2) a checkpoint is saved every epoch, and a
-resumed run gives the same metrics within tolerance; (3) test-set metrics are compared with a
-scikit-learn baseline in the README; (4) the inference function loads weights with
-`weights_only=True` and is covered by a test on a fixed input.
+A tabular classifier in PyTorch with reproducible training on adult (`fetch_openml("adult", version=2)`; the target `class` as 0/1, categorical columns one-hot encoded when saving the CSV): (1) the training script runs from a TOML config on CPU and on a CUDA GPU (free Colab T4) without code changes and prints the chosen device; (2) a checkpoint (model and optimizer `state_dict`, epoch, seed) is saved every epoch, and a run interrupted after epoch 2 and resumed gives the same per-epoch validation loss as an uninterrupted run within 1e-6 on CPU; (3) a README table with columns model | accuracy | macro F1 on the same test rows compares the MLP with a scikit-learn `LogisticRegression` baseline; (4) the inference function loads weights with `torch.load(..., weights_only=True)`, applies the stored standardisation and is covered by a test on a fixed input with a known answer.
 
 **Stack:** PyTorch (a normal dependency; CPU/MPS wheels on macOS), scikit-learn for the baseline,
-pandas and NumPy for the CSV. No LLM and no network. This scaffold takes the tabular option; the
-dataset is yours (any numeric CSV with an integer class column; `config.example.toml` shows the
-settings).
+pandas and NumPy for the CSV. No LLM. The dataset is adult (tabular, from OpenML);
+`prepare_adult` turns it into a numeric CSV with a 0/1 `class` column, which is what `load_splits`
+reads (`config.example.toml` shows the settings). Downloading adult is the only network step and
+it never runs in the default tests.
 
 ## Scaffold
 
@@ -21,6 +18,8 @@ settings).
 - `src/tabular_classifier/models.py` — `EpochMetrics`, `TrainingResult`, `ClassificationMetrics`,
   `BaselineComparison`.
 - `src/tabular_classifier/device.py` — `resolve_device`, `seed_everything`.
+- `src/tabular_classifier/prepare.py` — `prepare_adult`: fetch adult, map the target to 0/1, one-hot
+  encode, write the numeric CSV.
 - `src/tabular_classifier/data.py` — `TabularDataset`, `Splits`, `load_splits`, `make_loader`.
 - `src/tabular_classifier/network.py` — `MLP`.
 - `src/tabular_classifier/checkpoint.py` — `Checkpoint`, `save_checkpoint`, `load_checkpoint`.
@@ -35,11 +34,12 @@ settings).
 
 Stubs raise `NotImplementedError`; their contract is in the docstrings. Change the types if your design needs it.
 
-Tests marked `gpu` need a CUDA device and are deselected by default (`uv run pytest -m gpu` on a GPU
-machine). Everything else runs on the CPU in seconds.
+Tests marked `gpu` need a CUDA device (the free Colab T4) and are deselected by default
+(`uv run pytest -m gpu` on a GPU machine). Tests marked `live` download adult and are deselected by
+default (`uv run pytest -m live`). Everything else runs on the CPU in seconds.
 
-Outside the scaffold (deliverables you write): the table of test-set metrics for your model and the
-scikit-learn baseline in this README (`BaselineComparison.to_markdown` produces it).
+Outside the scaffold (deliverables you write): the table (model | accuracy | macro F1, same test rows) for your MLP and the
+scikit-learn `LogisticRegression` baseline in this README (`BaselineComparison.to_markdown` produces it).
 
 Done when no test is skipped and all checks below pass.
 

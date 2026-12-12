@@ -55,7 +55,7 @@ class ApiTtsProvider:
     def synthesize(self, text: str, settings: VoiceSettings) -> AsyncIterator[bytes]:
         """Send the text, `model`, `settings.voice`/`speed` and the output format (raw PCM at
         `settings.sample_rate` or Opus) and stream the response body in chunks; a provider
-        that cannot produce the requested rate or format is a `ProviderError`. Map every httpx
+        that cannot produce the requested rate or format is a `ProviderError`. Map every httpx2
         error and non-2xx status to `ProviderError`, so the caller never sees transport
         exceptions."""
         raise NotImplementedError

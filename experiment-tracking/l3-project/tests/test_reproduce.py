@@ -8,7 +8,7 @@ TODO = "write this test"
 
 
 def test_reproduce_matches_logged_metrics_within_tolerance() -> None:
-    """"""
+    """Assert `report.tolerance == 0.001` (the default) and every deviation <= 0.001."""
     pytest.skip(TODO)
 
 

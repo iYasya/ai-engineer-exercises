@@ -41,5 +41,11 @@ def test_trained_model_beats_baseline_on_macro_f1_on_the_tiny_dataset() -> None:
     pytest.skip(TODO)
 
 
+def test_format_comparison_table_has_the_documented_columns_and_one_row_per_model() -> None:
+    """Header `model | accuracy | precision_negative | recall_negative | macro_f1`, rows for the
+    tuned pipeline and the baseline, values equal to the EvaluationReport numbers."""
+    pytest.skip(TODO)
+
+
 def test_format_report_contains_every_label_and_the_confusion_matrix() -> None:
     pytest.skip(TODO)

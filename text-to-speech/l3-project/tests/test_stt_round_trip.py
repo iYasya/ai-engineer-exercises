@@ -31,5 +31,7 @@ async def test_domain_term_without_dictionary_entry_fails_the_round_trip() -> No
 
 @pytest.mark.live
 async def test_round_trip_with_real_tts_and_stt_providers() -> None:
-    """`ApiTtsProvider` (PCM16) into `HttpSttClient`; the WER stays under your threshold."""
+    """`ApiTtsProvider` (PCM16) into the STT client named in `HttpSttClient`'s docstring: the 20
+    replies of `tests/data/replies.jsonl` give WER <= 0.1, and every dictionary term of a reply
+    appears in its transcript."""
     pytest.skip(TODO)

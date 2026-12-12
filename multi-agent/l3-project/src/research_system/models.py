@@ -13,6 +13,7 @@ AgentName = Literal["supervisor", "researcher", "analyst", "writer"]
 class Usage(BaseModel):
     input_tokens: int = 0
     output_tokens: int = 0
+    web_searches: int = 0  # `usage.server_tool_use.web_search_requests`, billed per search
 
     @property
     def total(self) -> int:

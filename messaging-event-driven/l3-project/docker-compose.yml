@@ -2,11 +2,14 @@
 # Start with `docker compose up -d`; run the tests with `uv run pytest -m integration`.
 services:
   localstack:
-    image: localstack/localstack:latest  # TODO: pin a version
+    # Pinned tag; since 2026.03 LocalStack refuses to start without an auth token (free Hobby plan
+    # for non-commercial use). The token comes from `.env` (see `.env.example`).
+    image: localstack/localstack:2026.11.3
     ports:
       - "4566:4566"
     environment:
       SERVICES: sns,sqs
+      LOCALSTACK_AUTH_TOKEN: ${LOCALSTACK_AUTH_TOKEN:?set it in .env (see .env.example)}
       # TODO: AWS_DEFAULT_REGION, SQS_ENDPOINT_STRATEGY if queue URLs look wrong
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:4566/_localstack/health"]
@@ -27,6 +30,24 @@ services:
       test: ["CMD-SHELL", "pg_isready -U ingestion"]
       interval: 5s
       retries: 10
+
+  ollama:
+    # Local embeddings (`nomic-embed-text`). TODO: pin the tag, named volume for models.
+    image: ollama/ollama
+    ports:
+      - "11434:11434"
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      retries: 10
+
+  ollama-pull:
+    # Init step: pulls the model once and exits. TODO: run `ollama pull nomic-embed-text` against
+    # the `ollama` service (OLLAMA_HOST=ollama:11434).
+    image: ollama/ollama
+    depends_on:
+      ollama:
+        condition: service_healthy
 
   # TODO: api, relay and one service per consumer (parse, embed, summarize), all built from this
   # project, once the entry points exist.

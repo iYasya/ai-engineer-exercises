@@ -27,7 +27,7 @@ def test_position_independent_judge_has_flip_rate_zero() -> None:
     pytest.skip(TODO)
 
 
-def test_pad_with_filler_keeps_original_and_reaches_the_target_length() -> None:
+def test_pad_with_filler_keeps_original_and_reaches_plus_50_percent_length() -> None:
     pytest.skip(TODO)
 
 

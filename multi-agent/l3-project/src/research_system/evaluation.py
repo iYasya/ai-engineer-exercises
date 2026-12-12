@@ -5,11 +5,12 @@ from __future__ import annotations
 import time
 from collections.abc import Awaitable, Callable, Mapping
 from dataclasses import dataclass
+from pathlib import Path
 
 from anthropic import AsyncAnthropic
 
-from research_system.agents import DEFAULT_MODEL
 from research_system.budget import Pricing
+from research_system.config import AGENT_MODEL
 from research_system.models import Report, Usage
 from research_system.supervisor import Supervisor
 from research_system.tools import SearchTool
@@ -19,7 +20,15 @@ from research_system.tools import SearchTool
 class Question:
     id: str
     text: str
-    reference_facts: list[str]  # facts a good answer must contain, for scoring
+    reference_facts: list[str]  # the Task 5 checklist points a good answer must cover
+
+
+def load_questions(path: Path) -> list[Question]:
+    """Load the Task 5 questions file: a JSON list of `{"id": str, "text": str, "checklist":
+    [str, ...]}` objects (each `checklist` becomes `reference_facts`), in file order. Raises
+    `FileNotFoundError` for a missing file and `ValueError` for a wrong shape or an empty
+    checklist."""
+    raise NotImplementedError
 
 
 @dataclass(frozen=True, slots=True)
@@ -63,7 +72,7 @@ class SingleAgentBaseline:
         client: AsyncAnthropic,
         tools: Mapping[str, SearchTool],
         pricing: Pricing,
-        model: str = DEFAULT_MODEL,
+        model: str = AGENT_MODEL,
         clock: Callable[[], float] = time.perf_counter,
     ) -> None:
         self.client = client
@@ -80,9 +89,10 @@ class SingleAgentBaseline:
 
 
 def quality_score(report: Report, question: Question) -> float:
-    """Share of `reference_facts` found in the report (case-insensitive) that also have a
-    source reference. Empty `reference_facts` -> `ValueError`. Swap in an LLM judge later if
-    you want, but keep this deterministic version for tests."""
+    """Quality as in Task 5: the share of checklist points (`reference_facts`) covered by the
+    report (found case-insensitively) that also have a source reference. Empty `reference_facts`
+    -> `ValueError`. Swap in an LLM judge later if you want, but keep this deterministic version
+    for tests."""
     raise NotImplementedError
 
 

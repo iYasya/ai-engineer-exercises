@@ -43,5 +43,9 @@ def test_regression_beyond_threshold_raises() -> None:
     pytest.skip(TODO)
 
 
+def test_regression_default_threshold_is_0_02() -> None:
+    pytest.skip(TODO)
+
+
 def test_ci_gate_main_returns_1_on_regression() -> None:
     pytest.skip(TODO)

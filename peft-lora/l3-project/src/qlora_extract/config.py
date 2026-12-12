@@ -7,6 +7,11 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+# Model ids live here, not inside calls. The API model is the main comparison system, where
+# quality matters, so it stays on Opus 5.5 (no bulk Haiku role in this project). Override per run
+# with the `QLORA_API_MODEL` environment variable if you read it in `main`.
+API_MODEL = "claude-opus-5-5"
+
 
 class LoraSettings(BaseModel):
     """The `LoraConfig` knobs the project varies."""
@@ -33,12 +38,14 @@ class TrainConfig(BaseModel):
     """Everything `train` needs. Nothing is read from the environment except tracker credentials.
 
     There are deliberately no defaults for hyperparameters: the values you pick and justify
-    (and the sweep results behind them) belong in your config file, not in this code.
+    belong in your config file, not in this code.
     """
 
     model_config = ConfigDict(extra="forbid")
 
-    base_model: str  # Hugging Face id of a 7-8B causal LM, resolved only by `train`
+    base_model: (
+        str  # Hub id of a 7-8B causal LM (`Qwen/Qwen2.5-7B-Instruct`), resolved only by `train`
+    )
     base_model_revision: str  # commit hash (or tag) of `base_model`, passed as `revision=`
     train_file: Path  # JSONL of `Example`, from the "Fine-tuning data" skill
     val_file: Path

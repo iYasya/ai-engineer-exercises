@@ -18,8 +18,10 @@ class AnthropicProvider:
 
     async def complete(self, request: ChatRequest, model: str, timeouts: Timeouts) -> ChatResponse:
         """`messages.create` with `max_retries=0` on the client (the gateway retries) and the
-        timeouts mapped; `RateLimitError` → `RateLimited(retry_after)`, `InternalServerError`
-        and `APIConnectionError` → `ProviderUnavailable`, `APITimeoutError` → `ProviderTimeout`,
+        timeouts mapped; `request.effort`, when set, goes into `output_config={"effort": ...}`
+        and no `temperature` is sent (Claude 5.5 models reject it).
+        `RateLimitError` → `RateLimited(retry_after)`, `InternalServerError` and
+        `APIConnectionError` → `ProviderUnavailable`, `APITimeoutError` → `ProviderTimeout`,
         other `APIStatusError` → `InvalidRequest`.
 
         Mind the class hierarchy: catch `APITimeoutError` before its base `APIConnectionError`,

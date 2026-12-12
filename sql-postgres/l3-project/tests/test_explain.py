@@ -1,8 +1,9 @@
 """Test plan: key queries use their indexes according to `EXPLAIN`.
 
-Seed enough rows (thousands) and run `ANALYZE documents`; for tiny tables the planner rightly
-prefers a sequential scan. Run `EXPLAIN (FORMAT JSON)` on the statement from `queries.py` and walk
-the plan for node types. `SET enable_seqscan = off` is a last resort, not a proof.
+Seed enough rows (thousands here; `scripts/seed.py` seeds the 1,000,000 of the README table) and
+run `ANALYZE documents`; for tiny tables the planner rightly prefers a sequential scan. Run
+`EXPLAIN (FORMAT JSON)` on the statement from `queries.py` and walk the plan for node types.
+`SET enable_seqscan = off` is a last resort, not a proof.
 """
 
 from __future__ import annotations

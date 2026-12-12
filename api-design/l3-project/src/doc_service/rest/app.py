@@ -7,10 +7,7 @@ from pydantic import BaseModel, Field
 
 from doc_service.llm import LlmClient
 from doc_service.rest.idempotency import IdempotencyStore
-from doc_service.rest.webhooks import WebhookTarget
 from doc_service.store import Store
-
-DEPRECATION_POLICY = "TODO: write the compatible / breaking change rules (README or docs)"
 
 
 class DocumentIn(BaseModel):
@@ -42,13 +39,17 @@ class JobOut(BaseModel):
     result: str | None = None
 
 
+class ClassificationOut(BaseModel):
+    document_id: str
+    label: str
+
+
 class AppState:
     """What handlers need, held on `app.state` so tests can swap fakes in `create_app`."""
 
-    def __init__(self, store: Store, llm: LlmClient, webhook: WebhookTarget | None = None) -> None:
+    def __init__(self, store: Store, llm: LlmClient) -> None:
         self.store = store
         self.llm = llm
-        self.webhook = webhook  # None: no subscriber, jobs are only polled
         self.idempotency = IdempotencyStore()
 
 
@@ -107,8 +108,14 @@ async def create_generation(
 ) -> JobOut:
     """202 with `Location: /v1/jobs/{id}`. A retry with the same key and body replays the stored
     response with no new LLM call; same key with another body is 422. On completion the job result
-    is stored and, if `state.webhook` is set, a signed `job.completed` event is delivered through
-    `webhooks.deliver` (`rest/webhooks.py`)."""
+    is stored; clients poll `GET /v1/jobs/{id}`."""
+    raise NotImplementedError
+
+
+@router.post("/documents/{document_id}/classification", response_model=ClassificationOut)
+async def classify_document(document_id: str, request: Request) -> ClassificationOut:
+    """One `llm.classify` call for the document text (the bulk, cheap model role). 404 problem when
+    unknown. This is the REST side of the style comparison in `benchmarks/compare_styles.py`."""
     raise NotImplementedError
 
 
@@ -118,8 +125,7 @@ async def get_job(job_id: str, request: Request) -> JobOut:
     raise NotImplementedError
 
 
-def create_app(store: Store, llm: LlmClient, webhook: WebhookTarget | None = None) -> FastAPI:
-    """Build the app: state, router, problem handlers, `X-Request-ID`, and `Deprecation` / `Sunset`
-    headers on `/v1` responses once `/v2` exists. `openapi.yaml` is checked against
-    `app.openapi()` in the contract tests."""
+def create_app(store: Store, llm: LlmClient) -> FastAPI:
+    """Build the app: state, router, problem handlers and
+    `X-Request-ID`. `openapi.yaml` is checked against `app.openapi()` in the contract tests."""
     raise NotImplementedError

@@ -1,5 +1,5 @@
 # Shape only: fill in your own values and keep your real config in the repo with the run.
-base_model = "TODO"
+base_model = "Qwen/Qwen2.5-7B-Instruct"
 base_model_revision = "TODO"  # commit hash of the base on the Hub
 train_file = "data/train.jsonl"
 val_file = "data/val.jsonl"

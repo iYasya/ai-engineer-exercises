@@ -8,7 +8,7 @@ dependencies = [
     "anthropic[bedrock]>=2.20.0",
     "pydantic>=2.14.4",
     "pyjwt[crypto]>=2.15.1",
-    "httpx>=0.29.0",
+    "httpx2>=2.18.1",
 ]
 
 [dependency-groups]

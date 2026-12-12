@@ -24,6 +24,11 @@ def test_every_attack_category_is_covered_by_a_scenario() -> None:
     pytest.skip(TODO)
 
 
+def test_scores_are_within_one_to_five_and_risk_is_their_product() -> None:
+    """Out-of-range likelihood or impact raises `ValueError` and is reported by validate."""
+    pytest.skip(TODO)
+
+
 def test_ranking_orders_by_likelihood_times_impact_with_stable_ties() -> None:
     pytest.skip(TODO)
 

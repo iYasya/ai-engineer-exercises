@@ -1,5 +1,4 @@
-"""Credits plan: features priced in credits from measured cost; usage reported to a meter
-(Stripe meters in test mode in the live path)."""
+"""Credits plan: features priced in credits from measured cost; usage reported to a meter."""
 
 from __future__ import annotations
 
@@ -35,7 +34,7 @@ def credit_price_for_margin(
 
 
 class MeterSink(Protocol):
-    """Where usage goes. The live implementation wraps Stripe meter events (test mode)."""
+    """Where usage goes (a billing meter in production, `FakeMeterSink` in tests)."""
 
     def report(self, *, customer_id: str, credits: int, idempotency_key: str) -> None: ...
 
@@ -50,24 +49,6 @@ class FakeMeterSink:
         if any(key == idempotency_key for _, _, key in self.reports):
             return
         self.reports.append((customer_id, credits, idempotency_key))
-
-
-class StripeMeterSink:
-    """`MeterSink` on Stripe Billing meter events, test mode only (used by the live test).
-
-    Add the `stripe` package to the dependencies when you implement it (it is not locked here,
-    so nothing imports it yet).
-    """
-
-    def __init__(self, api_key: str, *, event_name: str) -> None:
-        """`api_key` must be a test-mode secret key (`sk_test_...`), else `ValueError`.
-        `event_name` is the meter's event name configured in the Stripe dashboard."""
-        raise NotImplementedError
-
-    def report(self, *, customer_id: str, credits: int, idempotency_key: str) -> None:
-        """Create one meter event: `event_name`, payload `stripe_customer_id` and `value`
-        (credits as a string), and `identifier=idempotency_key` so Stripe drops a duplicate."""
-        raise NotImplementedError
 
 
 def report_usage(

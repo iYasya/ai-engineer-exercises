@@ -40,7 +40,7 @@ known-third-party = ["alembic"]
 
 [tool.mypy]
 strict = true
-files = ["src", "tests", "alembic"]
+files = ["src", "tests", "alembic", "scripts"]
 
 [[tool.mypy.overrides]]
 module = ["testcontainers.*"]

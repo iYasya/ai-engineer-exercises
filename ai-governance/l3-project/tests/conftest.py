@@ -26,16 +26,16 @@ from governance_pack.models import (
 
 SOLUTIONS = [
     Solution(id="hr", name="HR screening assistant", riskiest=True),
-    Solution(id="bot", name="Customer chatbot"),
-    Solution(id="code", name="Internal coding assistant"),
+    Solution(id="bot", name="Customer chatbot (PII-safe ticket gateway)"),
+    Solution(id="code", name="Document Extractor"),
 ]
 SECTIONS = ["acceptable-use", "approval", "incidents", "licences-and-labelling"]
 
 
 def make_inventory() -> list[InventoryEntry]:
-    """Eight entries; the first three classify the three solutions (hr, bot, code)."""
+    """Eleven entries; the first three classify the three solutions (hr, bot, code)."""
     entries: list[InventoryEntry] = []
-    for i in range(8):
+    for i in range(11):
         high = i == 0
         solution_id = SOLUTIONS[i].id if i < len(SOLUTIONS) else None
         entries.append(
@@ -117,7 +117,14 @@ def make_pack() -> GovernancePack:
             for n in range(2)
         ],
         iso_gaps=[
-            IsoGap(clause="6.1", requirement="risk assessment", status="gap", gap="no process")
+            IsoGap(
+                clause=f"{clause}.1",
+                requirement="test requirement",
+                status="gap",
+                gap="no process",
+                action="write it",
+            )
+            for clause in range(4, 11)
         ],
         policy_sections=list(SECTIONS),
     )

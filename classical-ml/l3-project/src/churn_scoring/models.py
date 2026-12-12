@@ -60,6 +60,14 @@ class CvResult:
 
 
 @dataclass(frozen=True)
+class ValidationRow:
+    """One row of the README table scheme | ROC AUC."""
+
+    scheme: str  # "KFold", "GroupKFold" or "held-out periods 10-12"
+    roc_auc: float
+
+
+@dataclass(frozen=True)
 class MetricInterval:
     """A point estimate with a percentile bootstrap interval."""
 

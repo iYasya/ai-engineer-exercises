@@ -6,10 +6,9 @@ from collections.abc import Sequence
 from datetime import date
 from typing import Protocol
 
+from online_eval.config import judge_model
 from online_eval.models import DailyPassRate, JudgeVerdict, TraceRecord
 from online_eval.store import TraceStore
-
-DEFAULT_MODEL = "claude-opus-5-5"
 
 
 class Judge(Protocol):
@@ -21,13 +20,15 @@ class Judge(Protocol):
 
 
 class AnthropicJudge:
-    """Judge backed by `anthropic.AsyncAnthropic` and the rubric you calibrated offline.
+    """Judge backed by `anthropic.AsyncAnthropic` and a rubric calibrated on 50+ of your own
+    labels, as in llm-as-judge. The model comes from `config.judge_model()` (`claude-haiku-5-5`:
+    the daily job grades every sampled trace, a bulk role); call settings are in `config.py`.
     Tests use `FakeJudge`; the real one is only exercised by `live` tests."""
 
-    def __init__(self, rubric: str, version: str, model: str = DEFAULT_MODEL) -> None:
+    def __init__(self, rubric: str, version: str, model: str | None = None) -> None:
         self.rubric = rubric
         self.version = version
-        self.model = model
+        self.model = model or judge_model()
 
     async def judge(self, trace: TraceRecord) -> JudgeVerdict:
         """Ask the model for a structured verdict. Raises `ValueError` on an unparsable reply."""

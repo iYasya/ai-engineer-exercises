@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
 
@@ -10,6 +11,10 @@ from dataclasses import dataclass, field
 class LoadTestConfig:
     concurrency: int
     total_requests: int
+    rate_rps: float | None = None
+    """Open-loop arrival rate (the project asks for 2 RPS): start a request every `1 / rate_rps`
+    seconds regardless of how long earlier ones take; `concurrency` still caps requests in
+    flight. `None` = as fast as `concurrency` allows."""
     request_timeout_s: float = 30.0
 
 
@@ -47,6 +52,7 @@ async def run_load_test(
     call: Callable[[], Awaitable[None]],
     config: LoadTestConfig,
     clock: Callable[[], float],
+    sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
 ) -> LoadTestResult:
     """Run `call` `config.total_requests` times with at most `config.concurrency` in flight.
 
@@ -56,7 +62,8 @@ async def run_load_test(
     limit is a timeout without real waiting) or when it is cancelled by a real-time
     `asyncio.timeout(request_timeout_s)` guard (so a hung endpoint cannot stall the run).
     Neither errors nor timeouts stop the run or contribute a latency. `duration_s` is the
-    `clock` time from the first start to the last finish. Raises `ValueError` for concurrency
-    or total_requests < 1.
+    `clock` time from the first start to the last finish. With `rate_rps`, starts are spaced
+    by `sleep(1 / rate_rps)` (injectable, so tests need no real time). Raises `ValueError` for
+    concurrency or total_requests < 1, or `rate_rps <= 0`.
     """
     raise NotImplementedError

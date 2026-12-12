@@ -67,7 +67,7 @@ A skill or level gets a folder only when there is work in it.
 | `inference-optimization` | 3 | [`inference-optimization/l3-project`](inference-optimization/l3-project) | Inference benchmark harness, goodput, cost per 1M tokens, regression gate |
 | `hf-transformers` | 3 | [`hf-transformers/l3-project`](hf-transformers/l3-project) | Ticket classifier: Trainer fine-tuning from YAML, pinned Hub revisions, FastAPI batch inference |
 | `fine-tuning-data` | 3 | [`fine-tuning-data/l3-project`](fine-tuning-data/l3-project) | SFT dataset pipeline: filters, leak-free splits, loss mask, Hub publish |
-| `peft-lora` | 3 | [`peft-lora/l3-project`](peft-lora/l3-project) | QLoRA-tuned email field extractor with eval, benchmark regression, adapter publishing |
+| `peft-lora` | 3 | [`peft-lora/l3-project`](peft-lora/l3-project) | QLoRA-tuned ticket field extractor with eval, benchmark regression, adapter publishing |
 | `preference-tuning` | 3 | [`preference-tuning/l3-project`](preference-tuning/l3-project) | DPO on an SFT model: on-policy pairs, tracked run, win rate, regression gate |
 | `pytorch` | 3 | [`pytorch/l3-project`](pytorch/l3-project) | Reproducible PyTorch tabular classifier: checkpoints, resume, sklearn baseline |
 | `classical-ml` | 3 | [`classical-ml/l3-project`](classical-ml/l3-project) | Churn scoring: sklearn pipeline, grouped CV, calibration, permutation importance |
@@ -78,11 +78,11 @@ A skill or level gets a folder only when there is work in it.
 | `document-parsing` | 3 | [`document-parsing/l3-project`](document-parsing/l3-project) | Document-to-Markdown converter: page routing, error statuses, eval gate |
 | `data-quality` | 3 | [`data-quality/l3-project`](data-quality/l3-project) | Quality layer for a knowledge-base pipeline: checks, ODCS contracts, lineage, quarantine |
 | `synthetic-data` | 3 | [`synthetic-data/l3-project`](synthetic-data/l3-project) | Synthetic support dataset: versioned config, provenance, judge filters, baseline comparison |
-| `computer-vision-basics` | 3 | [`computer-vision-basics/l3-project`](computer-vision-basics/l3-project) | Marketplace product-photo checker: timm classifier, detector, EXIF-safe endpoint, error report |
+| `computer-vision-basics` | 3 | [`computer-vision-basics/l3-project`](computer-vision-basics/l3-project) | Pet listing photo checker: Oxford-IIIT Pets breeds, COCO cat/dog detection |
 | `vision-language-models` | 3 | [`vision-language-models/l3-project`](vision-language-models/l3-project) | Shelf-audit service: VLM JSON with pixel boxes, eval, preprocessing, injection safety |
 | `image-generation` | 3 | [`image-generation/l3-project`](image-generation/l3-project) | Product-photo scene generation: pixel-safe inpainting, reproducible metadata, safety, AI marking, report |
 | `video-generation` | 3 | [`video-generation/l3-project`](video-generation/l3-project) | Image-to-video ad clip service: queued jobs, reproducible metadata, safety, provenance, config report |
-| `multimodal-retrieval` | 3 | [`multimodal-retrieval/l3-project`](multimodal-retrieval/l3-project) | Multimodal product search: CLIP embeddings, VLM captions, RRF, near-duplicates in pgvector |
+| `multimodal-retrieval` | 3 | [`multimodal-retrieval/l3-project`](multimodal-retrieval/l3-project) | Multimodal search over ABO listings: SigLIP 2, Haiku captions, RRF, near-duplicates |
 | `audio-basics` | 3 | [`audio-basics/l3-project`](audio-basics/l3-project) | Audio prep library/CLI: ffmpeg to 16 kHz PCM16, VAD segments, 20 ms frames, report |
 | `speech-to-text` | 3 | [`speech-to-text/l3-project`](speech-to-text/l3-project) | Call transcription service: word timestamps, speakers, WER/DER eval, chunked long files |
 | `text-to-speech` | 3 | [`text-to-speech/l3-project`](text-to-speech/l3-project) | Streaming reply narration service with normalisation, provider fallback and audio cache |

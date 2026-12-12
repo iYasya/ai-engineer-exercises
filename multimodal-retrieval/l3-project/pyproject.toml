@@ -1,7 +1,7 @@
 [project]
 name = "catalog-search"
 version = "0.1.0"
-description = "Multimodal product-catalogue search: CLIP-style embeddings, VLM captions, rank fusion, near-duplicates"
+description = "Multimodal product-catalogue search: multilingual SigLIP 2 embeddings, VLM captions, rank fusion, near-duplicates"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
@@ -55,6 +55,6 @@ testpaths = ["tests"]
 addopts = "-m 'not integration and not heavy and not live'"
 markers = [
     "integration: needs PostgreSQL with pgvector (CATALOG_SEARCH_DSN), see README",
-    "heavy: loads a real open_clip model and needs the `ml` extra (downloads weights)",
-    "live: calls the Anthropic API (ANTHROPIC_API_KEY)",
+    "heavy: loads the real multilingual SigLIP 2 model through open_clip and needs the `ml` extra (downloads weights)",
+    "live: calls the Anthropic API (ANTHROPIC_API_KEY) or needs the ABO download",
 ]

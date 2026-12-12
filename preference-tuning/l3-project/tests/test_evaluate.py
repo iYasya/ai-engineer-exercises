@@ -39,7 +39,11 @@ def test_bootstrap_ci_rejects_empty_input_and_bad_level() -> None:
     pytest.skip(TODO)
 
 
-def test_win_rate_report_computes_mean_lengths_of_sft_and_dpo() -> None:
+def test_compare_position_swapped_records_token_lengths_from_count_tokens() -> None:
+    pytest.skip(TODO)
+
+
+def test_win_rate_report_computes_mean_token_lengths_of_sft_and_dpo() -> None:
     pytest.skip(TODO)
 
 

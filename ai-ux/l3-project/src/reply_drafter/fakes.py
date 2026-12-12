@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import asyncio
+import json
 from collections.abc import AsyncIterator, Sequence
 from dataclasses import dataclass, field
+from importlib.resources import files
 
 from reply_drafter.models import Draft, SentReply, Source, Ticket
 from reply_drafter.ports import GuardrailVerdict
@@ -89,13 +91,8 @@ class FakeHelpdesk:
 
     @classmethod
     def seeded(cls) -> FakeHelpdesk:
-        ticket = Ticket(
-            id="t1",
-            subject="Refund for a duplicate charge",
-            body="I was charged twice for my subscription. How do I get a refund?",
-            customer_name="Dana",
-        )
-        return cls(tickets={ticket.id: ticket})
+        """The tickets from `data/tickets.json`; `t1` is the duplicate-charge refund ticket."""
+        return cls(tickets={t.id: t for t in load_tickets()})
 
 
 @dataclass
@@ -117,15 +114,17 @@ class InMemoryDraftStore:
         return stack.pop() if stack else None
 
 
-KB = (
-    Source(
-        id="kb-refunds",
-        title="Refund policy",
-        passage="Duplicate charges are refunded in full within 5 business days.",
-    ),
-    Source(
-        id="kb-invoices",
-        title="Invoices",
-        passage="Invoices are available under Billing, Invoices.",
-    ),
-)
+def load_tickets() -> list[Ticket]:
+    """The 20 helpdesk tickets from `data/tickets.json`. The rows shipped are Bitext-style
+    placeholders; replace them with 20 rows exported from the Bitext customer-support dataset."""
+    raw = files("reply_drafter").joinpath("data/tickets.json").read_text(encoding="utf-8")
+    return [Ticket.model_validate(row) for row in json.loads(raw)]
+
+
+def load_kb() -> tuple[Source, ...]:
+    """The FAQ passages from `data/faq.json` (5-10 documents the drafts are grounded on)."""
+    raw = files("reply_drafter").joinpath("data/faq.json").read_text(encoding="utf-8")
+    return tuple(Source.model_validate(row) for row in json.loads(raw))
+
+
+KB = load_kb()

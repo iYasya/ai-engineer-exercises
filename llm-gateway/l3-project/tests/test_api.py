@@ -1,4 +1,9 @@
-"""Test plan: the OpenAI-compatible HTTP surface. Replace each `pytest.skip` with a real test."""
+"""Test plan: the OpenAI-compatible HTTP surface. Replace each `pytest.skip` with a real test.
+
+Drive the app with `httpx2.AsyncClient(transport=httpx2.ASGITransport(app=app),
+base_url="http://test")` in async tests (`asyncio_mode = "auto"`); for the `openai` client test,
+pass `http_client=openai.DefaultAsyncHttpxClient(transport=httpx2.ASGITransport(app=app))`.
+Starlette's `TestClient` needs the `httpx` package, which is not installed here."""
 
 from __future__ import annotations
 

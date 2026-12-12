@@ -11,6 +11,10 @@ def test_build_pipeline_has_tfidf_then_logistic_regression_with_named_steps() ->
     pytest.skip(TODO)
 
 
+def test_default_param_grid_tunes_alpha_and_the_ngram_range() -> None:
+    pytest.skip(TODO)
+
+
 def test_build_pipeline_passes_alpha_to_the_classifier() -> None:
     pytest.skip(TODO)
 
@@ -28,6 +32,7 @@ def test_tune_pipeline_returns_best_params_from_the_grid_and_a_fitted_estimator(
 
 
 def test_tune_pipeline_cv_results_cover_every_grid_value() -> None:
+    """Every (alpha, ngram_range) combination appears, each scored over 5 folds."""
     pytest.skip(TODO)
 
 

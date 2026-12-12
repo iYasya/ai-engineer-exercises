@@ -33,23 +33,28 @@ def test_healthy_canary_is_promoted() -> None:
     pytest.skip(TODO)
 
 
-def test_too_few_samples_means_hold() -> None:
+def test_fewer_than_200_samples_per_side_means_hold() -> None:
+    """Default `min_samples` is 200."""
     pytest.skip(TODO)
 
 
-def test_error_rate_increase_triggers_rollback() -> None:
+def test_error_rate_increase_over_2pp_triggers_rollback() -> None:
+    """Default threshold: more than +2 pp."""
     pytest.skip(TODO)
 
 
-def test_p95_latency_regression_triggers_rollback() -> None:
+def test_p95_latency_over_plus_20_percent_triggers_rollback() -> None:
+    """Default threshold: ratio above 1.2."""
     pytest.skip(TODO)
 
 
-def test_cost_increase_triggers_rollback() -> None:
+def test_cost_over_plus_10_percent_triggers_rollback() -> None:
+    """Default threshold: ratio above 1.1."""
     pytest.skip(TODO)
 
 
-def test_judge_pass_drop_triggers_rollback() -> None:
+def test_judge_pass_drop_over_5pp_triggers_rollback() -> None:
+    """Default threshold: more than -5 pp."""
     pytest.skip(TODO)
 
 

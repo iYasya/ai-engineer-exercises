@@ -14,7 +14,7 @@ call-transcriber = "call_transcriber.cli:main"
 
 [project.optional-dependencies]
 local = ["faster-whisper>=1.2.1", "pyannote.audio>=4.2.0"]
-api = ["openai>=3.66.0"]
+api = ["httpx2>=2.18.1"]
 
 [dependency-groups]
 dev = [
@@ -43,7 +43,7 @@ files = ["src", "tests"]
 plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
-module = ["faster_whisper.*", "pyannote.*", "openai.*", "jiwer.*"]
+module = ["faster_whisper.*", "pyannote.*", "httpx2.*", "jiwer.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

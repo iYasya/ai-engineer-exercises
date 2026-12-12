@@ -29,13 +29,13 @@ class DocumentRepository:
         raise NotImplementedError
 
     async def list_for_owner(
-        self, owner_id: uuid.UUID, *, limit: int, offset: int
+        self, user_id: uuid.UUID, *, limit: int, offset: int
     ) -> tuple[list[Document], int]:
         """A page of the owner's documents, newest first, and the owner's total count."""
         raise NotImplementedError
 
     async def search_by_metadata(
-        self, owner_id: uuid.UUID, fragment: dict[str, Any]
+        self, user_id: uuid.UUID, fragment: dict[str, Any]
     ) -> list[Document]:
         """The owner's documents whose `metadata` contains `fragment` (JSONB `@>`)."""
         raise NotImplementedError

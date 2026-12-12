@@ -29,5 +29,6 @@ def test_two_hour_file_no_duplicated_words_at_boundaries() -> None:
 
 @pytest.mark.integration
 def test_real_ffmpeg_chunking_matches_scripted_result() -> None:
-    """Needs ffmpeg and a real long recording."""
+    """Needs ffmpeg and the 70-min file: LibriSpeech `test-clean` clips concatenated, with the
+    reference transcripts joined in the same order."""
     pytest.skip(TODO)

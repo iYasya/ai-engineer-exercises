@@ -38,7 +38,10 @@ def test_prompt_contains_case_history_and_passages() -> None:
 
 @pytest.mark.integration
 def test_deployed_slice_meets_latency_nfr_under_load() -> None:
-    """Run `run_load_test` against the deployed endpoint; assert p95 against your latency NFR.
+    """Load profile: 300+ requests at 2 RPS (`LoadTestConfig(rate_rps=2.0, total_requests=300+)`)
+    through `run_load_test` against the deployed endpoint, the slice on `LOAD_TEST_MODEL`. Assert
+    the measured p95 against your latency NFR and the error rate; record the p95 and pass/fail
+    in the README.
 
     Deselected by default; run with `uv run pytest -m integration`.
     """
@@ -47,5 +50,5 @@ def test_deployed_slice_meets_latency_nfr_under_load() -> None:
 
 @pytest.mark.live
 def test_live_anthropic_adapter_returns_text_and_usage() -> None:
-    """Needs ANTHROPIC_API_KEY; default model `claude-opus-5-5`."""
+    """Needs ANTHROPIC_API_KEY; default model `config.ANSWER_MODEL`."""
     pytest.skip(TODO)

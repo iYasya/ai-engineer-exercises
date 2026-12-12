@@ -21,8 +21,3 @@ def test_schemathesis_in_process_against_the_asgi_app() -> None:
 def test_schemathesis_against_a_running_server() -> None:
     """Needs `uvicorn` running on localhost; deselected by default (`pytest -m live`)."""
     pytest.skip(TODO)
-
-
-def test_rest_grpc_graphql_classification_payload_sizes_are_comparable() -> None:
-    """Optional: classify one document through all three styles and compare payload bytes."""
-    pytest.skip(TODO)

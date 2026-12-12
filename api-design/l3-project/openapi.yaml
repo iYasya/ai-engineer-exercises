@@ -40,6 +40,14 @@ paths:
         - { name: document_id, in: path, required: true, schema: { type: string } }
       responses:
         "204": { description: Deleted }
+  /documents/{document_id}/classification:
+    post:
+      operationId: classifyDocument
+      # TODO: 200 with document_id + label; 404
+      parameters:
+        - { name: document_id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: The label }
   /generations:
     post:
       operationId: createGeneration
@@ -56,4 +64,3 @@ paths:
         "200": { description: Job status }
 components:
   schemas: {}  # TODO: Document, DocumentPage, GenerationRequest, Job, Problem (RFC 9457)
-  # TODO: webhook event schema (job.completed) and the signature headers

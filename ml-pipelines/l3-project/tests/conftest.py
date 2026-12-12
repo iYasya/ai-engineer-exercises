@@ -34,7 +34,7 @@ class ScriptedModel:
 
 class FakeSource:
     """Returns `rows` filtered by window; the first `fail_times` calls raise `TransientError`.
-    `event_time` may be a `date` or a `datetime` (compared by its date); other rows are dropped."""
+    `ingested_at` may be a `date` or a `datetime` (compared by its date); other rows are dropped."""
 
     def __init__(self, rows: list[RawRow], fail_times: int = 0) -> None:
         self.rows = rows
@@ -45,11 +45,11 @@ class FakeSource:
         self.calls += 1
         if self.calls <= self.fail_times:
             raise TransientError("scripted failure")
-        return [r for r in self.rows if (d := _event_date(r)) and window.start <= d < window.end]
+        return [r for r in self.rows if (d := _ingested_date(r)) and window.start <= d < window.end]
 
 
-def _event_date(row: RawRow) -> date | None:
-    value = row.get("event_time")
+def _ingested_date(row: RawRow) -> date | None:
+    value = row.get("ingested_at")
     if isinstance(value, datetime):
         return value.date()
     return value if isinstance(value, date) else None

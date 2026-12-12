@@ -1,5 +1,4 @@
 # TODO: multi-stage build for the API and the worker (same image, different command).
-# Compare the final image size with a single-stage build and note it in the README.
 
 # --- builder stage ---
 # TODO: FROM python:3.12-slim AS builder; copy uv from ghcr.io/astral-sh/uv (pin the version)

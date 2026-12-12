@@ -1,4 +1,8 @@
-"""Test plan: SSE stream, in-flight accounting, graceful shutdown (criteria 2 and 3)."""
+"""Test plan: SSE stream, in-flight accounting, graceful shutdown (criteria 2 and 3).
+
+Drive the app with `httpx2.AsyncClient(transport=httpx2.ASGITransport(app=app),
+base_url="http://test")` in async tests (`asyncio_mode = "auto"`). Starlette's `TestClient` needs
+the `httpx` package, which is not installed here."""
 
 from __future__ import annotations
 

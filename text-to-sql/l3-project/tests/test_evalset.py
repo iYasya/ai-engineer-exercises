@@ -35,6 +35,11 @@ def test_report_accuracy_per_difficulty_category() -> None:
     pytest.skip(TODO)
 
 
+def test_report_table_has_category_questions_and_execution_accuracy() -> None:
+    """`category | questions | execution_accuracy`, one row per difficulty category."""
+    pytest.skip(TODO)
+
+
 def test_generated_query_error_counts_as_incorrect_not_crash() -> None:
     pytest.skip(TODO)
 

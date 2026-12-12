@@ -27,5 +27,10 @@ def test_usage_adds_up_over_repairs() -> None:
     pytest.skip(TODO)
 
 
+def test_missing_date_and_organisation_come_back_null_with_flag() -> None:
+    """Documents without a date or organisation: the field is null and flagged uncertain."""
+    pytest.skip(TODO)
+
+
 def test_stream_yields_partial_json_then_the_result() -> None:
     pytest.skip(TODO)

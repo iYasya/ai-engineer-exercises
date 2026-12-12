@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import threading
-from collections.abc import Callable
+from collections.abc import Callable, Sized
 from dataclasses import dataclass
 from typing import Any
 
@@ -33,15 +33,23 @@ def rollout(engine: SearchEngine, alias: str, new_version: str, new_body: dict[s
 class LoadResult:
     total: int
     failed: int
+    empty: int
     errors: list[str]
 
 
 class LoadTest:
-    """Fires `search()` from `workers` threads until `stop()`; counts failures."""
+    """Calls `search()` every `interval` seconds from `workers` threads until `stop()`.
 
-    def __init__(self, search: Callable[[], object], *, workers: int = 8) -> None:
+    A call that raises counts as `failed`; a call that returns an empty result counts as `empty`.
+    The project asks for one poll every 50 ms, so the default is `workers=1, interval=0.05`.
+    """
+
+    def __init__(
+        self, search: Callable[[], Sized], *, workers: int = 1, interval: float = 0.05
+    ) -> None:
         self.search = search
         self.workers = workers
+        self.interval = interval
         self._stop = threading.Event()
 
     def start(self) -> None:

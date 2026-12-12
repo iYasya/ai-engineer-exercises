@@ -1,4 +1,4 @@
-"""Criterion 2 and 4: detector metrics and error analysis."""
+"""Criteria 2 and 4: cat/dog detector metrics and error analysis."""
 
 from __future__ import annotations
 
@@ -12,12 +12,18 @@ def test_evaluate_detector_perfect_predictions_give_map_one() -> None:
     pytest.skip(TODO)
 
 
-def test_evaluate_detector_reports_per_class_ap_for_product_and_watermark() -> None:
+def test_evaluate_detector_reports_per_class_ap_for_cat_and_dog() -> None:
     """Mark `heavy`."""
     pytest.skip(TODO)
 
 
 def test_evaluate_detector_rejects_length_mismatch() -> None:
+    pytest.skip(TODO)
+
+
+def test_photo_without_cat_or_dog_is_rejected() -> None:
+    """`PhotoChecker(FakeClassifier(), FakeDetector([]))` raises `NoAnimalError`; a detection
+    below `animal_threshold` counts as none."""
     pytest.skip(TODO)
 
 
@@ -29,12 +35,12 @@ def test_iou_zero_for_degenerate_boxes() -> None:
     pytest.skip(TODO)
 
 
-def test_map_50_95_is_recorded_for_the_held_out_set() -> None:
-    """Manual check: the number is in the README."""
+def test_map_50_95_and_per_class_ap_are_recorded_for_coco_val2017_cat_dog_images() -> None:
+    """Manual check: the numbers are in the README."""
     pytest.skip(TODO)
 
 
-def test_classify_error_detects_missed_watermark_and_false_watermark() -> None:
+def test_classify_error_detects_missed_and_extra_animal() -> None:
     pytest.skip(TODO)
 
 
@@ -46,7 +52,7 @@ def test_classify_error_returns_none_for_clean_image() -> None:
     pytest.skip(TODO)
 
 
-def test_collect_errors_reports_wrong_category_and_detector_cause() -> None:
+def test_collect_errors_reports_wrong_breed_and_detector_cause() -> None:
     pytest.skip(TODO)
 
 

@@ -14,7 +14,7 @@ def test_risk_without_owner_or_controls_reported() -> None:
 
 
 def test_technical_control_without_evidence_reported() -> None:
-    """Each technical control links to an eval report, test or log."""
+    """Each technical control links to an eval report, test or log, or is marked no_evidence."""
     pytest.skip("TODO")
 
 

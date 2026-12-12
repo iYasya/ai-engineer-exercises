@@ -4,15 +4,18 @@ The level 3 project of the `gpu-fundamentals` skill in the tracker.
 
 ## Project
 
-A "will the model fit on the GPU" CLI calculator: (1) from a model's `config.json`, GPU specs, dtype,
-context length and concurrency it outputs the memory for weights, KV cache and headroom and the
-minimum tensor-parallel degree; (2) it estimates the upper bound of single-request decode speed from
-memory bandwidth; (3) the memory forecast is compared with the measured
-`torch.cuda.max_memory_allocated()` for two models, with the gap explained in the README; (4) unit
-tests cover models with MHA and with GQA.
+A "will the model fit on the GPU" CLI calculator: (1) from a model's `config.json`, GPU specs (VRAM,
+memory bandwidth), dtype, context length and concurrency it outputs the memory for weights, KV cache
+and headroom and the minimum tensor-parallel degree; (2) it estimates the upper bound of single-request
+decode speed as memory bandwidth divided by the bytes read per token; (3) on a free Colab T4
+the forecast for weights plus KV cache is compared with the measured
+`torch.cuda.max_memory_allocated()` for `Qwen/Qwen2.5-0.5B-Instruct` and `Qwen/Qwen2.5-3B-Instruct`
+in fp16 while generating 512 tokens, in a README table `model, dtype, context, forecast GB, measured
+GB, gap %` with a gap of at most 20% and its explanation; (4) unit tests cover an MHA config
+(Llama-2-7B shaped) and a GQA config (Llama-3-8B shaped).
 
 **Stack:** Python standard library for the calculator; `torch` and `transformers` only in the optional
-`measure` extra (needed for part 3 on a CUDA GPU).
+`measure` extra (needed for part 3 on a CUDA GPU; a free Colab T4 is enough).
 
 ## Scaffold
 
@@ -35,8 +38,11 @@ is deselected via `addopts`; run it on a CUDA machine with `uv sync --extra meas
 `uv run pytest -m gpu`. `uv.lock` includes the `measure` extra, but a plain `uv sync` does not install
 torch, so macOS works.
 
-Deliverable outside the scaffold: the README section with the measured-vs-forecast table for two models
-and the explanation of the gap (CUDA context, activations, allocator rounding).
+Deliverable outside the scaffold: the README section with the measured-vs-forecast table
+(`model, dtype, context, forecast GB, measured GB, gap %`) for `Qwen/Qwen2.5-0.5B-Instruct` and
+`Qwen/Qwen2.5-3B-Instruct` in fp16 at 512 generated tokens, and the explanation of the gap (activations
+and temporary buffers, allocator block rounding; the CUDA context is not in `max_memory_allocated()`
+and shows only in `nvidia-smi`).
 
 Done when no test is skipped and all checks below pass.
 

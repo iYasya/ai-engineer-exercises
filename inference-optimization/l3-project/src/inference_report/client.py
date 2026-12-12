@@ -9,7 +9,7 @@ import heapq
 from collections.abc import Callable
 from typing import Protocol
 
-import httpx
+import httpx2
 
 from inference_report.models import RequestResult, RequestSpec
 
@@ -28,7 +28,9 @@ class FakeEngine:
 
     Prefill takes `prefill_s_per_token` per uncached input token, each decode step takes
     `decode_s_per_step`, and at most `max_num_seqs` requests run at once (others queue FIFO by
-    arrival). `prefix_cache=True` makes the shared prefix free for every request after the first.
+    arrival). `prefix_cache=True` makes the shared prefix free for every prefixed request after
+    the first one that carried it (requests with `shared_prefix_tokens == 0` neither use nor
+    warm it).
     No sleeping: all times are virtual. Call it in arrival order.
     It is stateful (busy slots, warm prefix): a second run on the same instance starts where the
     first one ended, so build a fresh engine for every run and every config.
@@ -64,7 +66,8 @@ class FakeEngine:
             )
         start = max(arrival_s, heapq.heappop(self._free_at))
         cached = request.shared_prefix_tokens if self._prefix_cache and self._prefix_warm else 0
-        self._prefix_warm = True
+        if request.shared_prefix_tokens:
+            self._prefix_warm = True
         first = start + (request.input_tokens - cached) * self._prefill + self._decode
         times = [first + i * self._decode for i in range(request.output_tokens)]
         heapq.heappush(self._free_at, times[-1] if times else first)
@@ -81,7 +84,7 @@ class VllmStreamClient:
 
     def __init__(
         self,
-        http: httpx.AsyncClient,
+        http: httpx2.AsyncClient,
         *,
         base_url: str,
         model: str,

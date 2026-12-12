@@ -18,7 +18,7 @@ serving = ["fastapi>=0.165.2"]
 [dependency-groups]
 dev = [
     "fastapi>=0.165.2",
-    "httpx>=0.29.0",
+    "httpx2>=2.18.1",
     "mypy>=2.4.1",
     "pytest>=9.2.0",
     "ruff>=0.17.7",

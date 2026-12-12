@@ -33,9 +33,12 @@ class Slo:
 
 @dataclass(frozen=True)
 class StepSummary:
-    """`p95_ttft_s` is `None` when the step has no successful sample."""
+    """`p50_ttft_s` and `p95_ttft_s` are `None` when the step has no successful sample.
+    `requests` is the number of requests sent in the step."""
 
     concurrency: int
+    requests: int
+    p50_ttft_s: float | None
     p95_ttft_s: float | None
     error_rate: float
     meets_slo: bool

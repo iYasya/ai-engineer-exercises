@@ -29,13 +29,14 @@ def validate_dataset(
 
 
 def seed_examples() -> list[LabelledExample]:
-    """Six hand-made examples for tests (working test infrastructure, not your real set)."""
+    """Six hand-made tickets in the style of the Bitext customer-support dataset (working test
+    infrastructure, not your real set of 100+ rows exported from Bitext, see the README)."""
     rows = [
-        ("1", "UBER *TRIP 12.40", "transport"),
-        ("2", "Starbucks Coffee 5.10", "food"),
-        ("3", "AWS EMEA invoice 220.00", "software"),
-        ("4", "Shell fuel 48.00", "transport"),
-        ("5", "Slack subscription", "software"),
-        ("6", "Bakery Nowak 8.30", "food"),
+        ("1", "I want to cancel my order, I ordered it by mistake", "ORDER"),
+        ("2", "How do I get my money back for a damaged item?", "REFUND"),
+        ("3", "Can you send me a copy of my invoice for last month?", "INVOICE"),
+        ("4", "I can't log in to my account, I forgot the password", "ACCOUNT"),
+        ("5", "My card was charged twice for the same purchase", "PAYMENT"),
+        ("6", "I need to change the shipping address on my order", "SHIPPING"),
     ]
     return [LabelledExample(id=i, text=t, expected=e) for i, t, e in rows]

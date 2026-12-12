@@ -26,3 +26,8 @@ def test_genai_risk_named_on_actions() -> None:
 def test_iso_gap_list_not_empty_and_explained() -> None:
     """Every gap has gap text unless the requirement is met."""
     pytest.skip("TODO")
+
+
+def test_iso_gaps_cover_clauses_4_to_10() -> None:
+    """A gap list missing any clause from 4 to 10 is reported by check_pack."""
+    pytest.skip("TODO")

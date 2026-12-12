@@ -4,14 +4,17 @@ The level 3 project of the `inference-optimization` skill in the tracker.
 
 ## Project
 
-An inference optimization report for one model and a real workload: (1) a reproducible benchmark
-harness with an input/output length distribution resembling production and explicit TTFT and ITL
-SLOs; (2) a baseline and at least three optimizations (for example, prefix caching, quantization,
-speculative decoding, batching settings), each measured separately; (3) goodput and the cost of 1M
-output tokens at the GPU-hour price for every config; (4) the final config is locked in with a
-regression benchmark script that fails when the thresholds are breached.
+An inference optimization report for `Qwen/Qwen2.5-7B-Instruct` (or the model-serving skill's model)
+in vLLM on a rented L4, under a workload with ShareGPT input/output lengths and a shared 2k-token
+system prompt on part of the requests: (1) a reproducible, seeded benchmark harness with explicit
+SLOs, p95 TTFT ≤ 2 s and p95 ITL ≤ 100 ms; (2) a baseline and at least three optimizations (for
+example, prefix caching, quantization, n-gram speculative decoding, `--max-num-seqs`/`--max-num-batched-tokens`),
+each changing one setting against the baseline; (3) a table `config, throughput,
+goodput, p95 TTFT, p95 ITL, $ per 1M output tokens` at a stated GPU-hour price; (4) the final config
+is locked in with a regression benchmark script that exits non-zero when goodput or p95 TTFT/ITL
+breach the thresholds. (Rented GPU, ~$5–15 in total.)
 
-**Stack:** `vllm serve` (OpenAI-compatible API) as the system under test, `httpx` for the streaming
+**Stack:** `vllm serve` (OpenAI-compatible API) as the system under test, `httpx2` (pydantic's fork of httpx) for the streaming
 client, pydantic. vLLM, torch and a GPU are not project dependencies: the server runs separately, and
 only tests marked `live` need it.
 
@@ -36,7 +39,7 @@ only tests marked `live` need it.
   running vLLM server and are deselected by default (`uv run pytest -m live` to run them).
 
 Deliverables outside the scaffold: the written report (config table, curves, conclusions) and the
-choice of model, dataset and GPU price. A CI job for the regression script would live in
+GPU-hour price and the ShareGPT file used. A CI job for the regression script would live in
 `.github/workflows/` at the repository root, since GitHub does not read workflows from this folder.
 
 Stubs raise `NotImplementedError`; their contract is in the docstrings. Change the types if your design needs it.

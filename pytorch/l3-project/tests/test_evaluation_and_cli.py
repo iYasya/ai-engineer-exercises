@@ -17,7 +17,7 @@ def test_trained_model_is_not_worse_than_a_constant_class_predictor() -> None:
     pytest.skip(TODO)
 
 
-def test_comparison_markdown_has_a_row_per_model_with_accuracy_and_macro_f1() -> None:
+def test_comparison_markdown_has_columns_model_accuracy_macro_f1_and_a_row_per_model() -> None:
     pytest.skip(TODO)
 
 

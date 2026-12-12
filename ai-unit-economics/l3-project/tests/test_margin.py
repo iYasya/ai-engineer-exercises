@@ -33,3 +33,11 @@ def test_breakeven_rejects_non_positive_task_cost() -> None:
 
 def test_users_above_breakeven_sorted_by_cost() -> None:
     pytest.skip(TODO)
+
+
+def test_margin_table_for_the_20_and_50_dollar_plans_on_1000_synthetic_users() -> None:
+    pytest.skip(TODO)
+
+
+def test_unprofitable_task_count_is_the_breakeven_of_the_measured_task_cost() -> None:
+    pytest.skip(TODO)

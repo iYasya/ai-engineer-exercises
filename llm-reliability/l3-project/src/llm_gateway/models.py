@@ -16,7 +16,9 @@ class Message:
 class ChatRequest:
     messages: list[Message]
     system: str | None = None
-    max_tokens: int = 1024
+    # Claude 5.5 models think adaptively and thinking counts toward `max_tokens`: keep it large.
+    max_tokens: int = 16000
+    effort: str | None = None  # Anthropic `output_config.effort` (low/medium/high/xhigh/max)
     prompt_version: str | None = None  # goes into the trace
 
 

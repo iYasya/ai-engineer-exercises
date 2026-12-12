@@ -20,6 +20,8 @@ class EvalQuestion:
 @dataclass(frozen=True)
 class StrategyResult:
     strategy: str
+    size: int  # chunk size of the run (the `ChunkingConfig` value)
+    overlap: int
     hit_rate_at_k: float
     k: int
     chunk_count: int
@@ -40,17 +42,20 @@ def hit_rate_at_k(
     questions: Sequence[EvalQuestion],
     *,
     strategy: str,
+    size: int,
+    overlap: int,
     chunk_count: int,
     k: int = 5,
 ) -> StrategyResult:
     """Share of questions with at least one hit in the top `k`, over a store indexed with one
-    chunking strategy. `strategy` (the chunker's `name`) and `chunk_count` (chunks in that
-    store) are copied into the result for the report. An empty question list raises
-    `ValueError`."""
+    chunking strategy. `strategy` (the chunker's `name`), `size`, `overlap` and `chunk_count`
+    (chunks in that store) are copied into the result for the report. An empty question list
+    raises `ValueError`."""
     raise NotImplementedError
 
 
 def compare_strategies(results: Sequence[StrategyResult]) -> str:
-    """Markdown report: a table of strategy, chunks, hit rate@k, plus the misses per strategy
-    and a one-line winner. Requires at least two results, else `ValueError`."""
+    """Markdown report: a table with the columns `strategy | size | overlap | chunks | hit@k`,
+    plus the misses per strategy and a one-line winner. Requires at least two results, else
+    `ValueError`."""
     raise NotImplementedError

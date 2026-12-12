@@ -23,11 +23,17 @@ def test_equal_overall_metric_does_not_pass() -> None:
     pytest.skip(TODO)
 
 
+def test_candidate_and_champion_are_compared_on_the_same_fixed_eval_set() -> None:
+    pytest.skip(TODO)
+
+
 def test_segment_drop_above_threshold_fails_even_if_overall_improves() -> None:
+    """With `GateConfig(max_segment_drop=0.02)`: a 3 pp drop in one `sex` value fails."""
     pytest.skip(TODO)
 
 
 def test_segment_drop_within_threshold_passes() -> None:
+    """A 1.5 pp drop passes with the 0.02 threshold."""
     pytest.skip(TODO)
 
 
@@ -39,7 +45,7 @@ def test_segment_missing_in_candidate_is_a_regression() -> None:
     pytest.skip(TODO)
 
 
-def test_failed_pipeline_ends_with_report_naming_the_segments() -> None:
+def test_failed_pipeline_ends_with_report_naming_the_metric_and_the_segments() -> None:
     pytest.skip(TODO)
 
 

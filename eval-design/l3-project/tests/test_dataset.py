@@ -31,7 +31,7 @@ def test_validation_flags_fewer_than_15_edge_cases() -> None:
     pytest.skip(TODO)
 
 
-def test_validation_flags_missing_production_like_cases() -> None:
+def test_validation_flags_missing_bitext_cases() -> None:
     pytest.skip(TODO)
 
 

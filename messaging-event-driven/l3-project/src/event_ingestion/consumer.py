@@ -46,15 +46,18 @@ class Consumer:
         config: ConsumerConfig,
         handler: Handler,
         processed: ProcessedEvents,
+        receive_ages: dict[str, float] | None = None,
     ) -> None:
         self.broker = broker
         self.config = config
         self.handler = handler
         self.processed = processed
+        self.receive_ages = receive_ages if receive_ages is not None else {}  # queue -> age
 
     async def run_once(self) -> int:
         """Receive one batch and handle it with at most `concurrency` handlers at a time. Per
-        message: parse the body and bind the trace id from the attributes; run the handler
+        message: record `ops.age_at_receive` in `receive_ages[config.queue]`, parse the
+        body and bind the trace id from the attributes; run the handler
         through `processed.apply_once` while a heartbeat extends the visibility; on success (or
         an already processed event) delete the message; on `RateLimited` set the visibility to a
         capped exponential backoff of the receive count (or `retry_after`) and do not delete; on

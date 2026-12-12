@@ -37,3 +37,11 @@ def test_main_exits_2_when_environment_is_missing() -> None:
 
 def test_load_job_config_reads_specs_and_importances_and_rejects_unknown_keys() -> None:
     pytest.skip(TODO)
+
+
+def test_job_computes_psi_and_ks_for_top_5_features_by_default() -> None:
+    pytest.skip(TODO)
+
+
+def test_job_weekly_metrics_use_threshold_0_5_on_labelled_rows() -> None:
+    pytest.skip(TODO)

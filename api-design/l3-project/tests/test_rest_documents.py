@@ -50,3 +50,7 @@ def test_patch_with_stale_if_match_is_412_and_does_not_overwrite() -> None:
 
 def test_patch_without_if_match_is_428() -> None:
     pytest.skip(TODO)
+
+
+def test_classification_endpoint_returns_a_label_and_404_for_unknown() -> None:
+    pytest.skip(TODO)

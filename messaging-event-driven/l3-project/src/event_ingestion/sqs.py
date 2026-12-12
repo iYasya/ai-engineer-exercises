@@ -49,7 +49,9 @@ class Boto3Broker:
         self, queue: str, *, max_messages: int = 10, wait_seconds: int = 20
     ) -> list[Message]:
         """`receive_message` with `MessageAttributeNames=["All"]` and
-        `AttributeNames=["ApproximateReceiveCount", "MessageGroupId"]`."""
+        `MessageSystemAttributeNames=["ApproximateReceiveCount", "MessageGroupId",
+        "SentTimestamp"]`; `SentTimestamp` (milliseconds) becomes `Message.sent_timestamp`
+        in seconds."""
         raise NotImplementedError
 
     async def delete(self, queue: str, receipt_handle: str) -> None:
@@ -59,8 +61,8 @@ class Boto3Broker:
         raise NotImplementedError
 
     async def queue_stats(self, queue: str) -> QueueStats:
-        """From `get_queue_attributes`; the age of the oldest message comes from the CloudWatch
-        metric `ApproximateAgeOfOldestMessage` in real AWS, check what LocalStack returns."""
+        """`ApproximateNumberOfMessages` and `ApproximateNumberOfMessagesNotVisible` from
+        `get_queue_attributes`. SQS has no age attribute here; age is measured at receive."""
         raise NotImplementedError
 
     async def redrive(self, dlq: str) -> int:

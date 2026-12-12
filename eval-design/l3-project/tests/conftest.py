@@ -21,7 +21,7 @@ from ticket_evals.models import (
 
 
 class FakeClassifier:
-    """Answers from a `{subject: raw text}` script; unknown subjects get `default`."""
+    """Answers from a `{ticket text: raw text}` script; unknown tickets get `default`."""
 
     def __init__(self, name: str, script: Mapping[str, str], default: str = "") -> None:
         self.name = name
@@ -31,27 +31,27 @@ class FakeClassifier:
 
     def classify(self, ticket: TicketInput) -> str:
         self.calls.append(ticket)
-        return self.script.get(ticket.subject, self.default)
+        return self.script.get(ticket.text, self.default)
 
 
-def label_json(category: str, priority: str = "medium") -> str:
-    return json.dumps({"category": category, "priority": priority})
+def label_json(category: str, intent: str = "payment_issue") -> str:
+    return json.dumps({"category": category, "intent": intent})
 
 
 def make_case(
     case_id: str,
-    category: str = "billing",
-    priority: str = "medium",
+    category: str = "PAYMENT",
+    intent: str = "payment_issue",
     *,
-    segment: str = "billing",
+    segment: str = "payments",
     difficulty: str = "easy",
     source: str = "synthetic",
 ) -> GoldenCase:
     return GoldenCase.model_validate(
         {
             "id": case_id,
-            "input": {"subject": f"subject {case_id}", "body": f"body {case_id}"},
-            "reference": {"category": category, "priority": priority},
+            "input": {"text": f"ticket text {case_id}"},
+            "reference": {"category": category, "intent": intent},
             "tags": {"segment": segment, "difficulty": difficulty, "source": source},
         }
     )
@@ -71,8 +71,12 @@ def make_run(name: str, golden: GoldenSet, correct: set[str]) -> Run:
             predictions.append(make_prediction(case, case.reference))
         else:
             wrong = Label(
-                category="other" if case.reference.category != "other" else "account",
-                priority="low" if case.reference.priority != "low" else "urgent",
+                category="CONTACT" if case.reference.category != "CONTACT" else "ACCOUNT",
+                intent=(
+                    "contact_customer_service"
+                    if case.reference.intent != "contact_customer_service"
+                    else "create_account"
+                ),
             )
             predictions.append(make_prediction(case, wrong))
     return Run(name=name, dataset_version=golden.version, predictions=predictions)
@@ -84,10 +88,11 @@ def small_golden() -> GoldenSet:
     cases = [
         make_case(
             f"c{i:02d}",
-            "billing" if i % 2 else "technical",
-            segment="billing" if i % 2 else "product",
+            "PAYMENT" if i % 2 else "ACCOUNT",
+            "payment_issue" if i % 2 else "recover_password",
+            segment="payments" if i % 2 else "accounts",
             difficulty="hard" if i < 4 else "easy",
-            source="error-analysis" if i < 3 else "production-like",
+            source="edge" if i < 3 else "bitext",
         )
         for i in range(10)
     ]

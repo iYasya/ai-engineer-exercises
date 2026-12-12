@@ -1,4 +1,4 @@
-"""Test plan: eval set and metrics (criterion 2)."""
+"""Test plan: eval set, metrics and the two tables (criteria 2 and 3)."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ def test_load_evalset_raises_for_missing_photo() -> None:
     pytest.skip(TODO)
 
 
-def test_counting_accuracy_counts_exact_matches_only() -> None:
+def test_count_exact_match_counts_exact_matches_only() -> None:
     pytest.skip(TODO)
 
 
@@ -28,6 +28,24 @@ def test_hallucinated_product_rate_counts_products_absent_from_truth() -> None:
 
 
 def test_invalid_reply_counts_as_all_wrong_and_does_not_abort_run() -> None:
+    pytest.skip(TODO)
+
+
+def test_aggregate_reports_cost_per_photo_and_p50_latency() -> None:
+    pytest.skip(TODO)
+
+
+def test_model_table_has_the_columns_of_the_project_text() -> None:
+    """model | count exact match | mean box IoU | hallucinated-product rate | cost per photo |
+    p50 latency."""
+    pytest.skip(TODO)
+
+
+def test_policy_table_has_one_row_per_policy() -> None:
+    pytest.skip(TODO)
+
+
+def test_policy_table_rejects_duplicate_policy_names() -> None:
     pytest.skip(TODO)
 
 

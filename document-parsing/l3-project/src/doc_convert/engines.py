@@ -7,9 +7,8 @@ from typing import Protocol
 
 from anthropic import AsyncAnthropic
 
+from doc_convert.config import VisionSettings
 from doc_convert.models import Block
-
-DEFAULT_MODEL = "claude-opus-5-5"
 
 
 class PageEngineError(Exception):
@@ -66,11 +65,15 @@ class TesseractOcr:
 
 class AnthropicVisionParser:
     """`VisionParser` that sends the rendered page image to Claude and asks for Markdown that
-    follows a given schema. Records nothing itself: the caller measures cost and latency."""
+    follows a given schema. Records nothing itself: the caller measures cost and latency.
 
-    def __init__(self, client: AsyncAnthropic, model: str = DEFAULT_MODEL) -> None:
+    The model comes from `VisionSettings` (default `claude-haiku-5-5`, a bulk role); send no
+    `temperature`, set `output_config.effort` from the settings and ask for the schema with
+    `output_config.format` (or `messages.parse`)."""
+
+    def __init__(self, client: AsyncAnthropic, settings: VisionSettings) -> None:
         self.client = client
-        self.model = model
+        self.settings = settings
 
     async def parse_page(self, pdf_path: str, page_number: int) -> list[Block]:
         raise NotImplementedError

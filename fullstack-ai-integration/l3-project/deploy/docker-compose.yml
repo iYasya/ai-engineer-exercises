@@ -1,5 +1,5 @@
 # Skeleton. TODO: build contexts for `web` (Next.js) and `api` (FastAPI, from the backend-api project),
-# an S3-compatible service (LocalStack or MinIO) and a queue for indexing. Do not publish web/api ports
+# MinIO (S3-compatible, see the MinIO TODO below) and a queue for indexing. Do not publish web/api ports
 # directly; only the proxy is reachable from outside.
 services:
   proxy:
@@ -13,3 +13,5 @@ services:
       BACKEND_URL: http://api:8000
   api:
     build: { context: ../../backend-api/l3-project } # TODO: your FastAPI service
+  # TODO: minio — a pinned `minio/minio` image running `server /data`, with a bucket for uploads and CORS
+  # allowing the browser's presigned PUT; `api` reaches it by service name, the browser through the proxy.

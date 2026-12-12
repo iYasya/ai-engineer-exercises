@@ -28,3 +28,8 @@ def test_ingestion_resumes_after_llm_outage_ends() -> None:
 
 def test_worker_exits_cleanly_on_sigterm() -> None:
     pytest.skip(TODO)
+
+
+def test_ollama_embedder_returns_one_vector_per_text() -> None:
+    """Needs the `ollama` service with `nomic-embed-text` pulled."""
+    pytest.skip(TODO)

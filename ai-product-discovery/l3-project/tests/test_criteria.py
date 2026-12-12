@@ -45,3 +45,9 @@ def test_choose_pattern_picks_automation_only_when_strictly_cheaper() -> None:
 
 def test_choose_pattern_rejects_rates_outside_0_1() -> None:
     pytest.skip(TODO)
+
+
+def test_choose_pattern_uses_the_fp_fn_rates_measured_on_the_labelled_set() -> None:
+    """Feed the rates from `compute_metrics` into `choose_pattern`; the decision matches the
+    hand-built FP/FN error-cost table."""
+    pytest.skip(TODO)

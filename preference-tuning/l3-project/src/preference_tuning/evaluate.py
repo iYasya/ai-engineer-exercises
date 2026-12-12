@@ -1,8 +1,9 @@
-"""Stage 3: pairwise win rate against the SFT model, with a bootstrap CI and length change."""
+"""Stage 3: position-swapped pairwise win rate against the SFT model, with a 95% bootstrap CI,
+the length change in tokens and the win rate on similar-length pairs."""
 
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 
 from preference_tuning.clients import PairJudge
 from preference_tuning.models import (
@@ -20,9 +21,12 @@ def compare_position_swapped(
     dpo_reply: str,
     sft_reply: str,
     judge: PairJudge,
+    count_tokens: Callable[[str], int],
 ) -> Comparison:
     """Judge the two replies twice, once in each order, and record both verdicts as stored
-    (`verdict_dpo_first` is about order DPO/SFT, `verdict_sft_first` about order SFT/DPO)."""
+    (`verdict_dpo_first` is about order DPO/SFT, `verdict_sft_first` about order SFT/DPO), plus the
+    reply lengths in tokens from `count_tokens` (a model tokenizer's `len(encode(text))`; the
+    caller supplies it so tests need no download)."""
     raise NotImplementedError
 
 
@@ -47,10 +51,10 @@ def win_rate_report(
     length_tolerance: float = 0.1,
     seed: int = 0,
 ) -> WinRateReport:
-    """Build the report: mean outcome with CI, mean reply length (characters) of SFT and DPO,
+    """Build the report: mean outcome with CI, mean reply length in tokens of SFT and DPO,
     the number of prompts whose two verdicts disagreed, and the win rate restricted to comparisons
-    whose lengths differ by at most `length_tolerance` (relative to the longer reply), or `None`
-    when none qualify. Raises `ValueError` on empty input."""
+    whose token lengths differ by at most `length_tolerance` (0.1 in the project, relative to
+    the longer reply), or `None` when none qualify. Raises `ValueError` on empty input."""
     raise NotImplementedError
 
 
@@ -59,9 +63,11 @@ def generate_comparisons(
     dpo_replies: Mapping[str, str],
     sft_replies: Mapping[str, str],
     judge: PairJudge,
+    count_tokens: Callable[[str], int],
 ) -> list[Comparison]:
-    """Compare on every prompt id present in all three mappings (held-out prompts only; the
-    caller guarantees they were not used for pair building). Sorted by prompt id."""
+    """Compare on every prompt id present in all three mappings (the project uses 100 held-out
+    prompts that were not used for pair building; the caller guarantees that).
+    Sorted by prompt id."""
     raise NotImplementedError
 
 

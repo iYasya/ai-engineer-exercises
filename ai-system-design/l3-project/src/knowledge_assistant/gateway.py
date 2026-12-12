@@ -44,8 +44,8 @@ class Gateway:
         -> `choose_route` -> try the primary, move to the next model only on a retryable
         `LlmError` (a non-retryable one is raised at once) -> `settle` with real usage, or with 0
         on failure -> raise `AllModelsFailed` if every model failed. `max_tokens` is capped
-        by `ctx.plan.max_output_tokens`. Spans: `gateway.complete` with a child `llm.call` per
-        attempt,
+        by `ctx.plan.max_output_tokens`; `effort` comes from `llm.EFFORT_BY_MODEL` (default
+        "medium"). Spans: `gateway.complete` with a child `llm.call` per attempt,
         carrying the route reason, model and token counts.
         """
         raise NotImplementedError

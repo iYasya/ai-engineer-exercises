@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Awaitable, Callable
+from collections.abc import Awaitable, Callable, Sequence
 from datetime import datetime
 from typing import Any, Protocol
 
@@ -63,6 +63,18 @@ class SavingsSummary(BaseModel):
         return self.prompt_cache_savings_usd + self.response_cache_savings_usd
 
 
+class MechanismSavings(BaseModel):
+    mechanism: str  # "prompt cache" | "response cache"
+    requests: int
+    cost_without_cache: float
+    cost_with_cache: float
+
+    @property
+    def saving_pct(self) -> float:
+        """100 * (without - with) / without; 0.0 when `cost_without_cache` is 0."""
+        raise NotImplementedError
+
+
 class SavingsLedger:
     """Documents the savings: what each optimisation avoided compared with a plain call.
 
@@ -82,6 +94,15 @@ class SavingsLedger:
 
     def summary(self) -> SavingsSummary:
         raise NotImplementedError
+
+    def by_mechanism(self) -> list[MechanismSavings]:
+        """One row per mechanism: the requests it touched and the cost without and with it."""
+        raise NotImplementedError
+
+
+def format_savings(rows: Sequence[MechanismSavings]) -> str:
+    """A table: `mechanism | requests | cost_without_cache | cost_with_cache | saving_%`."""
+    raise NotImplementedError
 
 
 class CachedExtractor:

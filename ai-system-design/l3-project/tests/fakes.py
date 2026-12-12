@@ -153,9 +153,9 @@ class CollectingSink:
         self.spans.append(span)
 
 
-FREE = Plan("free", 1_000, 10_000, 5, frozenset({"small"}), 256)
+FREE = Plan("free", 20_000, 200_000, 5, frozenset({"small"}), 4_096)
 ENTERPRISE = Plan(
-    "enterprise", 100_000, 5_000_000, 600, frozenset({"small", "large", "backup"}), 2048
+    "enterprise", 100_000, 5_000_000, 600, frozenset({"small", "large", "backup"}), 16_000
 )
 
 

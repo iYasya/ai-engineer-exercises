@@ -41,7 +41,7 @@ def test_validate_flags_negative_case_with_sources() -> None:
     pytest.skip(TODO)
 
 
-def test_validate_flags_too_few_negative_cases() -> None:
+def test_validate_flags_fewer_than_15_negative_cases() -> None:
     pytest.skip(TODO)
 
 

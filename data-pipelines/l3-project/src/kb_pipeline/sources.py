@@ -68,10 +68,11 @@ class FakeSource:
         return sorted(rows, key=lambda r: (r.updated_at, r.key))
 
 
-class PostgresArticleSource:
-    """`articles(id, title, body, updated_at)` table via psycopg (`integration`)."""
+class DocumentsTableSource:
+    """The sql-postgres `documents` table via psycopg (`integration`); the columns are the ones
+    of that project's canonical table (key = the primary key, content = the text column)."""
 
-    name = "articles"
+    name = "documents"
 
     def __init__(self, dsn: str) -> None:
         self.dsn = dsn
@@ -81,24 +82,29 @@ class PostgresArticleSource:
         raise NotImplementedError
 
 
-class TicketApiSource:
-    """REST API of a ticket system via httpx, following pagination (`integration`)."""
+class GithubIssuesSource:
+    """Issues of `fastapi/fastapi` from the GitHub REST API via httpx2, following the `Link`
+    header pagination (`integration`; tests and CI use recorded pages from `tests/fixtures/`,
+    served by an `httpx2.MockTransport`, never the live API)."""
 
-    name = "tickets"
+    name = "issues"
 
-    def __init__(self, base_url: str, token: str) -> None:
+    def __init__(self, base_url: str = "https://api.github.com", token: str | None = None) -> None:
         self.base_url = base_url
         self.token = token
 
     def fetch(self, since: datetime | None, until: datetime | None = None) -> Sequence[Record]:
-        """Pass `since` as the API's `updated_after` filter; map HTTP errors to `SourceError`."""
+        """Pass `since` as the API's `since` parameter (GitHub treats it as inclusive, so drop
+        rows with `updated_at <= since` yourself); key = issue number; map HTTP errors, including
+        rate limiting, to `SourceError`."""
         raise NotImplementedError
 
 
-class S3FileSource:
-    """Text files in an S3 or MinIO bucket; `updated_at` is the object's `LastModified`."""
+class DocsFilesSource:
+    """FastAPI docs Markdown pages in a MinIO (S3) bucket; `updated_at` is the object's
+    `LastModified`, key = the object key."""
 
-    name = "files"
+    name = "docs_files"
 
     def __init__(self, endpoint_url: str, bucket: str, prefix: str = "") -> None:
         self.endpoint_url = endpoint_url

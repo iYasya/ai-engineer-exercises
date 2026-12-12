@@ -8,7 +8,8 @@ TODO = "not written yet"
 
 
 @pytest.mark.gpu
-def test_train_reproduces_loss_curve_with_same_seed_on_24gb_gpu() -> None:
+def test_rerun_with_same_seed_gives_final_val_loss_within_2_percent() -> None:
+    """Two runs on the rented 24 GB GPU; compare `TrainResult.final_val_loss`."""
     pytest.skip(TODO)
 
 

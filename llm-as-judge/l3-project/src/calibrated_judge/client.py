@@ -6,6 +6,8 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any, Protocol
 
+from calibrated_judge.config import JUDGE_EFFORT, JUDGE_MAX_TOKENS, judge_model
+
 
 @dataclass(frozen=True, slots=True)
 class JudgeCompletion:
@@ -38,17 +40,18 @@ class AnthropicJudgeClient:
     enforces the dropped constraints. Return the text block(s) only (skip thinking blocks), and
     raise when `stop_reason` is `"refusal"` or `"max_tokens"`: the text may not match the schema.
 
-    Do not send `temperature`: `claude-opus-5-5` rejects sampling parameters with a 400. Its
-    thinking is always on and counts toward `max_tokens`, so keep the limit generous and set
-    the depth with `effort`."""
+    The default model is `config.judge_model()` (`claude-haiku-5-5`: the judge is a bulk role).
+    Do not send `temperature`: Haiku 5.5 and Opus 5.5 reject non-default sampling parameters with
+    a 400. Thinking is adaptive and counts toward `max_tokens`, so keep the limit generous and
+    set the depth with `effort` (see `config.py`)."""
 
     def __init__(
         self,
-        default_model: str = "claude-opus-5-5",
-        max_tokens: int = 16_000,
-        effort: str = "medium",
+        default_model: str | None = None,
+        max_tokens: int = JUDGE_MAX_TOKENS,
+        effort: str = JUDGE_EFFORT,
     ) -> None:
-        self.default_model = default_model
+        self.default_model = default_model or judge_model()
         self.max_tokens = max_tokens
         self.effort = effort
 

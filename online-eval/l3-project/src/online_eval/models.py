@@ -1,5 +1,5 @@
-"""Shared data types. The feature under evaluation is a ticket classifier (as in eval-design);
-swap the domain if you evaluate another feature, but keep the shape."""
+"""Shared data types. The feature under evaluation is the eval-design Bitext ticket classifier
+behind a FastAPI endpoint; swap the domain if you evaluate another feature, but keep the shape."""
 
 from __future__ import annotations
 

@@ -36,7 +36,7 @@ def test_same_key_with_other_args_is_rejected() -> None:
 
 
 def test_read_tool_retries_on_timeout() -> None:
-    """Use `crm.latency` above the tool's timeout, or `crm.fail_next(n)`."""
+    """Use `crm.latency` above the tool's 2 s timeout, or `crm.fail_next(n)`: 3 attempts."""
     pytest.skip(TODO)
 
 
@@ -46,4 +46,5 @@ def test_write_tool_retry_reuses_its_idempotency_key() -> None:
 
 
 def test_every_call_is_logged_with_duration_and_outcome() -> None:
+    """The log holds name, arguments, duration and result."""
     pytest.skip(TODO)

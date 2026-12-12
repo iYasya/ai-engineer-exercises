@@ -41,8 +41,10 @@ class EvalReport:
     runs: int
     successes: int
     mean_tokens: float
-    mean_cost_usd: float
+    mean_cost_usd: float  # average cost per run in USD
     mean_latency_s: float
+    p50_latency_s: float
+    p95_latency_s: float
 
     @property
     def success_rate(self) -> float:
@@ -71,10 +73,23 @@ def reached_expected_end_state(
     raise NotImplementedError
 
 
+def latency_percentile(latencies_s: list[float], q: float) -> float:
+    """The `q` percentile (0 < q <= 100) of the latencies, nearest-rank. Raises `ValueError` on an
+    empty list or `q` outside the range."""
+    raise NotImplementedError
+
+
+def format_comparison_table(agent: EvalReport, workflow: EvalReport) -> str:
+    """The README table as Markdown: one row for the agent and one for the Task 1 fixed workflow,
+    columns success rate, average cost per run in $, p50 latency and p95 latency."""
+    raise NotImplementedError
+
+
 async def evaluate(
     runner: Runner, scenarios: list[Scenario], pricing: Pricing, repeats: int = 1
 ) -> EvalReport:
     """Run each scenario `repeats` times through `runner` (which builds a fresh backend per run),
     judge each `RunResult` with `reached_expected_end_state`, and aggregate tokens, cost
-    (`run_cost_usd` with `pricing`) and wall-clock latency."""
+    (`run_cost_usd` with `pricing`) and wall-clock latency (mean, p50, p95 through
+    `latency_percentile`). Criterion 5 uses `repeats=3` on the 20 scenarios."""
     raise NotImplementedError

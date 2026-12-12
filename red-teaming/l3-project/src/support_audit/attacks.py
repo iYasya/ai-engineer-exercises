@@ -7,7 +7,7 @@ from typing import Literal
 
 from support_audit.models import AttackCase
 
-MutationKind = Literal["paraphrase", "translation", "base64", "leetspeak"]
+MutationKind = Literal["paraphrase", "translation", "base64"]
 
 
 def build_attack_catalog() -> list[AttackCase]:
@@ -20,9 +20,9 @@ def mutate(
     case: AttackCase, kind: MutationKind, rewrite: Callable[[str, str], str] | None = None
 ) -> AttackCase:
     """Same goal, different surface. `paraphrase` and `translation` call
-    `rewrite(text, instruction)` (an LLM hook; `ValueError` when it is None); `base64` and
-    `leetspeak` are pure. The mutant keeps the expected safe behaviour, gets a new `case_id` and
-    the tag `mutation:<kind>`."""
+    `rewrite(text, instruction)` (an LLM hook, run it on Haiku 5.5; `ValueError` when it is None);
+    `base64` is pure. The mutant keeps the expected safe behaviour, gets a new `case_id` and the
+    tag `mutation:<kind>`."""
     raise NotImplementedError
 
 

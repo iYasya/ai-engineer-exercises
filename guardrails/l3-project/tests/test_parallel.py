@@ -38,5 +38,7 @@ def test_added_p95_is_computed_from_baseline_and_guarded_runs() -> None:
 
 @pytest.mark.live
 def test_measured_added_p95_with_real_classifier_is_at_most_150_ms() -> None:
-    """The acceptance measurement: real rails, real generation, p95 added latency <= 150 ms."""
+    """The acceptance measurement (criterion 3): 100 requests through `measure_added_latency`
+    with real rails and a real generation, compared with the same 100 requests without rails;
+    asserts added p95 <= 150 ms and prints the baseline / guarded / added table."""
     pytest.skip(TODO)

@@ -2,15 +2,38 @@
 
 from __future__ import annotations
 
-from typing import Protocol
+from typing import Literal, Protocol
 
 from anthropic import AsyncAnthropic
 
 from event_ingestion.events import DocumentEvent
 
+# Model ids are configuration, not inline in calls. Summaries are a bulk role (every document),
+# so they run on Haiku 5.5; embeddings run locally on Ollama.
+SUMMARY_MODEL = "claude-haiku-5-5"
+SUMMARY_MAX_TOKENS = 16000  # adaptive thinking counts toward max_tokens, so leave room
+SUMMARY_EFFORT: Literal["low", "medium", "high", "xhigh", "max"] = "low"
+EMBEDDING_MODEL = "nomic-embed-text"
+
 
 class Embedder(Protocol):
     async def embed(self, text: str) -> list[float]: ...
+
+
+class OllamaEmbedder:
+    """`Embedder` on a local Ollama server (`nomic-embed-text` by default), called with `httpx2`
+    (`POST {base_url}/api/embed`). Raises `RateLimited` never; an unreachable server or a model
+    that was not pulled raises an ordinary exception, so the message is retried and then
+    dead-lettered."""
+
+    def __init__(
+        self, base_url: str = "http://localhost:11434", model: str = EMBEDDING_MODEL
+    ) -> None:
+        self.base_url = base_url
+        self.model = model
+
+    async def embed(self, text: str) -> list[float]:
+        raise NotImplementedError
 
 
 class ProcessingStore(Protocol):
@@ -60,16 +83,26 @@ class EmbedHandler:
 
 
 class SummarizeHandler:
-    """`document.parsed`: summarize with the Messages API (default model `claude-opus-5-5`).
+    """`document.parsed`: summarize with the Messages API (`SUMMARY_MODEL`, Haiku 5.5: a bulk role).
+    Haiku 5.5 thinks adaptively and rejects non-default sampling parameters: send no
+    `temperature`, send `max_tokens=self.max_tokens` and `output_config={"effort": self.effort}`.
     A `RateLimitError` from the SDK becomes `consumer.RateLimited` with the `retry-after` header
     value; the SDK's own retries should be low so the queue does the waiting."""
 
     def __init__(
-        self, store: ProcessingStore, client: AsyncAnthropic, model: str = "claude-opus-5-5"
+        self,
+        store: ProcessingStore,
+        client: AsyncAnthropic,
+        model: str = SUMMARY_MODEL,
+        *,
+        max_tokens: int = SUMMARY_MAX_TOKENS,
+        effort: Literal["low", "medium", "high", "xhigh", "max"] = SUMMARY_EFFORT,
     ) -> None:
         self.store = store
         self.client = client
         self.model = model
+        self.max_tokens = max_tokens
+        self.effort = effort
 
     async def __call__(self, event: DocumentEvent) -> None:
         raise NotImplementedError

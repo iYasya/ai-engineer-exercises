@@ -18,13 +18,13 @@ from governance_pack.models import (
 )
 
 
-def check_inventory(entries: list[InventoryEntry], *, minimum: int = 8) -> list[Finding]:
+def check_inventory(entries: list[InventoryEntry], *, minimum: int = 11) -> list[Finding]:
     """Check the use-case inventory.
 
-    Findings: fewer than `minimum` entries; duplicate ids; an entry without `article`; a high-risk
-    entry without `annex_iii_area` (or a non-high-risk entry that has one); an entry without
-    obligations or whose obligations lack a date or source; a prohibited entry (flag it, a
-    prohibited practice cannot be launched). Pure function, no I/O.
+    Findings: fewer than `minimum` entries (the 8 from Task 1 plus the 3 solutions); duplicate
+    ids; an entry without `article`; a high-risk entry without `annex_iii_area` (or a non-high-risk
+    entry that has one); an entry without obligations or whose obligations lack a date or source;
+    a prohibited entry (flag it, a prohibited practice cannot be launched). Pure function, no I/O.
     """
     raise NotImplementedError
 
@@ -49,10 +49,11 @@ def check_risk_register(
     """Check the risk register.
 
     Findings: a solution in `solution_ids` with fewer than `min_risks` risks; a risk with no
-    owner or no controls; a technical control with no evidence; a residual score higher than the
-    inherent score (both via `residual_score`); a `review_date` before `as_of` (the caller passes
-    the date, the check never reads the clock). When `evidence_root` is given, each evidence path
-    must exist under it (reads the filesystem, never the network).
+    owner or no controls; a technical control with no evidence that is not marked
+    `no_evidence=True` (an error), a marked one (a warning), or one that has both; a residual
+    score higher than the inherent score (both via `residual_score`); a `review_date` before
+    `as_of` (the caller passes the date, the check never reads the clock). When `evidence_root`
+    is given, each evidence path must exist under it (reads the filesystem, never the network).
     """
     raise NotImplementedError
 
@@ -76,7 +77,8 @@ def check_pack(
     residual risk (the maximum `residual_score` over its risks; a tie for the maximum is a
     warning, not an error); every inventory `solution_id` and every risk `solution_id` refers to
     a listed solution; every solution has at least one inventory entry (its AI Act class, role
-    and dates); there are three solutions; the ISO/IEC 42001 gap list is not empty and
-    every gap has a `gap` text unless its status says the requirement is met.
+    and dates); there are three solutions; the ISO/IEC 42001 gap list is not empty, covers
+    every clause from 4 to 10 (a clause is the part of `IsoGap.clause` before the first dot), and
+    every gap has a `gap` text and an `action` unless its status says the requirement is met.
     """
     raise NotImplementedError

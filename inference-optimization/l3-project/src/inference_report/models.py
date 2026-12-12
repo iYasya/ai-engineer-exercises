@@ -22,7 +22,10 @@ class LengthDistribution(BaseModel):
     output_min: int = Field(gt=0)
     output_max: int = Field(gt=0)
     shared_prefix_tokens: int = Field(ge=0)
-    """Tokens of a system prompt shared by every request (what prefix caching can reuse)."""
+    """Tokens of the shared system prompt (2k in the project; what prefix caching can reuse)."""
+    shared_prefix_fraction: float = Field(ge=0, le=1)
+    """Share of requests that start with the shared system prompt ("part of the requests"); the
+    others get `RequestSpec.shared_prefix_tokens == 0`."""
 
 
 class Slo(BaseModel):
@@ -36,7 +39,7 @@ class RequestSpec(BaseModel):
     request_id: int
     input_tokens: int
     output_tokens: int
-    shared_prefix_tokens: int
+    shared_prefix_tokens: int  # 0 for a request without the shared system prompt
 
 
 class RequestResult(BaseModel):

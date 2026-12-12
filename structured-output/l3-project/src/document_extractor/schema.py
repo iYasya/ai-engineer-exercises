@@ -13,7 +13,7 @@ from typing import Literal, Self
 
 from pydantic import BaseModel, Field, model_validator
 
-DocumentType = Literal["invoice", "receipt", "contract", "letter", "report", "other"]
+DocumentType = Literal["invoice", "contract", "act", "receipt", "letter", "report", "other"]
 CounterpartyRole = Literal["buyer", "seller", "issuer", "recipient", "signatory", "other"]
 
 

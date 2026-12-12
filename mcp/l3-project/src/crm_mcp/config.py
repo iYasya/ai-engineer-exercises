@@ -8,6 +8,11 @@ from dataclasses import dataclass, field
 SCOPE_READ = "crm:read"
 SCOPE_WRITE = "crm:write"
 
+# The model of your own client (`client.py`): one short tool-use loop where answer quality
+# matters, so Opus. On Opus 5.5 thinking cannot be disabled and counts toward `max_tokens`
+# (~16000, steer with `effort`); no `temperature`.
+CLIENT_MODEL: str = os.environ.get("CRM_MCP_CLIENT_MODEL", "claude-opus-5-5")
+
 
 @dataclass(frozen=True, slots=True)
 class Settings:

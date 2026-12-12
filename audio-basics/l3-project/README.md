@@ -24,14 +24,16 @@ duration, peak level, share of clipped samples and share of speech.
   (`uv run audio-prep INPUT --out OUT.wav --segments segments.json --report`).
 - `tests/signals.py` — working helpers: `sine`, `sweep`, `to_pcm16`, `speech_with_pauses` (synthetic
   tone bursts over noise with ground truth; test infrastructure, already working).
-- `tests/conftest.py` — the `speech_clip` fixture.
+- `tests/conftest.py` — the `speech_clip` fixture (the energy-VAD tests use it on purpose; the Silero
+  test uses a LibriSpeech phrase mix instead).
 - `tests/test_*.py` — a test plan: every test is skipped until you write it.
 
 Stubs raise `NotImplementedError`; their contract is in the docstrings. Change the types if your design
 needs it. Not scaffolded: the spectrogram plots and the codec comparison table from the tasks.
 
 Markers, deselected by default via `addopts`: `integration` needs the real `ffmpeg` binary on PATH;
-`heavy` needs the optional Silero extra (`uv sync --extra silero`, pulls in torch). The lock file
+`heavy` needs the optional Silero extra (`uv sync --extra silero`, pulls in torch) and, for the Silero
+test, LibriSpeech `test-clean` phrases (manual download, never in the default run). The lock file
 includes the extra only if it resolved; see `uv.lock`. `silero_vad` must be imported lazily.
 
 Done when no test is skipped and all checks below pass.

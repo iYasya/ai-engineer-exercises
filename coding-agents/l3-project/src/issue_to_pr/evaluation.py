@@ -1,4 +1,8 @@
-"""The eval harness: hidden tests, repeated runs, pass@k, pass^k and cost per solved task."""
+"""The eval harness: hidden tests, repeated runs, pass@k, pass^k and cost per solved task.
+
+The eval is 20 tasks x 5 attempts. The agent model is `AgentConfig.model` (default
+`claude-opus-5-5`, the main agent role where quality matters); no model is named here.
+"""
 
 from __future__ import annotations
 
@@ -44,7 +48,7 @@ class EvalSummary:
     pass_hat_k: float
     k: int
     cost_per_solved_usd: float | None  # None when nothing was solved
-    mean_duration_s: float
+    median_duration_s: float  # median over tasks of the task's mean attempt duration
 
 
 async def run_eval(

@@ -19,9 +19,9 @@ TEST_SPEC = PreprocessSpec(size=(64, 64), mean=(0.5, 0.5, 0.5), std=(0.25, 0.25,
 class FakeClassifier:
     """Returns the same prediction for every row."""
 
-    def __init__(self, category: str = "shoes", score: float = 0.9) -> None:
+    def __init__(self, breed: str = "Abyssinian", score: float = 0.9) -> None:
         self.spec = TEST_SPEC
-        self._prediction = ClassPrediction(category=category, score=score)
+        self._prediction = ClassPrediction(breed=breed, score=score)
         self.calls = 0
         self.last_batch: Any = None
 
@@ -39,7 +39,7 @@ class FakeDetector:
         self._detections = list(
             detections
             if detections is not None
-            else [Detection(DetectionLabel.PRODUCT, 0.8, Box(8.0, 8.0, 56.0, 56.0))]
+            else [Detection(DetectionLabel.CAT, 0.8, Box(8.0, 8.0, 56.0, 56.0))]
         )
         self.calls = 0
         self.last_batch: Any = None

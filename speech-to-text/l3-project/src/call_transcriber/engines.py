@@ -48,7 +48,13 @@ class LocalWhisperEngine:
 
 
 class ApiEngine:
-    """A provider STT API (extra `api`) with word-level timestamps."""
+    """A provider STT API (extra `api`) that returns word-level timestamps.
+
+    Use Deepgram `nova-3` over its REST endpoint with `httpx2` (the `words[].start` / `.end`
+    fields), not OpenAI: on OpenAI only the deprecated `whisper-1` returns word timestamps (it
+    shuts down 2027-02-26), and the current `gpt-transcribe` returns none. `Settings.model` holds
+    the model name, the API key comes from the environment. Import `httpx2` lazily.
+    """
 
     def __init__(self, settings: Settings) -> None:
         raise NotImplementedError

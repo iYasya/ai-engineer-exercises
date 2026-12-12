@@ -44,4 +44,6 @@ def test_backoff_grows_exponentially_with_jitter_and_cap() -> None:
 
 
 def test_trace_has_usage_latency_attempts_and_prompt_version() -> None:
+    """One trace: provider, model, prompt version, token usage, latency, attempts, status and the
+    provider's request id."""
     pytest.skip(TODO)

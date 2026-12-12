@@ -24,7 +24,8 @@ def test_load_examples_rejects_duplicate_id_and_rail_pairs() -> None:
 
 
 def test_labelled_set_has_200_plus_examples_with_all_three_kinds() -> None:
-    """Checks `data/labelled.jsonl` once you have written it."""
+    """Checks `data/labelled.jsonl` once you have written it: Task 2's 100 responses, Task 6's 40
+    requests and your own examples."""
     pytest.skip(TODO)
 
 

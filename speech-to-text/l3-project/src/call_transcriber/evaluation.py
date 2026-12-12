@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+import time
+from collections.abc import Callable, Sequence
 from pathlib import Path
 
 from pydantic import BaseModel
@@ -12,34 +13,67 @@ from call_transcriber.engines import SttEngine
 from call_transcriber.models import SpeakerTurn
 
 
-class LabelledClip(BaseModel):
+class WerClip(BaseModel):
+    """A LibriSpeech `test-clean` clip with its reference transcript (single speaker, so no DER)."""
+
     audio: Path
     reference_text: str
-    reference_turns: list[SpeakerTurn]
     duration: float
+
+
+class DerSegment(BaseModel):
+    """An AMI (`edinburghcstr/ami`) segment with its reference RTTM (multi-speaker, so no WER)."""
+
+    audio: Path
+    reference_rttm: Path
+    duration: float
+
+
+class EvalManifest(BaseModel):
+    wer_clips: list[WerClip]
+    der_segments: list[DerSegment]
 
 
 class EngineScore(BaseModel):
     engine: str
-    wer_raw: float
-    wer_normalized: float
-    der: float
-    clips: int
+    wer: float  # normalised, over the WER clips
+    der: float  # over the DER segments
+    rtf: float  # processing seconds / audio seconds
+    cost_per_audio_hour: float  # $ per audio hour (from `Settings`)
+    wer_clips: int
+    der_segments: int
 
 
-def load_manifest(path: Path) -> list[LabelledClip]:
-    """Read a JSON list of clips. Raises `ValueError` when fewer than 20 clips are listed."""
+def load_manifest(path: Path) -> EvalManifest:
+    """Read the JSON manifest `{"wer_clips": [...], "der_segments": [...]}`.
+
+    Raises `ValueError` when fewer than 20 WER clips or fewer than 5 DER segments are listed.
+    """
     raise NotImplementedError
 
 
-def evaluate(engine: SttEngine, diarizer: Diarizer, clips: Sequence[LabelledClip]) -> EngineScore:
-    """Score `engine` on `clips`: WER (raw and normalised) from its words, DER from `diarizer`
-    turns against `reference_turns`. Corpus-level scores (total errors / total reference words,
-    total DER error time / total reference speech), not a mean of per-clip rates.
-    Must be deterministic for a deterministic engine and diarizer."""
+def load_rttm(path: Path) -> list[SpeakerTurn]:
+    """Parse the `SPEAKER` lines of a reference RTTM file into turns."""
+    raise NotImplementedError
+
+
+def evaluate(
+    engine: SttEngine,
+    diarizer: Diarizer,
+    manifest: EvalManifest,
+    *,
+    cost_per_audio_hour: float,
+    clock: Callable[[], float] = time.perf_counter,
+) -> EngineScore:
+    """Score `engine` on the manifest: normalised WER from its words on `wer_clips`, DER from
+    `diarizer` turns against `load_rttm(reference_rttm)` on `der_segments`, and RTF
+    (`clock` seconds spent / audio seconds) over both sets. Corpus-level scores (total errors /
+    total reference words, total DER error time / total reference speech), not a mean of per-clip
+    rates. Deterministic for a deterministic engine, diarizer and `clock`."""
     raise NotImplementedError
 
 
 def format_table(scores: Sequence[EngineScore]) -> str:
-    """One row per engine, sorted by name, fixed column order and rounding."""
+    """Markdown table `engine | WER | DER | RTF | $ per audio hour`: one row per engine, sorted by
+    name, fixed column order and rounding."""
     raise NotImplementedError

@@ -52,8 +52,9 @@ class LlmEvalRunner:
 
 
 def load_cases(path: Path) -> list[EvalCase]:
-    """Read the golden set (one `EvalCase` JSON object per line). Raises ValueError on a bad line
-    or duplicate `case_id`."""
+    """Read the golden set (one `EvalCase` JSON object per line; labelled Bitext customer-support
+    tickets). Raises ValueError on a bad line, a duplicate `case_id`, or fewer than 50 cases (the
+    gate needs at least 50 labelled tickets)."""
     raise NotImplementedError
 
 

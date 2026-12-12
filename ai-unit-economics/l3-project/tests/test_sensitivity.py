@@ -33,3 +33,7 @@ def test_inputs_are_not_mutated() -> None:
 
 def test_default_scenarios_cover_all_required_cases() -> None:
     pytest.skip(TODO)
+
+
+def test_margin_table_per_plan_covers_every_default_scenario() -> None:
+    pytest.skip(TODO)

@@ -24,7 +24,9 @@ def check_collector_config(path: Path) -> list[str]:
 def check_alert_rules(path: Path) -> list[str]:
     """Parse the Prometheus rules file and report problems. Required: one alert on the error
     ratio per provider and one on hourly cost, each with `expr`, `for`, `labels.severity` and a
-    `summary` annotation, and an `expr` that uses a threshold number."""
+    `summary` annotation. The error-ratio `expr` uses a 5-minute window (`[5m]`) and compares
+    against `0.05` (fixed by the project); the cost `expr` compares the hourly cost against a
+    threshold number of your choice (the project suggests 1, i.e. $1)."""
     raise NotImplementedError
 
 

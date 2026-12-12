@@ -7,7 +7,7 @@ from anthropic.types import ToolParam, ToolResultBlockParam
 from mcp import Client
 from mcp.types import CallToolResult, Tool
 
-MODEL = "claude-opus-5-5"
+from crm_mcp.config import CLIENT_MODEL
 
 
 def to_anthropic_tools(tools: list[Tool]) -> list[ToolParam]:
@@ -30,10 +30,16 @@ def to_tool_result(tool_use_id: str, result: CallToolResult) -> ToolResultBlockP
 
 
 async def run_conversation(
-    llm: AsyncAnthropic, mcp: Client, user_message: str, *, max_turns: int = 8
+    llm: AsyncAnthropic,
+    mcp: Client,
+    user_message: str,
+    *,
+    model: str = CLIENT_MODEL,
+    max_turns: int = 8,
 ) -> str:
     """Tool-use loop: list the server's tools, send them to the model, execute each `tool_use`
-    through `mcp.call_tool`, feed the results back, and return the final text.
+    through `mcp.call_tool`, feed the results back, and return the final text. `model` defaults to
+    `CLIENT_MODEL` from `config.py`.
 
     A protocol error raised by `mcp.call_tool` (`MCPError`) is also fed back as an error result
     rather than crashing the loop. Raises `RuntimeError` after `max_turns` model calls.

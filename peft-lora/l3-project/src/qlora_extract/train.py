@@ -3,7 +3,6 @@ inside the functions (or under `TYPE_CHECKING`) so the rest of the package works
 
 from __future__ import annotations
 
-from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -50,14 +49,6 @@ def estimate_trainable_params(
     raise NotImplementedError
 
 
-def estimate_memory_gb(num_params: int, mode: str, *, trainable_params: int = 0) -> float:
-    """Rough weights + gradients + optimizer-state memory (activations excluded) for `mode` in
-    {"full", "lora", "qlora"}. Document the bytes per parameter you assume: it is your
-    estimate, to be compared with the measured `peak_memory_gb`.
-    Raises `ValueError` for an unknown `mode`."""
-    raise NotImplementedError
-
-
 def train(config: TrainConfig, tracker: ExperimentTracker) -> TrainResult:
     """Run SFT with `SFTTrainer` and a `peft_config` on a 4-bit NF4 base loaded at
     `revision=config.base_model_revision` (model and tokenizer).
@@ -68,25 +59,6 @@ def train(config: TrainConfig, tracker: ExperimentTracker) -> TrainResult:
     same config on the same hardware reproduces the run. Needs a CUDA GPU and the `train` extra.
     Raises `RuntimeError` if CUDA is unavailable (check before downloading anything).
     """
-    raise NotImplementedError
-
-
-TrainFn = Callable[[TrainConfig, ExperimentTracker], TrainResult]
-
-
-def sweep(
-    base: TrainConfig,
-    learning_rates: list[float],
-    ranks: list[int],
-    make_tracker: Callable[[str], ExperimentTracker],
-    *,
-    train_fn: TrainFn = train,
-) -> list[TrainResult]:
-    """Train once per (learning rate, rank) pair, each with its own `output_dir` and
-    `tracker_run_name` derived from `base`, and its own tracker run from
-    `make_tracker(run_name)` so runs never mix params or curves; `lora_alpha` follows your rule
-    (document it). `train_fn` is injected so the grid logic is testable without a GPU.
-    Results are returned in grid order, learning rate major."""
     raise NotImplementedError
 
 

@@ -23,6 +23,6 @@ def test_client_points_at_base_url_with_key() -> None:
     pytest.skip(TODO)
 
 
-def test_existing_app_code_works_unchanged_after_switching_only_base_url_and_model() -> None:
+def test_task1_client_script_works_unchanged_after_switching_only_base_url_key_and_model() -> None:
     """Run the same app function against a hosted-style and a self-hosted settings pair."""
     pytest.skip(TODO)

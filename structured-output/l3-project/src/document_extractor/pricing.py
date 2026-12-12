@@ -13,6 +13,7 @@ class ModelPrice:
 
 
 PRICES: dict[str, ModelPrice] = {
+    # Keyed by the model id in config.py: add a row when you change the model.
     "claude-opus-5-5": ModelPrice(input_per_mtok=Decimal("4"), output_per_mtok=Decimal("20")),
 }
 

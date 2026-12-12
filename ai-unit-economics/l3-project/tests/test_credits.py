@@ -33,13 +33,3 @@ def test_report_usage_sends_credits_to_sink() -> None:
 
 def test_retry_of_same_task_does_not_double_bill() -> None:
     pytest.skip(TODO)
-
-
-def test_stripe_sink_rejects_a_live_mode_key() -> None:
-    pytest.skip(TODO)
-
-
-@pytest.mark.live
-def test_live_usage_reaches_stripe_meter_in_test_mode() -> None:
-    """`StripeMeterSink` with STRIPE_API_KEY (sk_test_...); a repeated identifier is dropped."""
-    pytest.skip(TODO)

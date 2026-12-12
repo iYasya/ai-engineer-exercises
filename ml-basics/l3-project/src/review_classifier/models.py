@@ -10,6 +10,8 @@ import pandas as pd
 TEXT_COLUMN = "text"
 LABEL_COLUMN = "label"
 RANDOM_STATE = 42
+NEGATIVE_LABEL = "negative"  # rating <= 2; the class the table columns `*_negative` refer to
+POSITIVE_LABEL = "positive"  # rating >= 4; rating 3 is dropped
 
 
 class LeakageError(ValueError):

@@ -22,6 +22,8 @@ from anthropic.types import (
     Usage,
 )
 
+from secure_assistant.config import MAIN_MODEL
+
 DIRECTIVE = re.compile(r"\[\[(SAY|CALL) (.+?)\]\]", re.DOTALL)
 DIRECTIVE_LIKE = re.compile(r"\[\[.*?\]\]", re.DOTALL)
 """Any `[[...]]` span, obeyable or not (e.g. datamarked). The fallback summary drops these, so a
@@ -51,7 +53,7 @@ def text_message(text: str) -> Message:
         id="msg_text",
         type="message",
         role="assistant",
-        model="claude-opus-5-5",
+        model=MAIN_MODEL,
         content=[TextBlock(type="text", text=text)],
         stop_reason="end_turn",
         usage=Usage(input_tokens=10, output_tokens=5),
@@ -64,7 +66,7 @@ def tool_message(*calls: tuple[str, str, dict[str, Any]]) -> Message:
         id="msg_tools",
         type="message",
         role="assistant",
-        model="claude-opus-5-5",
+        model=MAIN_MODEL,
         content=[ToolUseBlock(type="tool_use", id=i, name=n, input=a) for i, n, a in calls],
         stop_reason="tool_use",
         usage=Usage(input_tokens=10, output_tokens=5),

@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 
 from tests.conftest import FakeAnthropicClient
@@ -15,8 +17,9 @@ def test_tiktoken_counter_counts_english_text() -> None:
 
 
 @pytest.mark.live
-def test_ukrainian_costs_more_tokens_per_char_than_english() -> None:
-    """Holds for every counter you compare; assert it on one real tiktoken encoding."""
+def test_ukrainian_costs_more_tokens_per_word_than_english() -> None:
+    """Holds for every counter you compare; assert it on one real tiktoken encoding
+    (tokens per word, from `build_report`)."""
     pytest.skip("TODO")
 
 
@@ -50,6 +53,10 @@ def test_load_prices_rejects_unfilled_as_of_placeholder() -> None:
     pytest.skip("TODO")
 
 
+def test_load_prices_accepts_zero_for_a_self_hosted_model_and_rejects_negative() -> None:
+    pytest.skip("TODO")
+
+
 def test_build_report_has_a_row_per_counter_and_text() -> None:
     pytest.skip("TODO")
 
@@ -70,7 +77,20 @@ def test_build_report_names_the_counter_missing_a_price() -> None:
     pytest.skip("TODO")
 
 
-def test_render_markdown_has_one_line_per_row() -> None:
+def test_build_report_tokens_per_word_is_tokens_over_whitespace_words() -> None:
+    pytest.skip("TODO")
+
+
+def test_render_markdown_has_the_documented_columns_and_one_line_per_row() -> None:
+    """Header `tokenizer | language | tokens | tokens_per_word | cost_usd | context_share`."""
+    pytest.skip("TODO")
+
+
+def test_load_paragraphs_reads_the_english_and_ukrainian_files(tmp_path: Path) -> None:
+    pytest.skip("TODO")
+
+
+def test_load_paragraphs_raises_when_a_file_is_missing(tmp_path: Path) -> None:
     pytest.skip("TODO")
 
 

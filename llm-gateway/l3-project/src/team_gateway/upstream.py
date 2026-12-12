@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import AsyncIterator, Mapping
 from typing import Protocol
 
-import httpx
+import httpx2
 
 from team_gateway.models import ChatCompletionChunk, ChatCompletionRequest, ChatCompletionResponse
 from team_gateway.routing import Deployment
@@ -39,14 +39,14 @@ class Upstream(Protocol):
 
 
 class HttpUpstream:
-    """`Upstream` over `httpx.AsyncClient` to an OpenAI-compatible provider. Live-tested only.
+    """`Upstream` over `httpx2.AsyncClient` to an OpenAI-compatible provider. Live-tested only.
 
     `secrets` maps `Deployment.api_key_ref` to the provider key (built from the gateway's
     environment at startup); a missing ref is a config error, never sent upstream empty.
     Map 429/5xx/timeouts/connection errors to retryable `UpstreamError`, 4xx to non-retryable.
     """
 
-    def __init__(self, client: httpx.AsyncClient, secrets: Mapping[str, str]) -> None:
+    def __init__(self, client: httpx2.AsyncClient, secrets: Mapping[str, str]) -> None:
         self._client = client
         self._secrets = secrets
 

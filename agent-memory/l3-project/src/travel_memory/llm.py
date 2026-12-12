@@ -7,14 +7,16 @@ from typing import Literal
 
 from anthropic import Anthropic
 
+from travel_memory.config import CHAT_MODEL
 from travel_memory.models import Message
 
-DEFAULT_MODEL = "claude-opus-5-5"
 Effort = Literal["low", "medium", "high", "xhigh", "max"]
 
 
 class AnthropicChatModel:
     """`ChatModel` backed by `client.messages.create`; the client is injected, never created.
+    The default model is `CHAT_MODEL` (Opus, for the assistant); build the summariser and the
+    fact extractor with `model=SUMMARIZER_MODEL` (Haiku, bulk roles) from `config.py`.
 
     On `claude-opus-5-5` thinking is always on (it cannot be disabled) and its tokens count
     toward `max_tokens`, so keep `max_tokens` large (~16000) and steer depth and cost with
@@ -24,7 +26,7 @@ class AnthropicChatModel:
     def __init__(
         self,
         client: Anthropic,
-        model: str = DEFAULT_MODEL,
+        model: str = CHAT_MODEL,
         max_tokens: int = 16_000,
         effort: Effort = "medium",
     ) -> None:

@@ -8,7 +8,7 @@ from typing import Literal, Protocol
 
 from anthropic import AsyncAnthropic
 
-from llm_release.models import DEFAULT_MODEL_SNAPSHOT, CallRecord, Frozen
+from llm_release.models import JUDGE_MODEL, CallRecord, Frozen
 from llm_release.registry import Registry
 from llm_release.releaselog import ReleaseLog
 from llm_release.rollout import Rollout
@@ -27,13 +27,15 @@ class WindowStats(Frozen):
 
 
 class Thresholds(Frozen):
-    """The canary fails when it is worse than baseline by more than these margins."""
+    """The canary fails when it is worse than baseline by more than these margins. The defaults are
+    the project's numbers: +2 pp errors, +20% p95 latency (ratio 1.2), +10% cost (ratio 1.1),
+    -5 pp online-judge pass rate, and at least 200 requests per side."""
 
     max_error_rate_increase: float = 0.02
-    max_p95_latency_ratio: float = 1.3
-    max_cost_ratio: float = 1.2
+    max_p95_latency_ratio: float = 1.2
+    max_cost_ratio: float = 1.1
     max_judge_pass_drop: float = 0.05
-    min_samples: int = 50
+    min_samples: int = 200
 
 
 class Decision(Frozen):
@@ -72,11 +74,21 @@ class OnlineJudge(Protocol):
 
 
 class AnthropicJudge:
-    """The real `OnlineJudge`: one `client.messages.parse(output_format=...)` call with a rubric
-    and a pydantic verdict model (no forced `tool_choice`, which current models reject). Live-tested
-    only; whoever samples served calls for judging writes the verdict into `judge_pass`."""
+    """The real `OnlineJudge` (a bulk role, so the default model is `JUDGE_MODEL`, Haiku 5.5): one
+    `client.messages.parse(model=model, max_tokens=max_tokens, output_config={"effort": effort},
+    output_format=...)` call with a rubric and a pydantic verdict model. No `temperature` and no
+    forced `tool_choice` (current models reject both); adaptive thinking stays on and counts
+    toward `max_tokens`, so keep it large. Live-tested only; whoever samples served calls for
+    judging writes the verdict into `judge_pass`."""
 
-    def __init__(self, client: AsyncAnthropic, model: str = DEFAULT_MODEL_SNAPSHOT) -> None:
+    def __init__(
+        self,
+        client: AsyncAnthropic,
+        model: str = JUDGE_MODEL,
+        *,
+        effort: Literal["low", "medium", "high", "xhigh", "max"] = "low",
+        max_tokens: int = 16000,
+    ) -> None:
         raise NotImplementedError
 
     async def judge(self, ticket_text: str, reply: str) -> bool:

@@ -4,17 +4,13 @@ The level 3 project of the `fine-tuning-data` skill in the tracker.
 
 ## Project
 
-A pipeline that prepares an SFT dataset from raw support logs: (1) one command builds a versioned
-conversational dataset and publishes it to a private Hub repository with a dataset card; (2) a report
-shows the example count before and after every filter (deduplication, length, PII, quality); (3) an
-automated test checks that the test split overlaps train neither by customer nor by 13-grams; (4) a
-script prints a rendered example with its loss mask, showing that only assistant tokens plus EOS are
-counted.
+A pipeline that prepares an SFT dataset from raw support logs: a JSONL of 3,000+ Bitext customer-support exchanges that a script turns into logs with a `customer_id` (about 300 synthetic customers), speaker turns, Faker emails and phones in some messages and planted exact and near duplicates: (1) one command builds a versioned conversational dataset and publishes it to a private Hub repository (a free HF account) with a dataset card; (2) a report shows the example count before and after every filter (deduplication, length, PII, quality); (3) an automated test checks that the test split overlaps train neither by customer nor by 13-grams; (4) a script prints a rendered example with its loss mask, showing that only assistant tokens plus EOS are counted.
 
-**Stack:** `datasketch`, `pydantic`; optional `hf` extra with `transformers`, `trl`, `huggingface-hub`.
+**Stack:** `datasketch`, `pydantic`, `faker`; optional `hf` extra with `transformers`, `trl`, `huggingface-hub`.
 
 ## Scaffold
 
+- `src/sft_pipeline/make_logs.py` — `bitext_to_raw_logs` (Bitext rows to synthetic `RawLog`s with customers, Faker PII, planted duplicates).
 - `src/sft_pipeline/models.py` — `Message`, `RawLog`, `Dialogue`, `validate_messages`, `logs_to_dialogues`.
 - `src/sft_pipeline/filters.py` — `FilterStep` and the filter factories (dedup, near dedup, length,
   PII, quality, decontamination), `ngrams`.
@@ -40,7 +36,7 @@ install with `uv sync --extra hf`. The lock file includes the extra.
 Markers, deselected by default (`addopts`): `heavy` needs the `hf` extra and a real tokenizer download
 (run `uv run pytest -m heavy`); `live` publishes to a real private Hub repo and needs `HF_TOKEN`.
 
-Outside the scaffold: the manual review of 100 examples and the dataset-card prose are yours.
+Outside the scaffold: the dataset-card prose is yours. Downloading Bitext is not part of the default run: pass its rows to `bitext_to_raw_logs`.
 
 Done when no test is skipped and all checks below pass.
 

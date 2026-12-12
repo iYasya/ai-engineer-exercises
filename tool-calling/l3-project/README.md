@@ -4,18 +4,26 @@ The level 3 project of the `tool-calling` skill in the tracker.
 
 ## Project
 
-A CRM Assistant with tools `find_customer`, `get_customer_orders`, `get_order_status`,
-`create_support_ticket` and `search_products`: every tool's arguments are validated before execution;
-the current user's permissions are checked in code, not in the prompt, and no operation runs without
-them; a repeated `create_support_ticket` call creates no duplicate thanks to an idempotency key; every
-tool has a timeout and retry, and its errors go back to the model as a tool result without breaking the
-conversation; every tool call is logged (name, arguments, duration, result); the assistant handles
-multi-step scenarios (find customer → orders → status → ticket), covered by tests with a mocked model.
+A CRM Assistant over the scaffold's seeded CRM (`FakeCrm.seeded()`) with tools `find_customer`,
+`get_customer_orders`, `get_order_status`, `create_support_ticket` and `search_products`: (1) every
+tool's arguments are validated with Pydantic before execution, and invalid arguments or an unknown
+tool go back to the model as an error tool result without running anything; (2) the current user's
+permissions come from the session and are checked in code, not in the prompt, and a request for
+another user's customer returns an access error; (3) a repeated `create_support_ticket` call with
+the same idempotency key creates no duplicate; (4) every tool has a 2 s timeout, reads are retried
+up to 3 times and writes only with an idempotency key, and errors go back to the model as a tool
+result without breaking the conversation; (5) every tool call is logged (name, arguments, duration,
+result), parallel tool calls all get their results in one message, and the loop has a step limit;
+(6) the assistant handles a multi-step scenario (find customer → orders → status → ticket), covered
+by tests with a mocked model.
 
-**Stack:** `anthropic` Messages API with tools (default model `claude-opus-5-5`), pydantic.
+**Stack:** `anthropic` Messages API with tools, pydantic. Default model `claude-opus-5-5` (the main
+agent role), set in `config.py`: it always thinks (thinking counts toward `max_tokens`, 16000 by
+default), takes `effort` instead of `temperature`, and rejects a forced `tool_choice`.
 
 ## Scaffold
 
+- `src/crm_assistant/config.py` — model id (`CRM_ASSISTANT_MODEL`), `max_tokens` and effort constants.
 - `src/crm_assistant/crm.py` — `FakeCrm`, a seeded async in-memory CRM with `latency`, `fail_next(n)` and
   `lose_next_responses(n)` hooks (test infrastructure, already working).
 - `src/crm_assistant/auth.py` — `UserContext` and the access checks.

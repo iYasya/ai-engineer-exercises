@@ -27,10 +27,10 @@ def make_trace() -> TraceFactory:
             "trace_id": f"t{n:03d}",
             "user_id": f"u{n:03d}",
             "created_at": datetime(2026, 3, 10, 12, 0, tzinfo=UTC),
-            "input_text": "Charged twice this month",
-            "output_text": "billing / high",
+            "input_text": "I was charged twice for my last order",
+            "output_text": "PAYMENT / payment_issue",
             "prompt_version": "p1",
-            "model_version": "claude-opus-5-5",
+            "model_version": "claude-haiku-5-5",
             "variant": Variant.CONTROL,
         }
         fields.update(overrides)

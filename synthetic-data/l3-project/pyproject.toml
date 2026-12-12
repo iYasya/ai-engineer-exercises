@@ -9,6 +9,12 @@ dependencies = [
     "pydantic>=2.14.4",
 ]
 
+[project.optional-dependencies]
+# The simple downstream classifier of criterion 4 (TF-IDF + logistic regression).
+downstream = [
+    "scikit-learn>=1.10.0",
+]
+
 [dependency-groups]
 dev = [
     "mypy>=2.4.1",
@@ -34,6 +40,10 @@ select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC"]
 strict = true
 files = ["src", "tests"]
 plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["sklearn.*"]
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

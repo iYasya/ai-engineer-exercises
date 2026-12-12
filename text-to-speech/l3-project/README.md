@@ -4,13 +4,10 @@ The level 3 project of the `text-to-speech` skill in the tracker.
 
 ## Project
 
-A reply narration service: (1) an HTTP endpoint streams audio (PCM or Opus), and time to first audio
-is logged with p50/p95; (2) text normalisation and a pronunciation dictionary for domain terms are
-covered by tests, including an STT round-trip check; (3) an API provider and a local model are
-switched by config, with a fallback on provider errors; (4) repeated phrases are cached by a
-"text + voice + settings" key, and the hit rate is visible in metrics.
+A reply narration service: (1) an HTTP endpoint streams audio (PCM or Opus), and time to first audio is logged, with p50/p95 over 20+ requests visible in metrics; (2) text normalisation (task 3) and a pronunciation dictionary of 10+ domain terms are covered by tests, including an STT round-trip: 20 test replies containing those terms, synthesised and transcribed back by STT (a provider API or local `faster-whisper` `small`), have WER ≤ 0.1 and every term recognised correctly; (3) an API provider and a local model (Kokoro or Piper) are switched by config, with a fallback on provider errors; (4) repeated phrases are cached by a "text + voice + settings" key, and the hit rate is visible in metrics. (Paid TTS/STT APIs, < $0.5.)
 
-**Stack:** Python, FastAPI, httpx, pydantic-settings; a TTS provider API; a local open model (Kokoro or Piper).
+**Stack:** Python, FastAPI, httpx2, pydantic-settings; a TTS provider API; a local open model (Kokoro or Piper); for the round-trip check STT
+is a provider API (`gpt-transcribe` through `HttpSttClient`) or local `faster-whisper` `small` behind `SttClient`.
 
 ## Scaffold
 
@@ -28,6 +25,8 @@ switched by config, with a fallback on provider errors; (4) repeated phrases are
   `build_app_from_env` for `uv run uvicorn reply_narration.app:build_app_from_env --factory`.
 - `tests/fakes.py` — working test infrastructure: `FakeTtsProvider` (text as UTF-8 bytes in chunks,
   configurable failures), `FakeStt` (decodes them back), `InMemoryAudioStore`, `FakeClock`.
+- `tests/data/replies.jsonl` — placeholder: 20 test replies, each with the domain `terms` it contains
+  (replace them with your own replies and dictionary terms; the round-trip test reads this file).
 - `tests/conftest.py` — fixtures over the fakes; build the service and app fixtures yourself.
 - `tests/test_*.py` — a test plan: every test is skipped until you write it.
 

@@ -52,8 +52,8 @@ class CategoryExactMatch:
 
 
 @dataclass(frozen=True)
-class PriorityExactMatch:
-    name: str = "priority_exact_match"
+class IntentExactMatch:
+    name: str = "intent_exact_match"
 
     def score(self, case: GoldenCase, prediction: Prediction) -> float:
         raise NotImplementedError

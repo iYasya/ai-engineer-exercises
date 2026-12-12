@@ -10,8 +10,7 @@ from anthropic import AsyncAnthropic
 from booking_voice.bookings import BookingStore
 from booking_voice.history import ConversationHistory
 from booking_voice.models import ToolCall, ToolResult
-
-DEFAULT_MODEL = "claude-opus-5-5"
+from booking_voice.settings import CHAT_MODEL
 
 
 class ChatModel(Protocol):
@@ -31,6 +30,11 @@ class ChatModel(Protocol):
 class AnthropicChatModel:
     """Real `ChatModel` over the Claude Messages API (used by `live` tests only).
 
+    Model: `settings.CHAT_MODEL`, `claude-opus-5-5` by default because this is the quality-critical
+    role; a faster model (`claude-haiku-5-5`) can be set via `BOOKING_CHAT_MODEL` to fit the latency
+    budget. The request rules below hold for both: adaptive thinking is on by default and counts
+    toward `max_tokens`, depth goes through `effort`, and sampling params are rejected.
+
     Contract for `stream_reply`: build `messages` from `history.items` (assistant items carry
     only the heard text), declare the three booking tools with `strict: true` and leave
     `tool_choice` on auto (forced `any`/`tool` is rejected on `claude-opus-5-5`), never send
@@ -44,7 +48,7 @@ class AnthropicChatModel:
         self,
         client: AsyncAnthropic,
         system: str,
-        model: str = DEFAULT_MODEL,
+        model: str = CHAT_MODEL,
         max_tokens: int = 16000,
         effort: Literal["low", "medium", "high"] = "low",
     ) -> None:

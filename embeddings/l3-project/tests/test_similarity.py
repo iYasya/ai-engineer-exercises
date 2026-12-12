@@ -7,7 +7,9 @@ import pytest
 TODO = "not written yet"
 
 
-def test_cosine_matches_reference_implementation() -> None:
+@pytest.mark.heavy
+def test_cosine_matches_sentence_transformers_util_cos_sim() -> None:
+    """Compare scores with `sentence_transformers.util.cos_sim` (needs the `local` extra)."""
     pytest.skip(TODO)
 
 

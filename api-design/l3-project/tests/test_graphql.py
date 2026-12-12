@@ -28,15 +28,8 @@ def test_too_complex_query_is_rejected() -> None:
     pytest.skip(TODO)
 
 
-def test_introspection_is_off_in_production() -> None:
-    pytest.skip(TODO)
-
-
-def test_persisted_query_id_is_accepted_and_unknown_id_rejected() -> None:
-    pytest.skip(TODO)
-
-
-def test_classify_mutation_returns_union_members_for_success_and_errors() -> None:
+def test_classify_mutation_returns_label_for_a_document() -> None:
+    """The GraphQL side of the style comparison; an unknown id is a GraphQL error."""
     pytest.skip(TODO)
 
 

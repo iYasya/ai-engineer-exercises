@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Protocol
 
+from pii_gateway.config import PROVIDER_MODEL
 from pii_gateway.detection import PiiDetector
 from pii_gateway.models import Ticket
 from pii_gateway.provider import LlmProvider
@@ -45,7 +46,7 @@ class PiiGateway:
         pricing: Pricing,
         prompt_version: str,
         clock: Callable[[], datetime],
-        model: str = "claude-opus-5-5",
+        model: str = PROVIDER_MODEL,
     ) -> None:
         self._detector = detector
         self._provider = provider

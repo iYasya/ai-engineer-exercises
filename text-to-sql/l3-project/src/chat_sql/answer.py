@@ -12,7 +12,12 @@ from chat_sql.executor import QueryResult, ReadOnlyExecutor
 from chat_sql.schema import SchemaLinker
 from chat_sql.store import VerifiedPairStore
 
+# SQL generation is the main answer role where quality matters, so the default is Opus 5.5. It
+# always thinks, thinking counts toward `max_tokens`, its default effort is `medium` and it rejects
+# `temperature`: send `max_tokens` around 16000 and an explicit `effort`.
 DEFAULT_MODEL = "claude-opus-5-5"
+DEFAULT_MAX_TOKENS = 16000
+DEFAULT_EFFORT = "medium"
 
 
 class SqlAnswer(BaseModel):
@@ -64,6 +69,8 @@ class TextToSqlService:
         executor: ReadOnlyExecutor,
         *,
         model: str = DEFAULT_MODEL,
+        max_tokens: int = DEFAULT_MAX_TOKENS,
+        effort: str = DEFAULT_EFFORT,  # sent as `output_config={"effort": ...}`
         max_corrections: int = 2,
     ) -> None:
         self.client = client
@@ -71,6 +78,8 @@ class TextToSqlService:
         self.store = store
         self.executor = executor
         self.model = model
+        self.max_tokens = max_tokens
+        self.effort = effort
         self.max_corrections = max_corrections
 
     async def ask(self, question: str) -> SqlAnswer | Clarification:

@@ -13,7 +13,10 @@ from review_classifier.models import RANDOM_STATE, TuningResult
 
 # Regularisation strength. scikit-learn 1.10 deprecated `C` of `LogisticRegression` in favour of
 # `alpha` (`alpha = 1 / C`; larger alpha = stronger regularisation).
-DEFAULT_PARAM_GRID: Mapping[str, Sequence[Any]] = {"clf__alpha": [0.1, 1.0, 10.0]}
+DEFAULT_PARAM_GRID: Mapping[str, Sequence[Any]] = {
+    "clf__alpha": [0.1, 1.0, 10.0],
+    "tfidf__ngram_range": [(1, 1), (1, 2)],
+}
 
 
 def build_pipeline(alpha: float = 1.0, random_state: int = RANDOM_STATE) -> Pipeline:
@@ -21,7 +24,8 @@ def build_pipeline(alpha: float = 1.0, random_state: int = RANDOM_STATE) -> Pipe
 
     The vectorizer must live inside the pipeline so cross-validation refits it per fold and its
     vocabulary and IDF never see validation or test texts. Step names are part of the contract:
-    the param grid addresses them (`clf__alpha`). Pass `alpha`, not the deprecated `C`.
+    the param grid addresses them (`clf__alpha`, `tfidf__ngram_range`). Pass `alpha`, not the
+    deprecated `C`.
     """
     raise NotImplementedError
 

@@ -11,9 +11,9 @@ from pydantic import BaseModel, ConfigDict, field_validator
 class Record(BaseModel):
     """One knowledge-base row, normalised from any source.
 
-    `key` is unique within a source (article id, ticket id, S3 object key). `updated_at` is the
-    source's change timestamp (UTC, timezone-aware) and the basis of both the watermark and the
-    day partition. `content_hash` is `hashing.content_hash(content)`.
+    `key` is unique within a source (documents primary key, issue number, MinIO
+    object key). `updated_at` is the source's change timestamp (UTC, timezone-aware) and the basis
+    of both the watermark and the day partition. `content_hash` is `hashing.content_hash(content)`.
     """
 
     model_config = ConfigDict(frozen=True)

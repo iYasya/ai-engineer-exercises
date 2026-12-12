@@ -56,13 +56,15 @@ class Message:
     attributes: dict[str, str]
     receive_count: int
     group_id: str | None = None
+    sent_timestamp: float | None = None  # `SentTimestamp` system attribute, epoch seconds
 
 
 @dataclass(frozen=True)
 class QueueStats:
     visible: int  # ApproximateNumberOfMessages
     in_flight: int  # ApproximateNumberOfMessagesNotVisible
-    oldest_age_seconds: float  # ApproximateAgeOfOldestMessage, 0 for an empty queue
+    # SQS `GetQueueAttributes` has no message-age attribute (`ApproximateAgeOfOldestMessage` is a
+    # CloudWatch metric), so age is measured by the consumer: `Message.sent_timestamp`.
 
 
 class Broker(Protocol):
@@ -87,7 +89,8 @@ class Broker(Protocol):
     async def receive(
         self, queue: str, *, max_messages: int = 10, wait_seconds: int = 20
     ) -> list[Message]:
-        """Long-poll the queue. Returned messages are invisible until the visibility timeout."""
+        """Long-poll the queue. Returned messages are invisible until the visibility timeout and
+        carry `sent_timestamp` (SQS `SentTimestamp`)."""
         ...
 
     async def delete(self, queue: str, receipt_handle: str) -> None:

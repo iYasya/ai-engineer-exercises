@@ -30,10 +30,14 @@ class Retriever:
 
 @dataclass(frozen=True)
 class StaleWindow:
-    """How long a revoked document kept appearing. `seconds` is measured by `clock`."""
+    """How long a revoked document kept appearing. `seconds` is measured by `clock`; `revoked_at`
+    and `gone_at` are the `clock` readings right after `revoke()` and when the chunk disappeared
+    (the `revoked at | gone at | window s` columns of the README table)."""
 
     seconds: float
     syncs_needed: int
+    revoked_at: float
+    gone_at: float
 
 
 async def measure_stale_window(

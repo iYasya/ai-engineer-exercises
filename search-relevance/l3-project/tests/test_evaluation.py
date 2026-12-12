@@ -7,6 +7,11 @@ import pytest
 TODO = "not written yet"
 
 
+def test_esci_labels_map_to_grades_3_2_1_0() -> None:
+    """E -> 3, S -> 2, C -> 1, I -> 0; any other label raises ValueError."""
+    pytest.skip(TODO)
+
+
 def test_ndcg_is_one_for_ideal_ranking() -> None:
     pytest.skip(TODO)
 
@@ -33,6 +38,11 @@ def test_load_judgments_rejects_grade_outside_0_3_with_line_number() -> None:
 
 def test_judgment_file_has_at_least_50_queries() -> None:
     """Reads data/judgments.jsonl once you have written it."""
+    pytest.skip(TODO)
+
+
+def test_every_judged_product_is_in_the_catalogue() -> None:
+    """Every product id in data/judgments.jsonl exists in the ~2,000 product catalogue."""
     pytest.skip(TODO)
 
 

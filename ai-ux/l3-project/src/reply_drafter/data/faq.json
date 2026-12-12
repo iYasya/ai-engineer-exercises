@@ -1,0 +1,32 @@
+[
+  {
+    "id": "kb-refunds",
+    "title": "Refund policy",
+    "passage": "Duplicate charges are refunded in full within 5 business days."
+  },
+  {
+    "id": "kb-invoices",
+    "title": "Invoices",
+    "passage": "Invoices are available under Billing, Invoices."
+  },
+  {
+    "id": "kb-cancel",
+    "title": "Cancelling an order",
+    "passage": "An order can be cancelled free of charge until it ships, from Orders, Cancel order."
+  },
+  {
+    "id": "kb-shipping",
+    "title": "Changing the shipping address",
+    "passage": "The shipping address can be changed until the order ships, from Orders, Edit address."
+  },
+  {
+    "id": "kb-account",
+    "title": "Account access",
+    "passage": "Use Forgot password on the login page; the reset link is valid for 24 hours."
+  },
+  {
+    "id": "kb-payment",
+    "title": "Payment problems",
+    "passage": "A declined card can be replaced under Billing, Payment methods; the order is held for 48 hours."
+  }
+]

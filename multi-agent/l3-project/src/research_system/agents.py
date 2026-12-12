@@ -7,10 +7,9 @@ from typing import Protocol
 
 from anthropic import AsyncAnthropic
 
+from research_system.config import AGENT_MODEL
 from research_system.models import AgentName, AgentRequest, AgentResult, Usage
 from research_system.tools import SearchTool
-
-DEFAULT_MODEL = "claude-opus-5-5"
 
 
 class AgentError(Exception):
@@ -42,7 +41,7 @@ class AnthropicAgentRunner:
         client: AsyncAnthropic,
         artifacts: Mapping[str, str],
         tools: Mapping[str, SearchTool],
-        model: str = DEFAULT_MODEL,
+        model: str = AGENT_MODEL,
     ) -> None:
         self.client = client
         self.artifacts = artifacts

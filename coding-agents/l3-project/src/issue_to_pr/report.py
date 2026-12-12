@@ -27,7 +27,7 @@ def failure_counts(records: Sequence[RunRecord]) -> Counter[FailureKind]:
 
 def compare(before: EvalSummary, after: EvalSummary) -> dict[str, float]:
     """Deltas `after - before` for `solve_rate`, `pass_hat_k`, `cost_per_solved_usd` and
-    `mean_duration_s`. Raise `ValueError` if the two runs used a different task count, `k` or
+    `median_duration_s`. Raise `ValueError` if the two runs used a different task count, `k` or
     attempts per task (the comparison would be meaningless). A `None` cost on either side
     is reported as `float('nan')`."""
     raise NotImplementedError
