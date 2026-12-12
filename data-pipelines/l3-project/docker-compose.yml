@@ -1,0 +1,13 @@
+# TODO: local stack. Do not start it from unit tests; `integration` tests expect it to be up.
+services:
+  postgres:
+    image: postgres:17
+    # TODO: POSTGRES_PASSWORD, port 5432, healthcheck, mount db/schema.sql into initdb.d
+  minio:
+    image: minio/minio
+    # TODO: command "server /data --console-address :9001", ports 9000/9001, healthcheck,
+    # a one-shot job that creates the bucket and uploads tests/fixtures files
+  orchestrator:
+    # TODO: build from this folder (uv sync --extra backends --extra orchestrator),
+    # run `dagster dev -m kb_pipeline.dagster_defs`, depends_on postgres and minio (healthy)
+    build: .

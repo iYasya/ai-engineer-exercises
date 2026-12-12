@@ -1,0 +1,4 @@
+# TODO: scrape vLLM's /metrics.
+global:
+  scrape_interval: 5s
+scrape_configs: []

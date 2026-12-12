@@ -1,0 +1,16 @@
+# Example only: GitHub runs workflows from the repository root `.github/workflows/`, so to use
+# this file copy it to `.github/workflows/coding-agents-l3.yml` and set `working-directory`.
+name: coding-agents-l3
+on:
+  pull_request:
+    paths: ["coding-agents/l3-project/**"]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: coding-agents/l3-project
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      # TODO: uv sync, ruff, mypy, pytest (integration and live stay deselected).

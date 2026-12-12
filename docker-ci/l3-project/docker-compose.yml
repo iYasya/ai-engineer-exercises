@@ -1,0 +1,18 @@
+# TODO: local stack. Do not commit real secrets; read them from .env (see .env.example).
+services:
+  api:
+    # TODO: build from ./Dockerfile, env_file .env, ports 8000:8000
+    # TODO: healthcheck on /ready, depends_on postgres and redis with condition: service_healthy
+    build: .
+  worker:
+    # TODO: same image, command `python -m doc_app.worker`, env_file .env
+    # TODO: healthcheck (heartbeat), depends_on postgres and redis service_healthy
+    build: .
+  postgres:
+    # TODO: pgvector image (pin the tag), POSTGRES_* from env, named volume for data
+    # TODO: healthcheck with pg_isready
+    image: pgvector/pgvector:pg17
+  redis:
+    # TODO: pinned redis image, healthcheck with `redis-cli ping`
+    image: redis:7
+# TODO: top-level `volumes:` for the postgres data

@@ -1,0 +1,3 @@
+# TODO: Deployment: replicas, RollingUpdate (maxUnavailable 0, maxSurge 1), envFrom ConfigMap,
+#       ANTHROPIC_API_KEY from the Secret via secretKeyRef, startup/readiness/liveness probes on
+#       /startupz /readyz /livez, requests/limits, preStop sleep, terminationGracePeriodSeconds.

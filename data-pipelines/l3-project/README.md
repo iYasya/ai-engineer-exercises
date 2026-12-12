@@ -1,0 +1,54 @@
+# data-pipelines, level 3 — Knowledge-Base Ingestion Pipeline
+
+The level 3 project of the `data-pipelines` skill in the tracker.
+
+## Project
+
+A pipeline that fills the knowledge base of an LLM assistant from three sources (an articles table in
+PostgreSQL, a ticket system's REST API, files in S3 or MinIO): (1) incremental loading: a rerun with no
+source changes loads 0 rows, proven by a test; (2) data is partitioned by day, and a backfill of any
+date range gives the same result (row counts and content hashes match); (3) orchestration in Dagster
+or Airflow with retries, where a failure of one source does not block downstream processing of the
+others; (4) everything runs locally with docker compose (orchestrator, PostgreSQL, MinIO), and CI runs
+the pipeline on a fixture dataset.
+
+**Stack:** Python with `pydantic`; real backends via `psycopg`, `httpx`, `boto3` (extra `backends`);
+Dagster or Airflow 3 (extra `orchestrator`, Dagster by default); PostgreSQL and MinIO in docker compose.
+dlt and DuckDB/Parquet from the skill's tasks are optional here. No LLM is called.
+
+## Scaffold
+
+- `src/kb_pipeline/models.py` — `Record` (rejects naive `updated_at`, normalises it to UTC), `LoadStats`,
+  `SourceRun`, `RunStatus`.
+- `src/kb_pipeline/hashing.py` — `content_hash`, `partition_fingerprint`, `snapshot`.
+- `src/kb_pipeline/sources.py` — `Source` protocol, `SourceError`; `FakeSource` is working test
+  infrastructure (mutable records, `delete`, `fail_next(n)`, call counter; `upsert` needs your
+  `content_hash`); `PostgresArticleSource`,
+  `TicketApiSource`, `S3FileSource` are stubs.
+- `src/kb_pipeline/warehouse.py` — `Warehouse` and `WatermarkStore` protocols, `InMemoryWarehouse` and
+  `InMemoryWatermarks` (implement these first), `PostgresWarehouse`.
+- `src/kb_pipeline/incremental.py` — `load_incremental`.
+- `src/kb_pipeline/backfill.py` — `day_bounds`, `days_in_range`, `backfill`.
+- `src/kb_pipeline/orchestration.py` — `RetryPolicy`, `run_with_retries`, `process_downstream`,
+  `run_pipeline` (orchestrator-independent logic, so it is testable without Dagster).
+- `src/kb_pipeline/dagster_defs.py` — `build_definitions` stub and a TODO outline of the assets,
+  partitions, retries and sensor.
+- `docker-compose.yml`, `Dockerfile`, `db/schema.sql` — TODO skeletons of the local stack.
+- `ci/pipeline.yml` — a TODO CI skeleton. GitHub only runs workflows from the repo root
+  `.github/workflows`, so copy it there and set `working-directory: data-pipelines/l3-project`.
+- `tests/conftest.py` — `at`, `articles`, `tickets`, `files`, `warehouse`, `watermarks`.
+- `tests/test_*.py` — a test plan: every test is skipped until you write it. `test_integration.py`
+  is marked `integration` and deselected by default (needs `docker compose up -d --wait`); run it with
+  `uv run pytest -m integration`.
+
+Stubs raise `NotImplementedError`; their contract is in the docstrings. Change the types if your design needs it.
+
+Done when no test is skipped and all checks below pass.
+
+```bash
+uv lock && uv sync
+uv lock --check
+uv run ruff format --check . && uv run ruff check .
+uv run mypy
+uv run pytest
+```

@@ -8,8 +8,8 @@ dependencies = [
     "anthropic>=2.18",
     "asyncpg>=0.32",
     "openai>=3.66",
-    "pydantic-settings>=2.16",
-    "sqlalchemy[asyncio]>=2.1",
+    "pydantic-settings>=2.16.4",
+    "sqlalchemy[asyncio]>=2.1.10",
 ]
 
 [project.scripts]
@@ -17,11 +17,11 @@ chat = "chat_service.cli:main"
 
 [dependency-groups]
 dev = [
-    "aiosqlite>=0.22",
-    "mypy>=2.4",
+    "aiosqlite>=0.22.1",
+    "mypy>=2.4.1",
     "pytest>=9.2",
     "pytest-asyncio>=1.5",
-    "ruff>=0.17",
+    "ruff>=0.17.6",
 ]
 
 [build-system]

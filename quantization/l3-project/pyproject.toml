@@ -1,0 +1,57 @@
+[project]
+name = "quant-study"
+version = "0.1.0"
+description = "A reproducible quantization study: bf16 vs int8/FP8 vs int4 on one model and task"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.14.4",
+]
+
+[project.scripts]
+quant-study = "quant_study.cli:main"
+quant-study-quantize = "quant_study.quantize:main"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[project.optional-dependencies]
+# Heavy, GPU-oriented stack: `uv sync --extra gpu` on a Linux GPU box. Never needed for the default run.
+gpu = [
+    "vllm>=0.35.0",
+    "llmcompressor>=0.15.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/quant_study"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["vllm", "vllm.*", "llmcompressor", "llmcompressor.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not gpu'"
+markers = [
+    "gpu: needs the `gpu` extra, a CUDA GPU and downloaded model weights (real vLLM runs)",
+]

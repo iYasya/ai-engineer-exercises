@@ -1,0 +1,54 @@
+[project]
+name = "doc-ingest"
+version = "0.1.0"
+description = "Incremental, idempotent document ingestion into PostgreSQL with pgvector"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "pgvector>=0.5.1",
+    "psycopg[binary]>=3.3.10",
+    "pydantic>=2.14.4",
+    "pypdf>=7.3.1",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.7",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/doc_ingest"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["pypdf.*", "pgvector.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-m 'not integration and not live'"
+markers = [
+    "integration: needs PostgreSQL with pgvector (DOC_INGEST_DSN), see README",
+    "live: calls a real embedding API (needs the provider key, e.g. VOYAGE_API_KEY or OPENAI_API_KEY)",
+]

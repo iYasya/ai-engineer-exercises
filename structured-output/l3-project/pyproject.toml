@@ -7,7 +7,7 @@ requires-python = ">=3.12"
 dependencies = [
     "anthropic>=2.18",
     "fastapi>=0.166",
-    "pydantic>=2.14",
+    "pydantic>=2.14.4",
     "uvicorn>=0.56",
 ]
 
@@ -16,11 +16,11 @@ extractor-eval = "document_extractor.evaluate:main"
 
 [dependency-groups]
 dev = [
-    "httpx2>=2.18",
-    "mypy>=2.4",
+    "httpx2>=2.18.1",
+    "mypy>=2.4.1",
     "pytest>=9.2",
     "pytest-asyncio>=1.5",
-    "ruff>=0.17",
+    "ruff>=0.17.6",
 ]
 
 [build-system]

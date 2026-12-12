@@ -1,0 +1,57 @@
+[project]
+name = "document-data"
+version = "0.1.0"
+description = "Data layer for the Document Management API: async SQLAlchemy, Alembic, PostgreSQL"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.20.1",
+    "asyncpg>=0.32",
+    "pydantic-settings>=2.16.4",
+    "sqlalchemy[asyncio]>=2.1.10",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2",
+    "pytest-asyncio>=1.5",
+    "ruff>=0.17.7",
+    "testcontainers[postgres]>=4.15",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/document_data"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC"]
+
+[tool.ruff.lint.isort]
+# the local `alembic/` folder is not a package; the import is the library
+known-third-party = ["alembic"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests", "alembic"]
+
+[[tool.mypy.overrides]]
+module = ["testcontainers.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+asyncio_default_test_loop_scope = "function"
+addopts = "-m 'not integration'"
+markers = [
+    "integration: needs a real PostgreSQL (DATABASE_URL or a testcontainers Docker container)",
+]

@@ -1,0 +1,12 @@
+# TODO: CI workflow. GitHub only runs root `.github/workflows`, so to use it copy this file to
+# `.github/workflows/data-pipelines.yml` and set `defaults.run.working-directory: data-pipelines/l3-project`.
+name: data-pipelines
+on: [push, pull_request]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # TODO: setup uv, `uv sync --frozen`, ruff, mypy, `uv run pytest` (unit tests)
+      # TODO: `docker compose up -d --wait`, then `uv run pytest -m integration` which runs
+      #       the pipeline end to end on the fixture dataset in tests/fixtures/

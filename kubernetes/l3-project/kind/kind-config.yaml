@@ -1,0 +1,8 @@
+# Local cluster for the exercises (do not create it from the scaffold; you do that yourself).
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+  # TODO: two workers; label one `workload=gpu` and taint it `nvidia.com/gpu=present:NoSchedule`
+  #       (kubeadm joinConfiguration nodeRegistration) to simulate the GPU pool without a GPU.
+  - role: worker

@@ -1,0 +1,47 @@
+[project]
+name = "cost-latency"
+version = "0.1.0"
+description = "Cost and latency layer for an LLM extraction feature: recording, routing, caching, budgets"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.20.0",
+    "pydantic>=2.14.4",
+]
+
+[project.scripts]
+routing-eval = "cost_latency.evals:main"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2",
+    "pytest-asyncio>=1.5",
+    "ruff>=0.17.7",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cost_latency"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-m 'not live'"
+markers = ["live: calls the real Anthropic API (needs ANTHROPIC_API_KEY); deselected by default"]

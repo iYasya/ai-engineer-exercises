@@ -1,0 +1,64 @@
+[project]
+name = "doc-convert"
+version = "0.1.0"
+description = "Document-to-structured-Markdown service with per-page routing and an eval gate"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.20.0",
+    "beautifulsoup4>=4.15.0",
+    "pydantic>=2.14.4",
+    "pymupdf>=2.2",
+    "python-docx>=1.2.0",
+]
+
+[project.optional-dependencies]
+# Heavy parsers and OCR bindings: `uv sync --extra heavy`. Not needed for the default checks.
+heavy = [
+    "docling>=2.158.0",
+    "pytesseract>=0.3.13",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/doc_convert"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["fitz", "pymupdf", "docx", "docx.*", "docling", "docling.*", "pytesseract"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["tests.conftest"]
+disallow_untyped_calls = false  # PyMuPDF ships no type hints
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not heavy and not integration and not live'"
+filterwarnings = ["ignore:builtin type .*:DeprecationWarning"]
+markers = [
+    "heavy: needs the optional `heavy` extra (docling, Tesseract binary) - deselected by default",
+    "integration: needs the real eval set on disk - deselected by default",
+    "live: calls the real Anthropic API - deselected by default",
+]

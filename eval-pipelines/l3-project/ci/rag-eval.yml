@@ -1,0 +1,25 @@
+# Would live at <repo root>/.github/workflows/rag-eval.yml with working-directory set to
+# eval-pipelines/l3-project (GitHub only runs workflows from the root .github/workflows).
+name: rag-eval
+on:
+  pull_request:
+    paths:
+      - "eval-pipelines/l3-project/prompts/**"
+      - "eval-pipelines/l3-project/src/rag_eval/**"
+      - "eval-pipelines/l3-project/data/**"
+  schedule:
+    - cron: "0 2 * * *" # full set nightly
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: eval-pipelines/l3-project
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      # TODO: restore the response cache (actions/cache keyed on prompt, model and dataset versions)
+      # TODO: --subset smoke on pull_request, full on schedule; upload runs/ as an artifact
+      - run: uv run python -m rag_eval.runner --dataset data/dataset.jsonl --pipeline TODO.module:build --subset smoke --cache-dir .cache/responses --runs-dir runs --out runs/latest.json
+      - run: uv run python -m rag_eval.gate --baseline data/baseline.json --candidate runs/latest.json --config data/gate.json

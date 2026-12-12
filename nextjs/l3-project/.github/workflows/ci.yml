@@ -1,0 +1,16 @@
+# TODO: a skeleton. GitHub only runs workflows from the repository root `.github/workflows`,
+# so wire it by copying this file there (as e.g. `nextjs-l3.yml`) and setting
+# `defaults.run.working-directory: nextjs/l3-project` and path filters for `nextjs/l3-project/**`.
+name: nextjs-l3
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npx vitest run
+      # TODO: postgres service, `npm run test:integration`, build, `npx playwright install`, `npm run test:e2e`.

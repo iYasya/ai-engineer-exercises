@@ -1,0 +1,2 @@
+{"id": "e1", "body": "Hi, PO 4411 from Acme. Please send 20 x PAL-100 by 2026-03-02.", "expected": {"customer": "Acme", "po_number": "4411", "delivery_date": "2026-03-02", "lines": [{"sku": "PAL-100", "quantity": 20}]}}
+{"id": "e2", "body": "Need 5 x BOX-7 and 8 x BOX-9, no PO yet.", "expected": {"customer": null, "po_number": null, "delivery_date": null, "lines": [{"sku": "BOX-7", "quantity": 5}, {"sku": "BOX-9", "quantity": 8}]}}

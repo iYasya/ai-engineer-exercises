@@ -1,0 +1,19 @@
+# TODO: GitHub only runs workflows from the repo root `.github/workflows/`; copy this file there
+# (see the README) when the project is its own repo.
+name: ci
+on:
+  pull_request:
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # TODO: astral-sh/setup-uv; uv sync --frozen; ruff, mypy, pytest
+  chart:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # TODO: azure/setup-helm
+      # TODO: helm lint chart -f chart/values-dev.yaml  (and values-prod.yaml)
+      # TODO: helm template chart -f chart/values-prod.yaml | validate (kubeconform), no Secret kind
+      # TODO: uv run pytest -m helm

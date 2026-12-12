@@ -1,0 +1,2 @@
+-- TODO: eligible -> saw entry point (suggestion_shown) -> tried (accepted/edited/dismissed)
+-- -> came back within 7 days. Parameters: :feature, :as_of. One row per step with users and share.

@@ -1,0 +1,59 @@
+# Source of truth for REST v1. Write the schema first, then make the FastAPI app match it.
+# Skeleton: fill in paths, parameters, schemas and responses (TODO markers below).
+openapi: 3.1.0
+info:
+  title: AI Document Service
+  version: 1.0.0
+servers:
+  - url: /v1
+paths:
+  /documents:
+    get:
+      operationId: listDocuments
+      summary: List documents (cursor pagination)
+      # TODO: parameters limit, cursor, filter, sort; 200 with items + next_cursor; problem+json errors
+      responses:
+        "200": { description: A page of documents }
+    post:
+      operationId: createDocument
+      # TODO: request body; 201 + Location; 409; 422
+      responses:
+        "201": { description: Created }
+  /documents/{document_id}:
+    get:
+      operationId: getDocument
+      # TODO: ETag, If-None-Match -> 304, 404
+      parameters:
+        - { name: document_id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: The document }
+    patch:
+      operationId: updateDocument
+      # TODO: If-Match required, 412 on a stale version, 428 when missing
+      parameters:
+        - { name: document_id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: Updated }
+    delete:
+      operationId: deleteDocument
+      parameters:
+        - { name: document_id, in: path, required: true, schema: { type: string } }
+      responses:
+        "204": { description: Deleted }
+  /generations:
+    post:
+      operationId: createGeneration
+      # TODO: Idempotency-Key header; 202 + Location -> /jobs/{id}; 422 on key reuse with another body
+      responses:
+        "202": { description: Accepted }
+  /jobs/{job_id}:
+    get:
+      operationId: getJob
+      # TODO: status, poll_interval, result; 404
+      parameters:
+        - { name: job_id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: Job status }
+components:
+  schemas: {}  # TODO: Document, DocumentPage, GenerationRequest, Job, Problem (RFC 9457)
+  # TODO: webhook event schema (job.completed) and the signature headers

@@ -1,0 +1,6 @@
+-- TODO: tables traces, feedback_events, review_queue, judge_verdicts.
+-- traces: trace_id PK, user_id, created_at, input/output, prompt_version, model_version,
+--   variant, experiment, guardrail_fired, latency_ms, cost_usd.
+-- feedback_events: FK to traces, kind (explicit + implicit), comment, created_at.
+-- review_queue: UNIQUE (trace_id, day). judge_verdicts: UNIQUE (trace_id, judge_version).
+-- Add the indexes the daily queries need (created_at, prompt_version).

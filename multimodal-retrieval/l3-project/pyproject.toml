@@ -1,0 +1,60 @@
+[project]
+name = "catalog-search"
+version = "0.1.0"
+description = "Multimodal product-catalogue search: CLIP-style embeddings, VLM captions, rank fusion, near-duplicates"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.20.0",
+    "numpy>=2.5.5",
+    "pgvector>=0.5.1",
+    "pillow>=13.0.0",
+    "psycopg[binary]>=3.3.10",
+    "pydantic>=2.14.4",
+]
+
+[project.optional-dependencies]
+# Real image/text encoders: `uv sync --extra ml`. Imported lazily; not needed for the default checks.
+ml = [
+    "open_clip_torch>=4.3.0",
+    "torch>=2.15.0",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/catalog_search"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["pgvector.*", "open_clip.*", "torch.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not integration and not heavy and not live'"
+markers = [
+    "integration: needs PostgreSQL with pgvector (CATALOG_SEARCH_DSN), see README",
+    "heavy: loads a real open_clip model and needs the `ml` extra (downloads weights)",
+    "live: calls the Anthropic API (ANTHROPIC_API_KEY)",
+]

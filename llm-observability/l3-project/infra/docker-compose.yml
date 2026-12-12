@@ -1,0 +1,24 @@
+# TODO: `docker compose up` starts everything. Nothing here has been run by the scaffold.
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+    environment:
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+      ENVIRONMENT: production
+      PRICES_PATH: /app/infra/prices.yaml
+      # TODO: ANTHROPIC_API_KEY from the host environment (`${ANTHROPIC_API_KEY}`), never in this file
+    ports: ["8000:8000"]
+    depends_on: [otel-collector]
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:latest  # TODO: pin a version; contrib has tail_sampling
+    command: ["--config=/etc/otelcol/config.yaml"]
+    volumes: ["./otel-collector.yaml:/etc/otelcol/config.yaml:ro"]
+  jaeger:
+    image: jaegertracing/jaeger:latest  # TODO: pin; or swap for Tempo / Langfuse
+  prometheus:
+    image: prom/prometheus:latest  # TODO: pin; mount prometheus.yml and alerts.yml
+  grafana:
+    image: grafana/grafana:latest  # TODO: pin; mount ./grafana/provisioning and ./grafana/dashboards
+    ports: ["3000:3000"]

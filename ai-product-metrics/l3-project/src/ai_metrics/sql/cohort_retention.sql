@@ -1,0 +1,2 @@
+-- TODO: weekly cohorts by first use, retention for weeks 0..4. Parameters: :feature, :as_of.
+-- Output: cohort_week, week_offset, active_users, cohort_size, retention.

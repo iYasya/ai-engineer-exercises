@@ -1,0 +1,2 @@
+-- TODO: the schema for PostgresChatStore (chats, messages with the UIMessage `parts` as jsonb,
+-- per-message usage and cost). Design it yourself; apply it in tests/integration.

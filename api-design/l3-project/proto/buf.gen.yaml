@@ -1,0 +1,8 @@
+version: v2
+# Generated code is not committed. `buf generate` (or the grpcio-tools command in the README)
+# writes it to ../gen, which is gitignored.
+plugins:
+  - remote: buf.build/protocolbuffers/python
+    out: ../gen
+  - remote: buf.build/grpc/python
+    out: ../gen

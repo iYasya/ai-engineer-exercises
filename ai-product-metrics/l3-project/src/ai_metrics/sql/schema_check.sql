@@ -1,0 +1,2 @@
+-- TODO: events that do not join to a trace (project part 1 / task 2).
+-- Output: event name, total events, orphan events, orphan share. Parameter: :feature.

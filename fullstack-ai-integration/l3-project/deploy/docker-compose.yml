@@ -1,0 +1,15 @@
+# Skeleton. TODO: build contexts for `web` (Next.js) and `api` (FastAPI, from the backend-api project),
+# an S3-compatible service (LocalStack or MinIO) and a queue for indexing. Do not publish web/api ports
+# directly; only the proxy is reachable from outside.
+services:
+  proxy:
+    image: nginx:1.27
+    ports: ["8080:80"]
+    volumes: ["./nginx.conf:/etc/nginx/conf.d/default.conf:ro"]
+    depends_on: [web]
+  web:
+    build: { context: .., dockerfile: deploy/web.Dockerfile } # TODO
+    environment:
+      BACKEND_URL: http://api:8000
+  api:
+    build: { context: ../../backend-api/l3-project } # TODO: your FastAPI service

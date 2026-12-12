@@ -1,0 +1,1 @@
+# TODO: 2 replicas, small resources, HPA max 4, a fake/dev secret store for kind.

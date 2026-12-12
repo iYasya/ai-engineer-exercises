@@ -1,0 +1,32 @@
+# Skeleton: LocalStack (SNS + SQS) and PostgreSQL for the integration tests.
+# Start with `docker compose up -d`; run the tests with `uv run pytest -m integration`.
+services:
+  localstack:
+    image: localstack/localstack:latest  # TODO: pin a version
+    ports:
+      - "4566:4566"
+    environment:
+      SERVICES: sns,sqs
+      # TODO: AWS_DEFAULT_REGION, SQS_ENDPOINT_STRATEGY if queue URLs look wrong
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/_localstack/health"]
+      interval: 5s
+      retries: 10
+
+  postgres:
+    image: postgres:17  # TODO: pin a minor version
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: ingestion
+      POSTGRES_PASSWORD: ingestion
+      POSTGRES_DB: ingestion
+    volumes:
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ingestion"]
+      interval: 5s
+      retries: 10
+
+  # TODO: api, relay and one service per consumer (parse, embed, summarize), all built from this
+  # project, once the entry points exist.

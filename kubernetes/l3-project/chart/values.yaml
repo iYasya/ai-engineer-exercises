@@ -1,0 +1,25 @@
+# Defaults shared by every environment; values-dev.yaml / values-prod.yaml override them.
+image:
+  repository: llm-gateway
+  tag: ""            # TODO: default to .Chart.AppVersion
+replicaCount: 2
+config:
+  llmModel: claude-opus-5-5
+  llmEffort: medium
+  maxStreamSeconds: 300
+resources: {}        # TODO: requests and limits (I/O-bound: small CPU, memory limit == request)
+probes: {}           # TODO: paths /startupz /readyz /livez and their timings
+shutdown:
+  preStopSleepSeconds: 5
+  terminationGracePeriodSeconds: 0   # TODO: must exceed maxStreamSeconds + preStop sleep
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetInflightPerPod: 20           # TODO: pick from your load test
+pdb:
+  minAvailable: 1
+externalSecret:
+  enabled: true
+  secretStoreRef: {name: TODO, kind: ClusterSecretStore}
+  remoteKey: TODO                    # path of the provider key in the external store, not the key

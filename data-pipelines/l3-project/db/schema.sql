@@ -1,0 +1,4 @@
+-- TODO: knowledge-base tables.
+-- kb_documents(source text, key text, updated_at timestamptz, day date, content text,
+--              content_hash text, PRIMARY KEY (source, key))   -- partition or index by day
+-- kb_watermarks(source text PRIMARY KEY, value timestamptz NOT NULL)

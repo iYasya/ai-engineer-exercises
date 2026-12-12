@@ -1,0 +1,6 @@
+-- Read-only role for the service. Run once as a superuser.
+-- TODO: CREATE ROLE analyst_ro LOGIN PASSWORD '...';
+-- TODO: GRANT USAGE on the schema and SELECT only on the allow-listed tables.
+-- TODO: ALTER ROLE analyst_ro SET default_transaction_read_only = on;
+-- TODO: ALTER ROLE analyst_ro SET statement_timeout = '5s';
+-- TODO (optional): row-level security policies and a view without PII columns.

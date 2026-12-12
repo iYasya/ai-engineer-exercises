@@ -1,0 +1,2 @@
+-- TODO: per day and prompt_version, the share of answers with >= 1 negative feedback event.
+-- Parameter: %(since)s. Use LEFT JOIN so answers without feedback stay in the denominator.

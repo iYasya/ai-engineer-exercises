@@ -1,0 +1,7 @@
+# TODO: PostgreSQL for the `integration` tests and a local batch run.
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: postgres
+    ports: ["5432:5432"]

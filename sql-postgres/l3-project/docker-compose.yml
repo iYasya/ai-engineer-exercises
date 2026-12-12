@@ -1,0 +1,14 @@
+# Local PostgreSQL for development and for integration tests with DATABASE_URL.
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: docdata
+      POSTGRES_PASSWORD: docdata
+      POSTGRES_DB: docdata
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U docdata"]
+      interval: 2s
+      retries: 15

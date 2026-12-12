@@ -1,0 +1,5 @@
+# USD per one million tokens. Placeholder numbers: replace with the current price list.
+models:
+  claude-opus-5-5:
+    input_per_mtok: 4.0
+    output_per_mtok: 20.0

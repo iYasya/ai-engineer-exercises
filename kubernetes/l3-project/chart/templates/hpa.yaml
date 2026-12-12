@@ -1,0 +1,7 @@
+# TODO: autoscaling/v2 HorizontalPodAutoscaler on the in-flight metric (type Pods or External,
+#       from Prometheus Adapter), plus a CPU variant behind a value flag for the comparison.
+#       Tune behavior.scaleDown.stabilizationWindowSeconds so scale-down does not kill streams.
+#       Alternative: a KEDA ScaledObject with a prometheus trigger. Either way Prometheus must
+#       scrape `/metrics` of every pod (ServiceMonitor or scrape annotations on the Deployment).
+{{- if .Values.autoscaling.enabled }}
+{{- end }}

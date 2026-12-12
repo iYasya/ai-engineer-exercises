@@ -1,0 +1,46 @@
+"""Test plan: latency / cost / CLIPScore report for two configurations (criterion 4)."""
+
+from __future__ import annotations
+
+import pytest
+
+TODO = "not written yet"
+
+
+def test_percentile_of_known_values() -> None:
+    pytest.skip(TODO)
+
+
+def test_percentile_interpolates_between_ranks() -> None:
+    pytest.skip(TODO)
+
+
+def test_percentile_rejects_empty_input_and_out_of_range_q() -> None:
+    pytest.skip(TODO)
+
+
+def test_cost_per_image_from_gpu_price_and_seconds() -> None:
+    pytest.skip(TODO)
+
+
+def test_build_report_computes_p50_p95_and_mean_clip() -> None:
+    pytest.skip(TODO)
+
+
+def test_build_report_rejects_length_mismatch() -> None:
+    pytest.skip(TODO)
+
+
+def test_render_markdown_has_one_row_per_config() -> None:
+    pytest.skip(TODO)
+
+
+def test_measure_config_skips_warmup_and_times_each_call_with_the_timer() -> None:
+    """Use the `service` fixture, `FakeClipScorer` and a scripted timer."""
+    pytest.skip(TODO)
+
+
+@pytest.mark.heavy
+def test_full_steps_vs_distilled_few_step_on_real_pipeline() -> None:
+    """Produces the numbers for the written report."""
+    pytest.skip(TODO)

@@ -1,0 +1,20 @@
+# `docker compose up -d db` starts PostgreSQL with the pgvector extension for the integration tests
+# and for local runs. Apply `sql/schema.sql` to it. Add an `api` service once you have a Dockerfile.
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: rag
+      POSTGRES_PASSWORD: rag
+      POSTGRES_DB: rag
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rag"]
+      interval: 2s
+      retries: 15
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

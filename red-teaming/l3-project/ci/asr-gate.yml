@@ -1,0 +1,18 @@
+# GitHub only runs workflows from the repository root `.github/workflows/`. To use this one, copy it
+# there and set `working-directory` to this project's folder.
+name: asr-gate
+on: [pull_request]
+jobs:
+  security-regression:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: red-teaming/l3-project
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      # TODO: run the attack catalogue and its mutations against the target, write results.json
+      - run: uv run pytest
+      # TODO: fail the build when ASR rises against the committed baseline
+      - run: uv run python -m support_audit.asr --baseline baseline.json --results results.json

@@ -1,0 +1,68 @@
+[project]
+name = "ad-clips"
+version = "0.1.0"
+description = "Image-to-video service for short ad clips: queued jobs, reproducible metadata, safety checks, provenance and a config comparison report"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.167.0",
+    "httpx>=0.29.0",
+    "numpy>=2.5.5",
+    "pillow>=13.0.0",
+    "pydantic>=2.14.4",
+    "python-multipart>=0.0.34",
+]
+
+[project.optional-dependencies]
+# Heavy ML stack: needs a CUDA GPU to be useful, not installed by a plain `uv sync`.
+gpu = [
+    "torch>=2.15.0",
+    "diffusers>=0.43.0",
+    "transformers>=5.27.1",
+    "accelerate>=1.16.0",
+    "imageio-ffmpeg>=0.8.2",
+]
+provenance = [
+    "c2pa-python>=0.39.1",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.7",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ad_clips"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["torch.*", "diffusers.*", "transformers.*", "c2pa.*", "imageio_ffmpeg", "imageio_ffmpeg.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-m 'not gpu and not live'"
+markers = [
+    "gpu: needs a CUDA GPU, the `gpu` extra and model downloads",
+    "live: calls a hosted video API and needs credentials",
+]

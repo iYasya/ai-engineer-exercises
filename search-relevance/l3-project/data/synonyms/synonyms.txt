@@ -1,0 +1,2 @@
+# TODO: 20+ rules, Solr format: "laptop, notebook" or "tv => television"
+laptop, notebook

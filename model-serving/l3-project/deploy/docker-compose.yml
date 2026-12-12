@@ -1,0 +1,19 @@
+# TODO: one command (`docker compose up`) starts vLLM, the proxy, Prometheus and Grafana.
+services:
+  vllm:
+    image: vllm/vllm-openai:TODO-pin-a-version # TODO: exact tag, never `latest`
+    command: ["--model", "TODO-small-instruct-model"] # TODO: --max-model-len, --gpu-memory-utilization
+    environment:
+      VLLM_API_KEY: ${VLLM_API_KEY} # TODO: also pass it with --api-key
+    # TODO: reserve GPUs (deploy.resources.reservations.devices)
+    # TODO: named volume for the Hugging Face cache
+    # TODO: healthcheck on /health with a start_period long enough for weight loading
+  proxy:
+    image: nginx:TODO-pin-a-version
+    # TODO: mount nginx.conf as a template (see its header), pass VLLM_API_KEY, depends_on vllm with condition service_healthy, publish one port
+  prometheus:
+    image: prom/prometheus:TODO-pin-a-version
+    # TODO: mount prometheus.yml
+  grafana:
+    image: grafana/grafana:TODO-pin-a-version
+    # TODO: provision the Prometheus datasource and the dashboard from ./grafana

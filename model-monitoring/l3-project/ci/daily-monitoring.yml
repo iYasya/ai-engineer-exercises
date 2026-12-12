@@ -1,0 +1,15 @@
+# TODO: scheduled workflow (cron) running the daily job. GitHub only runs workflows from the
+# repository root `.github/workflows/`; copy this file there and set `working-directory`.
+name: daily-monitoring
+on:
+  schedule:
+    - cron: "0 3 * * *"
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: model-monitoring/l3-project
+    steps:
+      - uses: actions/checkout@v4
+      # TODO: setup uv, run the daily job against the database, pass the webhook URL as a secret.

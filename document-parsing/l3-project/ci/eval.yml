@@ -1,0 +1,17 @@
+# Skeleton of the CI job. GitHub only runs workflows from the repository root, so to wire it up
+# copy this file to `.github/workflows/document-parsing-eval.yml` and uncomment `working-directory`.
+name: document-parsing-eval
+on:
+  pull_request:
+    paths: ["document-parsing/l3-project/**"]
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    # defaults:
+    #   run:
+    #     working-directory: document-parsing/l3-project
+    steps:
+      - uses: actions/checkout@v4
+      # TODO: install uv, `uv sync --extra heavy`, install the Tesseract binary
+      # TODO: run the eval; a non-zero exit code (thresholds missed) fails the job
+      #   - run: uv run python -m doc_convert.evaluation --manifest eval/manifest.json

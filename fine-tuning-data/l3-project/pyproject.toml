@@ -1,0 +1,59 @@
+[project]
+name = "sft-pipeline"
+version = "0.1.0"
+description = "SFT dataset pipeline: support logs to a versioned, filtered, leak-free conversational dataset"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "datasketch>=2.0.0",
+    "pydantic>=2.14.4",
+]
+
+[project.scripts]
+sft-pipeline = "sft_pipeline.cli:main"
+
+[project.optional-dependencies]
+# Heavy: needed only for the real tokenizers, TRL masking check and Hub upload.
+hf = [
+    "huggingface-hub>=2.7.0",
+    "transformers>=5.27.1",
+    "trl>=1.20.0",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sft_pipeline"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["datasketch", "datasketch.*", "transformers", "transformers.*", "trl", "trl.*", "huggingface_hub", "huggingface_hub.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not heavy and not live'"
+markers = [
+    "heavy: needs the `hf` extra (transformers, trl) and downloads tokenizers",
+    "live: publishes to a real private Hub repository (needs HF_TOKEN)",
+]

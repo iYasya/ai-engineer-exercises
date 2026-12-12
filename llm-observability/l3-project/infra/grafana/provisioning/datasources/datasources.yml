@@ -1,0 +1,3 @@
+# TODO: Prometheus (and the trace backend) as provisioned datasources.
+apiVersion: 1
+datasources: []

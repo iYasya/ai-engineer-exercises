@@ -1,0 +1,25 @@
+# Shape only: fill in your own values and keep your real config in the repo with the run.
+base_model = "TODO"
+base_model_revision = "TODO"  # commit hash of the base on the Hub
+train_file = "data/train.jsonl"
+val_file = "data/val.jsonl"
+output_dir = "adapters/run-1"
+learning_rate = 0.0       # TODO
+num_epochs = 0.0          # TODO
+per_device_batch_size = 0 # TODO
+gradient_accumulation_steps = 0 # TODO
+max_length = 0            # TODO
+gradient_checkpointing = true
+seed = 0
+tracker_run_name = "TODO"
+
+[lora]
+r = 0                     # TODO
+lora_alpha = 0            # TODO
+lora_dropout = 0.0
+target_modules = "all-linear"
+
+[quant]
+quant_type = "nf4"
+double_quant = true
+compute_dtype = "bfloat16"

@@ -1,0 +1,3 @@
+# TODO: ConfigMap with non-secret settings (LLM_MODEL, LLM_EFFORT, MAX_STREAM_SECONDS,
+#       gateway.json).
+#       Add a checksum annotation on the Deployment so a config change rolls the pods.

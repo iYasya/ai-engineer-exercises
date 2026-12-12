@@ -1,0 +1,6 @@
+-- TODO: PostgreSQL + pgvector schema. Run it yourself against your own database.
+-- CREATE EXTENSION IF NOT EXISTS vector;
+-- documents(document_id PK, content_hash, status, error, updated_at)
+-- chunks(chunk_id PK, document_id FK ON DELETE CASCADE, position, text, page, section text[],
+--        start_char, end_char, content_hash, embedding_model, source_url, embedding vector(N))
+-- TODO: HNSW index on chunks.embedding with vector_cosine_ops; index on chunks.document_id.

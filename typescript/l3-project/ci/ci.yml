@@ -1,0 +1,20 @@
+# Skeleton. GitHub only runs workflows from the repository root `.github/workflows/`.
+# To wire it: copy this file to `.github/workflows/eka-client.yml` and add
+# `defaults.run.working-directory: typescript/l3-project` (plus a `paths:` filter on that folder).
+name: eka-client
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: package-lock.json }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      # Fails when src/generated/schema.d.ts no longer matches openapi/openapi.json.
+      - run: npm run check:drift
+      # TODO: also export the schema from the real FastAPI app (`app.openapi()`) into
+      # openapi/openapi.json in CI, then run check:drift, so backend changes fail this job.

@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+package docservice.inference.v1;
+
+// Internal inference service. TODO: add the fields and messages the tasks ask for.
+service DocumentService {
+  // Unary. NOT_FOUND when the document does not exist.
+  rpc GetDocument(GetDocumentRequest) returns (GetDocumentResponse);
+
+  // Server streaming: one message per token. Honors the client deadline and cancellation.
+  rpc Summarize(SummarizeRequest) returns (stream SummarizeResponse);
+}
+
+message GetDocumentRequest {
+  string document_id = 1;
+}
+
+message GetDocumentResponse {
+  string document_id = 1;
+  string title = 2;
+  string text = 3;
+}
+
+message SummarizeRequest {
+  string document_id = 1;
+  // TODO: add max_tokens, then remove another field with `reserved` to practice evolution.
+}
+
+message SummarizeResponse {
+  string token = 1;
+}

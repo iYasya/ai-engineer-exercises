@@ -1,0 +1,4 @@
+-- TODO: pgvector + full-text schema for PgChunkStore.
+-- CREATE EXTENSION IF NOT EXISTS vector;
+-- chunks(chunk_id text primary key, doc_id, tenant_id, category, text, embedding vector(N), tsv tsvector)
+-- TODO: GIN index on tsv, HNSW (or ivfflat) index on embedding, btree on (tenant_id, category).

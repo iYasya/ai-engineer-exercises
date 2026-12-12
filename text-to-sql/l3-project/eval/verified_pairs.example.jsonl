@@ -1,0 +1,1 @@
+{"question": "How many orders were placed last month?", "sql": "SELECT count(*) FROM orders WHERE created_at >= date_trunc('month', now()) - interval '1 month' AND created_at < date_trunc('month', now())", "tables": ["orders"]}

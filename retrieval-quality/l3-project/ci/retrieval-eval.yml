@@ -1,0 +1,16 @@
+# Would live at <repo root>/.github/workflows/retrieval-eval.yml with working-directory set to
+# retrieval-quality/l3-project (GitHub only runs workflows from the root .github/workflows).
+name: retrieval-eval
+on: [pull_request]
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: retrieval-quality/l3-project
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      # TODO: run the offline evaluation on fakes and fail on an nDCG@10 drop vs data/baseline.json
+      - run: uv run python -m retrieval_lab.ci_gate --baseline data/baseline.json --max-drop 0.02

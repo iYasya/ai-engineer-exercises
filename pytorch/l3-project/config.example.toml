@@ -1,0 +1,14 @@
+# Copy next to your data and adjust. Relative paths resolve against this file.
+data_path = "data/dataset.csv"
+target_column = "label"
+hidden_sizes = [64, 32]
+dropout = 0.1
+learning_rate = 0.001
+batch_size = 64
+epochs = 20
+seed = 0
+test_size = 0.2
+val_size = 0.2
+device = "auto"          # auto | cpu | cuda | mps
+checkpoint_dir = "checkpoints"
+num_workers = 0

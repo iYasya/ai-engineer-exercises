@@ -1,0 +1,7 @@
+# TODO: OTLP receiver, memory_limiter, tail_sampling (errors, > 10 s, 5% rest), a masking
+# processor for content attributes, exporters for the trace backend and Prometheus.
+receivers: {}
+processors: {}
+exporters: {}
+service:
+  pipelines: {}

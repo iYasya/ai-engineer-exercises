@@ -1,0 +1,8 @@
+node_modules
+.next
+next-env.d.ts
+*.tsbuildinfo
+.drift-check.d.ts
+playwright-report
+test-results
+.env*

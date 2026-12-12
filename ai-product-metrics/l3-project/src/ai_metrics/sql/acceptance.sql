@@ -1,0 +1,2 @@
+-- TODO: acceptance rate (accepted / shown) per feature and segment. Parameters: :feature, :since.
+-- Decide and document how an edited suggestion counts.

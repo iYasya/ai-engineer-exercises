@@ -1,0 +1,17 @@
+# TODO: CI on every pull request. GitHub only runs workflows from the repo root
+# `.github/workflows/`; copy this file there (see the README) when the project is its own repo.
+name: ci
+on:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    # TODO: services: postgres (pgvector image) with a health check, and redis
+    steps:
+      - uses: actions/checkout@v4
+      # TODO: astral-sh/setup-uv with enable-cache
+      # TODO: uv sync --frozen
+      # TODO: uv run ruff format --check . && uv run ruff check .
+      # TODO: uv run mypy
+      # TODO: uv run pytest, and `pytest -m integration` against the service containers
+      # TODO: ANTHROPIC_API_KEY only from secrets.*, only where a live test needs it

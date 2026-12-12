@@ -1,0 +1,3 @@
+-- TODO: the documents table. Every row belongs to one owner; think about the index that serves
+-- "list my documents, newest first".
+-- documents(id, owner_id, title, filename, content_type, size_bytes, storage_key, created_at)

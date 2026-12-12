@@ -1,0 +1,50 @@
+[project]
+name = "llm-endpoint"
+version = "0.1.0"
+description = "Self-hosted vLLM endpoint: deployment checks, client switch and load test"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "openai>=3.66.0",
+    "prometheus-client>=0.26.0",
+    "pyyaml>=6.0.4",
+]
+
+[project.scripts]
+llm-loadtest = "llm_endpoint.loadtest:main"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.7",
+    "types-pyyaml>=6.0.12.20261206",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/llm_endpoint"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-m 'not integration'"
+markers = [
+    "integration: needs Docker, a GPU and a running vLLM stack (docker compose up); deselected by default",
+]

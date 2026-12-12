@@ -1,0 +1,56 @@
+[project]
+name = "call-transcriber"
+version = "0.1.0"
+description = "Call transcription service: word timestamps, speakers, WER/DER eval, chunking"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "jiwer>=4.0.0",
+    "pydantic>=2.14.4",
+]
+
+[project.scripts]
+call-transcriber = "call_transcriber.cli:main"
+
+[project.optional-dependencies]
+local = ["faster-whisper>=1.2.1", "pyannote.audio>=4.2.0"]
+api = ["openai>=3.66.0"]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/call_transcriber"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["faster_whisper.*", "pyannote.*", "openai.*", "jiwer.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not integration and not live and not heavy'"
+markers = [
+    "integration: needs ffmpeg and real audio files",
+    "live: calls a real STT API (needs a key)",
+    "heavy: needs the `local` extra (faster-whisper, pyannote.audio) and model downloads",
+]

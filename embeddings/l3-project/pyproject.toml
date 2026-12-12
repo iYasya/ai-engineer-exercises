@@ -1,0 +1,58 @@
+[project]
+name = "semantic-search"
+version = "0.1.0"
+description = "Semantic and keyword search over a small document corpus with a cached embedding index"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.5.5",
+    "pydantic>=2.14.4",
+    "rank-bm25>=0.2.2",
+]
+
+[project.optional-dependencies]
+# Hosted embedding API (OpenAI or Voyage): imported lazily in `embedders.py`.
+api = ["openai>=3.66.0"]
+# Local models: pulls torch, so it is not part of the default `uv sync`.
+local = ["sentence-transformers>=6.3.0"]
+
+[project.scripts]
+semantic-search = "semantic_search.cli:main"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/semantic_search"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["rank_bm25", "sentence_transformers", "openai"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not live and not heavy'"
+markers = [
+    "live: calls a real embedding API and needs an API key",
+    "heavy: loads a local sentence-transformers model and needs the `local` extra",
+]

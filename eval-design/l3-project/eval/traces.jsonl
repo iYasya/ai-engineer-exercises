@@ -1,0 +1,3 @@
+{"id": "tr001", "input": {"subject": "Cannot log in after the update", "body": "Password reset email never arrives."}, "raw": "{\"category\": \"technical\", \"priority\": \"medium\"}", "output": {"category": "technical", "priority": "medium"}, "prompt_version": "v1"}
+{"id": "tr002", "input": {"subject": "Invoice question", "body": "Please send the March invoice as PDF."}, "raw": "{\"category\": \"billing\", \"priority\": \"urgent\"}", "output": {"category": "billing", "priority": "urgent"}, "prompt_version": "v1"}
+{"id": "tr003", "input": {"subject": "URGENT!!! site down", "body": "Nothing loads since 9am."}, "raw": "Category: technical, priority: urgent", "output": null, "prompt_version": "v1"}

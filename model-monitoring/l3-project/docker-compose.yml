@@ -1,0 +1,9 @@
+# TODO: postgres service for `pytest -m integration` (do not start it while scaffolding).
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: monitor
+      POSTGRES_DB: monitor
+    ports:
+      - "5432:5432"

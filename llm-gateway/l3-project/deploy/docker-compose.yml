@@ -1,0 +1,22 @@
+# Skeleton: two gateway replicas behind one port, shared Redis and PostgreSQL.
+# Not started by the tests; used for the `integration` tests and the manual load test.
+services:
+  redis:
+    image: redis:7
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: gateway  # TODO: local-only credentials
+  gateway-a: &gateway
+    build: ..
+    environment:
+      REDIS_URL: redis://redis:6379
+      DATABASE_URL: postgresql://postgres:gateway@postgres:5432/postgres
+      # TODO: provider keys come from the host environment, never from this file
+    depends_on: [redis, postgres]
+  gateway-b:
+    <<: *gateway
+  lb:
+    image: nginx:1  # TODO: round-robin to gateway-a and gateway-b, publish :8080
+    depends_on: [gateway-a, gateway-b]
+    ports: ["8080:80"]

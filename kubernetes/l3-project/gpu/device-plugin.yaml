@@ -1,0 +1,2 @@
+# TODO: NVIDIA k8s-device-plugin DaemonSet (pin the version from the plugin repo), tolerating the
+#       GPU taint and running only on nodes labelled workload=gpu.

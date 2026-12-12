@@ -1,0 +1,2 @@
+-- TODO: weekly precision and recall per model_version over predictions JOIN labels.
+--       Threshold is a parameter ($1); zero denominators yield NULL, not 0.

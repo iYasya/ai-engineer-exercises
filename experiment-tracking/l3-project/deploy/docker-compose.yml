@@ -1,0 +1,19 @@
+# Skeleton: MLflow tracking server with PostgreSQL backend store and a separate artifact store.
+# Not started by the tests; used only by the `integration` marker.
+services:
+  postgres:
+    image: postgres:17  # TODO: pin
+    environment:
+      POSTGRES_USER: mlflow
+      POSTGRES_PASSWORD: mlflow  # TODO: local only
+      POSTGRES_DB: mlflow
+  mlflow:
+    image: ghcr.io/mlflow/mlflow  # TODO: pin a version that matches the lock, add psycopg2
+    depends_on: [postgres]
+    ports: ["5000:5000"]
+    # TODO: command with --backend-store-uri postgresql://..., --artifacts-destination <volume>
+    #       and --serve-artifacts
+    volumes:
+      - artifacts:/artifacts
+volumes:
+  artifacts:

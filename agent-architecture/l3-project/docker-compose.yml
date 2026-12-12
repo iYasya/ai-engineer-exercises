@@ -1,0 +1,10 @@
+# Only for the `integration` tests. Not started by the scaffold.
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: support
+      POSTGRES_DB: support_agent
+    ports:
+      - "5432:5432"
+    # TODO: healthcheck

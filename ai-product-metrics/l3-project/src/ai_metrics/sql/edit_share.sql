@@ -1,0 +1,3 @@
+-- TODO: share of accepted suggestions that were edited (edited / (accepted + edited)) per feature
+-- and segment. Parameters: :feature, :since. SQLite has no Levenshtein: the mean normalised
+-- distance comes from edit_share.py over the `ai_suggestion_edited` payloads this model selects.

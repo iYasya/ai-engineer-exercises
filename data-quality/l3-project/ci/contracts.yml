@@ -1,0 +1,15 @@
+# Skeleton. GitHub only runs workflows from the repository root `.github/workflows/`; to use this
+# one, copy it there and set `working-directory` to this project's path.
+name: contracts
+on:
+  pull_request:
+    paths: ["**/contracts/**", "**/src/**"]
+jobs:
+  contract-compat:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      # TODO: working-directory; run a script that calls kb_quality.contracts.check_repository with
+      # the producers' actual schemas and fails on a non-empty result (see `main` in contracts.py).
+      - run: uv sync && uv run python -m kb_quality.contracts

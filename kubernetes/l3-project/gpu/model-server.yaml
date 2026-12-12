@@ -1,0 +1,2 @@
+# TODO: Deployment/Pod for a self-hosted model server: resources.limits `nvidia.com/gpu: 1`,
+#       toleration for the GPU taint, nodeSelector workload=gpu. No GPU image needed to schedule.

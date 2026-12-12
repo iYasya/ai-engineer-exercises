@@ -1,0 +1,12 @@
+# Skeleton for the `integration` tests and manual experiments. Not started by the scaffold.
+services:
+  opensearch:
+    image: opensearchproject/opensearch:3  # TODO: pin an exact version
+    environment:
+      discovery.type: single-node
+      DISABLE_SECURITY_PLUGIN: "true"  # local only
+      # TODO: OPENSEARCH_INITIAL_ADMIN_PASSWORD if you enable security
+    ports:
+      - "9200:9200"
+    volumes:
+      - ./data/synonyms:/usr/share/opensearch/config/synonyms  # TODO: file for updateable synonyms

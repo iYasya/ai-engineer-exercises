@@ -1,0 +1,15 @@
+# TODO: an ODCS contract for the `documents` source: schema, owner, quality rules, freshness SLA.
+# Check the field names against the ODCS version you pin (apiVersion).
+apiVersion: v3.0.2
+kind: DataContract
+id: kb.documents
+version: 1.0.0
+status: active
+# owner: TODO
+# schema:
+#   - name: documents
+#     properties:
+#       - {name: document_id, logicalType: string, required: true, unique: true}
+# quality: TODO
+# slaProperties:
+#   - {property: freshness, value: 24, unit: h}

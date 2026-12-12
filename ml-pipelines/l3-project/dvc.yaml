@@ -1,0 +1,13 @@
+# TODO: describe the same pipeline as DVC stages (this is an optional second runner).
+# Needs the `dvc` CLI, which is not a dependency of this project.
+stages:
+  prepare:
+    cmd: echo TODO
+    # deps: [...]
+    # outs: [...]
+  train:
+    cmd: echo TODO
+    # params: [...]
+  evaluate:
+    cmd: echo TODO
+    # metrics: [...]

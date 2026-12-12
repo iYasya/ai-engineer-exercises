@@ -1,0 +1,11 @@
+# Fill in from each provider's pricing page and set `as_of`. USD per 1M input tokens.
+# Keys are the counter names used in the report (see `TokenCounter.name`).
+as_of = "TODO: YYYY-MM-DD"
+
+[usd_per_million_input_tokens]
+# "tiktoken:o200k_base" = TODO
+# "hf:gpt2" = TODO
+# "anthropic:claude-opus-5-5" = TODO
+
+[context_window_tokens]
+# "tiktoken:o200k_base" = TODO

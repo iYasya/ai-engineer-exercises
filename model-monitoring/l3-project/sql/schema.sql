@@ -1,0 +1,3 @@
+-- TODO: predictions (request_id PK, model_version, features JSONB, score, created_at),
+--       labels (request_id PK/FK, label, labelled_at), drift_metrics, quality_results,
+--       performance_metrics, alerts. Add indexes for (model_version, created_at).

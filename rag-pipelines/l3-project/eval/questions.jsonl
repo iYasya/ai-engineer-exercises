@@ -1,0 +1,2 @@
+{"question": "How do I rotate an API key?", "answerable": true, "expected_doc_ids": ["security-keys"], "reference_answer": "Create a new key, switch clients to it, then revoke the old one."}
+{"question": "Who won the 2018 football world cup?", "answerable": false, "expected_doc_ids": [], "reference_answer": null}

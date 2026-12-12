@@ -1,0 +1,25 @@
+# Lives here because GitHub only runs root `.github/workflows`. To wire it, copy it to
+# `.github/workflows/api-design.yml` and set `working-directory` / `paths` to this folder.
+name: api-design
+on:
+  pull_request:
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: api-design/l3-project } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - run: uv run ruff check . && uv run mypy && uv run pytest
+  buf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: bufbuild/buf-action@v1
+        with: { setup_only: true }
+      - run: buf lint api-design/l3-project/proto
+      # TODO: compare against the PR base so an incompatible .proto change fails the job:
+      # buf breaking api-design/l3-project/proto \
+      #   --against ".git#ref=${{ github.event.pull_request.base.sha }},subdir=api-design/l3-project/proto"

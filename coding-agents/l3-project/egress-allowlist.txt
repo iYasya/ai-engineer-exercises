@@ -1,0 +1,3 @@
+# One host per line; everything else is denied. Feed it to your egress proxy (for example a
+# squid sidecar on an internal docker network). TODO: keep in sync with SandboxConfig.allowed_hosts.
+api.anthropic.com

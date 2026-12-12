@@ -1,0 +1,2 @@
+# TODO: documentation-as-manifest of the GPU node: label `workload: gpu` and taint
+#       `nvidia.com/gpu=present:NoSchedule` (in a real cloud this is node pool config).
