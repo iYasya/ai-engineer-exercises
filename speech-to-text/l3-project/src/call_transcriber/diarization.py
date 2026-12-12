@@ -29,9 +29,13 @@ class PyannoteDiarizer:
     """`pyannote.audio` pipeline (extra `local`). Import lazily.
 
     The pretrained pipelines are gated on Hugging Face: load `checkpoint` with
-    `Pipeline.from_pretrained`, passing `hf_token` (default: the `HF_TOKEN` environment
-    variable). Raise `RuntimeError` with an install/token hint when the extra or the token is
-    missing. Loading downloads weights, so only `heavy` tests construct it."""
+    `Pipeline.from_pretrained(checkpoint, token=hf_token)` (pyannote.audio 4.x; the old
+    `use_auth_token` keyword is gone), `hf_token` defaulting to the `HF_TOKEN` environment
+    variable. `from_pretrained` returns `None` instead of raising when the download is refused
+    (bad token, model conditions not accepted). Raise `RuntimeError` with an install/token hint
+    when the extra or the token is missing or the pipeline is `None`. In `diarize`, the call
+    returns an output whose `speaker_diarization` annotation yields `(turn, speaker)` pairs.
+    Loading downloads weights, so only `heavy` tests construct it."""
 
     def __init__(
         self,

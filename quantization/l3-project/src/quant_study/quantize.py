@@ -30,9 +30,15 @@ def quantize_variant(
     """Quantize `base_model` into the checkpoint `variant` describes and save it (model and
     tokenizer) to `out_dir` (the variant's `model_path`); return that directory.
 
-    Recipe per `variant.method`: GPTQ -> `GPTQModifier` (e.g. scheme `W4A16`), AWQ ->
-    `AWQModifier`, `fp8-dynamic` -> `QuantizationModifier(scheme="FP8_DYNAMIC")` (data-free),
-    all applied with `llmcompressor.oneshot`; check the names against the installed version.
+    Recipe per `variant.method` (names as of llmcompressor 0.15 / compressed-tensors 0.20):
+    GPTQ -> `GPTQModifier(scheme="W4A16", targets="Linear", ignore=["lm_head"])` from
+    `llmcompressor.modifiers.quantization`; AWQ -> two modifiers, `AWQModifier()` from
+    `llmcompressor.modifiers.transform.awq` (it only rescales weights) followed by
+    `QuantizationModifier(scheme="W4A16_ASYM", ...)` that actually quantizes;
+    `fp8-dynamic` -> `QuantizationModifier(scheme="FP8_DYNAMIC", ...)` (data-free). Apply with
+    `from llmcompressor import oneshot`: `oneshot(model=..., dataset=..., recipe=...,
+    num_calibration_samples=..., max_seq_length=...)`, then save the returned model and the
+    tokenizer with `save_pretrained(out_dir, save_compressed=True)`.
     Validate before importing anything heavy, so the errors are testable without the extra:
     `ValueError` for `method` `none` or `bitsandbytes` (nothing to produce: vLLM quantizes
     bitsandbytes on load) and when a data-dependent method gets a calibration set whose size is
