@@ -3,7 +3,7 @@ name = "log-analyzer"
 version = "0.1.0"
 description = "Streaming log analyzer CLI with JSON and CSV output"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.15"
 dependencies = []
 
 [project.scripts]
@@ -25,7 +25,7 @@ packages = ["src/log_analyzer"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py312"
+target-version = "py315"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC"]

@@ -26,8 +26,11 @@ Deliverable outside the scaffold (4): a table in this README, filled in by you.
 
 | file_size | peak_memory_mb |
 | --- | --- |
-| 100 MB | |
-| 2 GB | |
+| 100 MB | 21.2 |
+| 2 GB | 19.6 |
+
+Measured with `/usr/bin/time -l .venv/bin/log-analyzer <file> --format csv > /dev/null` (maximum
+resident set size, macOS, Python 3.15). The 2 GB run (42.8M records, 433k malformed lines) takes ~42 s.
 
 Done when no test is skipped, `uv run log-analyzer big.log --format csv` runs on the 2 GB file, the table
 above is filled in and its two rows differ by less than 2x, and all checks below pass.
