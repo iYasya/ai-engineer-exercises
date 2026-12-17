@@ -45,7 +45,7 @@ def generate_log(file_path: str, max_size: int = 1024) -> None:
     lines: list[str] = []
     time_shift = 0
     byte_max_size = max_size * 1024**2
-    with open(file_path, "w") as f:
+    with open(file_path, "w", encoding="utf-8") as f:
         while current_size < byte_max_size:
             lines.append(generate_row_log(time_shift))
             time_shift += 1
@@ -57,7 +57,7 @@ def generate_log(file_path: str, max_size: int = 1024) -> None:
 
 def count_errors_readlines(file_path: str) -> int:
     error_lines = 0
-    with open(file_path, "r") as f:
+    with open(file_path, "r", encoding="utf-8") as f:
         for line in f.readlines():  # noqa: FURB129 — loads the whole file on purpose, to compare memory
             if "ERROR" in line:
                 error_lines += 1
@@ -65,7 +65,7 @@ def count_errors_readlines(file_path: str) -> int:
 
 
 def count_errors_generator(file_path: str) -> int:
-    with open(file_path, "r") as f:
+    with open(file_path, "r", encoding="utf-8") as f:
         return sum(1 for line in f if "ERROR" in line)
 
 
