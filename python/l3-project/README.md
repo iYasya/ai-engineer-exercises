@@ -16,7 +16,7 @@ Line format: `<ISO-8601 timestamp> <LEVEL> <source>: <message>`, for example
 - `src/log_analyzer/stats.py` — `collect`, a single-pass aggregation.
 - `src/log_analyzer/formatters.py` — the `Formatter` protocol, `JsonFormatter`, `CsvFormatter`.
 - `src/log_analyzer/cli.py` — `main`, wired as the `log-analyzer` command.
-- `scripts/generate_log.py` — a stub for the file generator (size in MB, share of malformed lines, the line format above). Reuse your Task 5 script instead if you prefer.
+- Log files come from the Task 5 generator in `../l2-tasks` (`l2_tasks/task5_logs.py`, size in MB). Keep them outside the repo.
 - `tests/conftest.py` — `write_log(lines)` and `sample_log` fixtures.
 - `tests/test_*.py` — a test plan: every test is skipped until you write it.
 
@@ -37,6 +37,7 @@ uv sync
 uv run pytest
 uv run ruff format . && uv run ruff check .
 uv run mypy
-uv run python scripts/generate_log.py big.log --size-mb 2048
+uv run --project ../l2-tasks python -m l2_tasks.task5_logs generate ~/work/logs/100mb.log 100
+uv run --project ../l2-tasks python -m l2_tasks.task5_logs generate ~/work/logs/big.log 2048
 uv run log-analyzer path/to/app.log --format json
 ```
